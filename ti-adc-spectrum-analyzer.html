@@ -1,5 +1,7 @@
 <!doctype html>
 <!--
+TI-ADC Spectrum Analyzer v1.0.0
+
 MIT License
 
 Copyright (c) 2026 Synalog
@@ -64,7 +66,7 @@ dialog{color:var(--ink);background:var(--paper);border:1px solid var(--line);bor
 @media(max-width:1000px){.wrap{width:calc(100% - 36px)}.workspace{grid-template-columns:245px minmax(0,1fr);gap:12px}.param-body{padding-left:15px;padding-right:15px}.metric{padding:13px 10px}.metrics{gap:7px}.sweep-head,.budget{padding:14px}.breakdown{gap:6px}.readout{gap:12px}}
 @media(max-width:730px){.wrap{width:calc(100% - 24px)}.bar{min-height:54px}.actions{gap:10px}.brand{gap:7px}.brand-sub{display:none}.logo{width:29px;height:29px}.intro{padding:22px 0 17px}.intro p{font-size:12px}.workspace{grid-template-columns:1fr}.panel-head{padding:11px 15px}.param-body{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:15px}.param-body .time{border:0;margin:0}.param-body section{padding-top:12px}.param-body h3{margin-bottom:4px}.param-body label:not(.lock){margin-top:9px}.metric strong{font-size:clamp(23px,5.7vw,35px)}.results{gap:10px}.metric p{gap:4px}.metric p b{font-size:12px}.sweep-head{gap:4px}.chart-legend{gap:10px;padding:11px 11px 0}.readout{padding:9px 12px}.sweep-head p{font-size:12px}.switch button{padding:5px 7px}.breakdown{gap:8px}.breakdown>div{font-size:12px}.primary{padding:8px 10px}}
 @media(max-width:460px){.timing-line{grid-template-columns:1fr;gap:8px}.timing-line .tiny{grid-row:1;height:34px}.ends{width:100%;margin-top:5px}.param-body{gap:15px}.param-body .assist.last{margin-top:10px}.metric p{display:block}.metric p b{margin-left:3px}.metric-name{gap:5px}.dash{width:11px}.metric{padding:11px 7px}.metric small{font-size:12px}.chart{margin:0 7px}.chart-legend span{font-size:12px}.sweep-head h2{font-size:17px}.switch button svg{display:none}.powerbar{margin-top:10px}th,td{padding:7px 4px}.quiet{font-size:13px}.brand{font-size:15px}.readout{gap:7px}.budget{padding:12px}.intro h1{font-size:26px}}
-select{font:500 14px var(--mono);background:var(--control);color:var(--ink);padding:5px 24px 5px 8px;border:1px solid var(--line);border-radius:5px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%235a6370' stroke-width='1.5'/%3E%3C/svg%3E");background-position:right 7px center;background-repeat:no-repeat}select:focus-visible{outline:2px solid var(--accent)}.fft-control{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px}.param-body label.noiseToggle{justify-content:flex-start;margin:16px 0 4px;align-items:center;color:var(--ink)}.noiseToggle input{accent-color:var(--accent);width:15px;height:15px;margin:0}.param-body label.noiseLabel{margin-top:5px}.voltage .field:has(:disabled){opacity:.55}.voltage select{border:0;background-color:transparent;padding-top:0;padding-bottom:0}.spot.w,.powerbar .w{background:#9073ab}.carrierMark{background:var(--carrier);border-radius:50%}.peakMark{background:var(--spur);transform:rotate(45deg)}#spectrumHolder{position:relative;height:clamp(225px,28vh,320px)}#spectrum{width:100%;height:100%;display:block;touch-action:pan-y}#spectrum text{font:12px var(--mono)}#specTip{position:absolute;pointer-events:none;border-radius:5px;background:var(--paper);color:var(--ink);padding:6px 9px;font:12px/1.45 var(--mono);white-space:nowrap}.spectrum-read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 19px}.spectrum-read>div{display:grid;gap:3px}.spectrum-read span,.record,#clipNote{font-size:12px;color:var(--muted)}.spectrum-read b,.record b{font:550 13px/1.5 var(--mono);color:var(--ink)}.record{display:flex;align-items:center;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);padding:7px 18px}.record button{margin-left:auto;padding:4px 7px;color:var(--accent);font-size:12px}.record button:hover{background:var(--accent-wash)}#clipNote{padding:5px 18px 9px;color:var(--warning-text)}.spectrum .chart-legend{gap:17px}.powerbar span.w{background:#9073ab}@media(max-width:730px){.param-body .voltage{grid-column:1/-1;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:center}.voltage h3,.voltage .assist,.voltage .noiseToggle{grid-column:1/-1}.voltage .field,.voltage .noiseLabel{margin-top:6px}.spectrum-read{padding:9px 12px;gap:6px}.record{padding:7px 12px;gap:7px}.spectrum-read b{font-size:12px}.record button{margin-left:0}}
+select{font:500 14px var(--mono);background:var(--control);color:var(--ink);padding:5px 24px 5px 8px;border:1px solid var(--line);border-radius:5px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%235a6370' stroke-width='1.5'/%3E%3C/svg%3E");background-position:right 7px center;background-repeat:no-repeat}select:focus-visible{outline:2px solid var(--accent)}.fft-control{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px}.param-body label.noiseToggle{justify-content:flex-start;margin:16px 0 4px;align-items:center;color:var(--ink)}.noiseToggle input{accent-color:var(--accent);width:15px;height:15px;margin:0}.param-body label.noiseLabel{margin-top:5px}.voltage .field:has(:disabled){opacity:.55}.voltage select{border:0;background-color:transparent;padding-top:0;padding-bottom:0}.spot.w,.powerbar .w{background:#9073ab}.carrierMark{background:var(--carrier);border-radius:50%}.peakMark{background:var(--spur);transform:rotate(45deg)}#spectrumHolder{position:relative;height:clamp(225px,28vh,320px)}#spectrum{width:100%;height:100%;display:block;touch-action:pan-y}#spectrum text{font:12px var(--mono)}#specTip{position:absolute;pointer-events:none;border-radius:5px;background:var(--paper);color:var(--ink);padding:6px 9px;font:12px/1.45 var(--mono);white-space:nowrap}.spectrum-read{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px 14px;padding:6px 16px}.spectrum-read>div{display:flex;align-items:baseline;gap:5px;white-space:nowrap}.spectrum-read span,.record,#clipNote{font-size:12px;color:var(--muted)}.spectrum-read b,.record b{font:550 13px/1.5 var(--mono);color:var(--ink)}.record{display:flex;align-items:center;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);padding:7px 18px}.record button{margin-left:auto;padding:4px 7px;color:var(--accent);font-size:12px}.record button:hover{background:var(--accent-wash)}#clipNote{padding:5px 18px 9px;color:var(--warning-text)}.spectrum .chart-legend{gap:17px}.powerbar span.w{background:#9073ab}@media(max-width:730px){.param-body .voltage{grid-column:1/-1;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:center}.voltage h3,.voltage .assist,.voltage .noiseToggle{grid-column:1/-1}.voltage .field,.voltage .noiseLabel{margin-top:6px}.record{padding:7px 12px;gap:7px}.spectrum-read b{font-size:12px}.record button{margin-left:0}}
 .channel-select{width:100%;height:38px}.mirrorTick{width:2px;height:10px;background:var(--mirror)}.mirror-list{margin:0 18px 10px;font-size:13px;color:var(--muted)}.mirror-list summary{width:fit-content;cursor:pointer;color:var(--accent)}.mirror-list p{margin-top:5px;line-height:1.7;font-family:var(--mono);overflow-wrap:anywhere}.timing-line:has(input:disabled){opacity:.48}
 .pipe-panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px}.pipe-panel .budget-head{flex-wrap:wrap;gap:7px}.pipe-panel #bitStatus{font:600 14px var(--mono);color:var(--accent);padding-left:4px}.pipe-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 14px;margin:12px 0}.pipe-fields label{min-width:0;font-size:13px;color:var(--muted)}.pipe-fields select,.pipe-fields input,.stage-scroll select,.stage-scroll input{width:100%;height:32px;margin-top:3px;border:1px solid var(--line);border-radius:5px;background-color:var(--control);font:550 14px var(--mono);color:var(--ink)}.pipe-fields input,.stage-scroll input{padding:4px 8px}.pipe-panel :disabled{opacity:.48}.pipe-sum{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.pipe-sum b{font:550 14px var(--mono)}#alignBits{background:var(--accent-wash);color:var(--accent);padding:5px 8px;font-size:12px}.pipe-panel.invalid #bitStatus,#pipeError{color:var(--warning-text)}#pipeError{font-size:13px;margin-top:7px}#stageDetail{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}#stageDetail summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--accent)}#stageDetail small{color:var(--muted);font-weight:400;margin-left:6px}.stage-scroll{overflow:auto;margin-top:9px}.stage-scroll table{min-width:420px}.stage-scroll td,.stage-scroll th{font-size:12px;text-align:left;padding:5px}.stage-scroll tbody th{background:transparent;position:static;color:var(--ink)}.stage-scroll select,.stage-scroll input{min-width:58px;max-width:120px;margin:0}.gain-delta{border-top:1px solid var(--line);padding-top:8px;margin-top:9px;color:var(--muted);font-size:13px}.gain-delta b{color:var(--ink);font-family:var(--mono)}@media(max-width:730px){.pipe-panel{padding:13px}.pipe-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px}}
 .gain-input{display:flex;align-items:center;gap:7px}.gain-input input[type=range]{min-width:25px;width:100%;height:5px;padding:0;accent-color:var(--accent)}.gain-input input[type=number]{width:65px;flex:none}.pipe-gain label{display:block}
@@ -75,7 +77,8 @@ select{font:500 14px var(--mono);background:var(--control);color:var(--ink);padd
 @media(max-width:1050px) and (min-width:731px){.front-head{flex-wrap:wrap}.isolated{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 3px}.thermal-body{padding:10px}.front-head label em{font-size:11px}}
 @media(max-width:730px){.side-stack{gap:10px}.thermal-body{padding:10px 14px}.front-head{flex-wrap:wrap}.isolated{margin:0 0 3px;flex-wrap:wrap;display:flex;gap:6px}.thermal-shared{grid-template-columns:repeat(2,minmax(0,1fr))}.front-head .front-enable{margin-top:5px}.stage-scroll input[type=number]{font-size:13px}}
 
-.cap-scroll table{min-width:690px}.cap-scroll th{white-space:nowrap}.cap-scroll input[type=number]::placeholder{color:var(--muted);opacity:1}.cap-note{margin:6px 0 10px}
+.cap-scroll table{min-width:690px}.cap-scroll th{white-space:nowrap}.cap-scroll input[type=number]::placeholder{color:var(--muted);opacity:1}.cap-note{margin:5px 0 7px;line-height:1.5}
+#capBasisNote{color:var(--ink);font-weight:550}
 #stageTimingDetail{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
 #stageTimingDetail summary{cursor:pointer;font-weight:600;color:var(--accent);font-size:14px}
 #stageTimingDetail small{margin-left:6px;font-weight:400;color:var(--muted)}
@@ -171,7 +174,21 @@ select{font:500 14px var(--mono);background:var(--control);color:var(--ink);padd
   margin:8px 0;
   align-items:end;
 }
-#pipePanel .pipe-fields label {display:flex;flex-direction:column}
+#pipePanel .pipe-fields label {display:flex;flex-direction:column;white-space:nowrap}
+#pipePanel{container-type:inline-size}
+@container (max-width:860px){
+  #pipePanel .pipe-fields{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+  #pipePanel .pipe-fields label{font-size:12px}
+}
+@container (max-width:772px){
+  #pipePanel .pipe-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container (max-width:405px){
+  #pipePanel .pipe-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (max-width:268px){
+  #pipePanel .pipe-fields{grid-template-columns:1fr}
+}
 .reset-group {
   margin-left:auto;
   padding:4px 10px;
@@ -248,12 +265,15 @@ select{font:500 14px var(--mono);background:var(--control);color:var(--ink);padd
 .thermal-temperature .field{width:83px;height:32px;padding:0 6px;gap:4px}
 .thermal-temperature .field input{font-size:14px;min-width:0}
 #capsDetail .compact-globals {
-  grid-template-columns:repeat(2,minmax(0,1fr)) repeat(2,minmax(0,1.1fr)) minmax(0,1.04fr) minmax(147px,1.32fr) minmax(135px,1.25fr);
-  gap:8px;align-items:end;
+  grid-template-columns:repeat(2,1fr) 1.18fr 1.13fr 1.45fr 1.35fr 1.16fr;
+  gap:7px;align-items:end;
 }
 .compact-globals > :is(label,.cap-setting) {
-  display:grid;gap:4px;min-width:0;
+  display:grid;gap:4px;min-width:0;grid-template-columns:minmax(0,1fr);white-space:nowrap;
 }
+.compact-globals .cap-caption{gap:2px}
+#capsDetail .compact-globals>label,.compact-globals .cap-caption{line-height:20px}
+#capsDetail .compact-globals>label>select{padding-right:21px;background-position:right 5px center}
 .stage-fold .compact-globals :is(input,select):not(.caption-unit) {height:30px;margin:0}
 .count-field{display:flex;align-items:center;padding-right:6px;min-width:0;border-radius:5px;border:1px solid var(--line);background:var(--control)}
 #capsDetail .count-field input{flex:1 1 0;width:0;height:28px;outline:none;border:0}
@@ -297,18 +317,34 @@ select{font:500 14px var(--mono);background:var(--control);color:var(--ink);padd
 #capsOverrides .stage-decision{gap:4px}
 #capsOverrides .stage-decision select{padding-inline:5px 21px}
 #cmpWarning{color:var(--warning-text)}
+/* Keep unit captions attached to their fields. Move complete fields at narrow widths. */
+@container (width > 960px){
+  html:lang(en) #capsDetail .compact-globals{
+    grid-template-columns:repeat(2,1fr) 1.1fr 1.05fr 1.26fr 1.18fr 1.04fr;
+    column-gap:6px;
+  }
+  #capsOverrides thead th{font:600 12px/1.35 var(--ui)}
+}
+@container (max-width:1080px){
+  html:lang(en) #capsDetail .compact-globals :is(label,.cap-caption,.caption-unit){font-size:12px}
+  html:lang(en) #capsDetail .cap-caption{gap:2px}
+  html:lang(en) #capsDetail .caption-unit{padding-left:1px;padding-right:15px}
+}
 @container (max-width:960px){
   #capsDetail .compact-globals{grid-template-columns:repeat(12,minmax(0,1fr))}
   #capsDetail .compact-globals > *{grid-column:span 3}
   #capsDetail .compact-globals > :nth-child(n+5){grid-column:span 4}
 }
-@container (max-width:535px){
+@container (max-width:585px){
   #capsDetail .compact-globals{grid-template-columns:repeat(2,minmax(0,1fr))}
   #capsDetail .compact-globals > :nth-child(n){grid-column:span 1}
   #capsDetail .compact-globals > :last-child{grid-column:span 2}
 }
-@container (max-width:333px){
+@container (max-width:345px){
   #capsDetail .compact-globals > :nth-child(n+3){grid-column:span 2}
+}
+@container (max-width:265px){
+  #capsDetail .compact-globals > :nth-child(n){grid-column:span 2}
 }
 .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
 .metric.nr .dash{background:var(--budget-s)}
@@ -424,7 +460,7 @@ html:lang(en) .stage-overrides thead th{white-space:normal;line-height:1.25}
 html:lang(en) .stage-overrides table{min-width:780px}
 html:lang(en) .voltage-row label,html:lang(en) .sampling-row label{white-space:normal;line-height:1.25;align-items:center}
 html:lang(en) .monitor-heading{flex-wrap:wrap;row-gap:2px}
-@media(max-width:850px){
+@media(max-width:980px){
   .bar{flex-wrap:wrap;row-gap:5px}
   .bar .actions{flex-wrap:wrap}
 }
@@ -646,7 +682,7 @@ input::-webkit-strong-password-auto-fill-button{display:none!important;visibilit
 #monitorHandle h2{white-space:nowrap}
 
 @container(max-width:815px){
-  .amp-toolbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .amp-toolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(128px,1.25fr)}
   .amp-toolbar>label:first-child{grid-column:span 4}
   .amp-toolbar .model-toggle{grid-row:1;grid-column:5}
 }
@@ -773,6 +809,358 @@ input::-webkit-strong-password-auto-fill-button{display:none!important;visibilit
 .hold-extension{position:absolute;top:17px;border-top:2px dotted #126b96;pointer-events:none}
 #scheduleReadout{border-top:1px solid #e1e6f0;padding-top:7px;margin-top:3px;color:#3b5068;font:12px/1.55 var(--mono);overflow-wrap:anywhere}
 
+/* Interactive FFT inspection */
+:root{--hd:#087766}
+:root[data-theme="dark"]{--hd:#64d4bb}
+.spectrum .sweep-head,.spectrum .sweep-head p{flex-wrap:wrap;row-gap:8px}
+.spec-actions,.spec-modes,.spec-rail,.spec-zoom,.bin-step,.spec-inspect,#binReading,#specPan:not([hidden]){display:flex;align-items:center}
+.spec-actions,.spec-rail,.spec-inspect,#binReading{flex-wrap:wrap}
+.spec-actions{gap:8px 15px}
+.spectrum .lock{margin:0;color:var(--ink);font-size:13px;white-space:nowrap}
+.spec-modes{gap:2px;padding:3px;background:var(--subtle);border-radius:7px}
+.spec-modes button,.spec-zoom button,.spec-inspect button{white-space:nowrap;font-size:12px;border-radius:5px;height:27px;padding:0 9px;gap:5px}
+.spec-modes button{color:var(--muted)}
+.spec-modes button svg{width:14px;height:14px}
+.spec-modes button[aria-pressed=true]{color:var(--accent);background:var(--paper);box-shadow:0 1px 3px #16274324}
+.spec-modes button:hover,.spec-list button:hover,#carrierInfo:hover,#peakInfo:hover{color:var(--accent)}
+.spec-rail{justify-content:space-between;gap:5px 14px;padding:10px 13px 2px}
+.spec-rail .chart-legend{padding:0;gap:5px 16px}
+#specChart:not(.is-line) .spectrum-trace-key{height:11px;border:0;border-radius:0;width:15px;background:repeating-linear-gradient(to right,var(--spectrum-line) 0 2px,transparent 2px 4px)}
+.spec-rail .mirrorTick{height:8px;width:8px;border-radius:2px}
+.spec-zoom{gap:4px;margin-left:auto}
+.spec-zoom small{font-size:12px;color:var(--muted);margin-right:6px}
+.spec-zoom button,.spec-inspect button{border:1px solid var(--line);background:var(--control);color:var(--accent);font-weight:570}
+.spec-zoom button:enabled:hover,.spec-inspect button:enabled:hover{background:var(--accent-wash)}
+#specOut,#specIn,.bin-step button{padding:0;width:27px;font:18px/1 var(--ui)}
+#spectrumHolder{height:clamp(274px,32vh,362px)}
+#spectrum{cursor:crosshair;user-select:none;-webkit-user-select:none;outline-offset:-3px}
+#spectrum [data-k]{cursor:pointer}
+#spectrum .spec-tag text{font:600 11.5px var(--mono)}
+#spectrum .spec-tag:hover rect{stroke-opacity:1;fill:var(--subtle)}
+#specTip{white-space:pre-line;max-width:calc(100% - 6px);z-index:2}
+#specBand{position:absolute;border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);pointer-events:none}
+#specPan{margin:0 14px 7px;gap:12px;font:12px var(--mono);color:var(--muted)}
+#specScroll{flex:1;min-width:40px;cursor:ew-resize;accent-color:var(--accent)}
+.spec-inspect{padding:8px 13px;gap:8px 16px;border-top:1px solid var(--row-line);background:var(--subtle)}
+.bin-step{gap:4px;font:600 12px var(--mono)}
+.bin-step label{margin-right:3px;color:var(--muted)}
+#binInput{border:1px solid var(--line);background:var(--control);color:var(--ink);font:600 13px var(--mono);width:66px;height:27px;padding:3px 5px;border-radius:5px;text-align:center;appearance:textfield}
+#binInput::-webkit-inner-spin-button,#binInput::-webkit-outer-spin-button{margin:0;-webkit-appearance:none}
+#binReading{font:550 12px/1.5 var(--mono);gap:4px 16px}
+#binReading em{color:var(--accent);font-style:normal}
+#specNear{margin-left:auto}
+#carrierInfo,#peakInfo{cursor:zoom-in;width:fit-content;max-width:100%;border-radius:3px}
+.spec-list{margin:0 18px 10px;color:var(--ink);font-size:13px}
+#specToggle{font:600 12px/1.5 var(--ui);color:var(--accent);padding:2px 0;gap:5px;flex-wrap:wrap;justify-content:flex-start;text-align:left}
+#specToggle::before{content:"";border:4px solid transparent;border-left:6px solid currentColor;border-right:none}
+#specToggle[aria-expanded=true]::before{transform:rotate(90deg)}
+#specToggle:hover{color:var(--accent-strong)}
+#specMatch{font-size:12px;color:var(--muted);font-weight:400;overflow-wrap:anywhere}
+.spec-list .assist{margin:0 0 6px}
+.spec-table-wrap{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.spec-list table{width:100%;min-width:490px;margin:0;font:12px var(--mono);border-collapse:collapse;table-layout:auto}
+.spec-list td,.spec-list th{padding:6px 11px;white-space:nowrap;text-align:right;border-bottom:1px solid var(--row-line)}
+.spec-list th{background:var(--subtle);color:var(--muted);position:sticky;top:0}
+.spec-list th:first-child,.spec-list td:first-child{text-align:left}
+.spec-list tbody tr{cursor:zoom-in}
+.spec-list tr:hover{background:var(--accent-wash)}
+.spec-list .spec-peak-row{color:var(--spur);font-weight:600}
+.spec-list button{display:inline-flex;padding:0;font:600 12px var(--mono);color:var(--accent)}
+.spec-list button:hover{text-decoration:underline}
+.spectrum .record{gap:3px 14px;padding:4px 16px}
+.spectrum .record>span:not(#toneDelta){white-space:nowrap}
+.spectrum .record .lock{font-size:12px}
+.spectrum .record button{padding:3px 4px;margin-left:auto;white-space:nowrap}
+.spectrum .record b,.spectrum-read b{font-size:12px}
+#toneDelta{color:var(--accent);font:12px/1.5 var(--mono)}
+#toneDelta:empty,.spectrum [hidden]{display:none!important}
+.spec-sr{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:820px){
+ .spec-rail,.spec-inspect{padding:8px}
+ .spec-actions,.spec-rail .chart-legend{gap:6px 10px}
+ .spec-list{margin:0 12px 9px}
+ .spectrum .record,.spectrum-read{padding-inline:11px;column-gap:10px}
+ #binReading{order:3;flex:1 0 100%;gap:3px 12px}
+}
+@media(max-width:520px){
+ .spectrum .sweep-head p,.spec-zoom small,.spec-actions .lock{font-size:11.5px}
+ .spec-zoom{margin-left:0}
+ .spec-rail .chart-legend{gap:5px 12px}
+ .spec-rail .chart-legend span{gap:5px}
+ .spec-modes button{padding:0 6px}
+ .spec-inspect{column-gap:4px}
+ #spectrum text{font-size:10.5px}
+ .spectrum .spectrum-read b{font-size:11.5px}
+ .spectrum .record>span:not(#toneDelta){white-space:normal}
+}
+
+/* In narrower panels keep the two actions together below the readings. */
+.spectrum{container:fft / inline-size}
+@container fft (max-width:855px){
+ .spectrum-foot{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;padding:6px 12px}
+ .spectrum .record,.spectrum-read{display:contents}
+ .spectrum-read>div{flex:1 0 auto}
+ .spectrum-foot #specToggle,.spectrum-foot #resample{order:1}
+ .spectrum-foot #specToggle{flex:1 0 auto;max-width:100%}
+ .spectrum-foot .spec-list,.spectrum-foot .mirror-list{order:2;flex:1 0 100%;min-width:0;margin:3px 0}
+}
+@container fft (max-width:535px){
+ .spectrum-read>div{gap:2px 6px;flex:1 1 100%;flex-wrap:wrap;justify-content:space-between;white-space:normal}
+ .spectrum-foot{padding:6px 9px}
+}
+
+/* A narrow page starts with the live readings. The jump bar keeps the controls
+   and the floating summary reachable without covering an input or a chart. */
+.phone-nav,.plot-anchor,.spec-zoom .touch-hint{display:none}
+@media(min-width:731px){
+  .metric{container-type:inline-size}
+  .metric strong{font-size:min(clamp(24px,3.05vw,43px),calc((100cqi - 30px)/3.3))}
+}
+@media(min-width:1200px) and (max-width:1399px){
+  .metrics{gap:8px}
+  .metric{padding:13px 10px}
+}
+@media(min-width:731px) and (max-width:980px){
+  .bar{padding-block:7px}
+  .bar .actions{gap:7px 12px}
+  .bar .brand-sub,.bar .display-pickers label>span,.bar .theme-picker::before{display:none}
+}
+@container (max-width:350px){
+  html:lang(en) .pie-legend{grid-template-columns:1fr}
+}
+@media(pointer:coarse),(max-width:730px){
+  .spec-zoom small:first-child{display:none}
+  .spec-zoom .touch-hint{display:block}
+  #spectrum{touch-action:pan-y pinch-zoom}
+}
+html:lang(en) #capsDetail :is(#commonStrategy,.stage-decision select){font:550 13px var(--ui)}
+@media(max-width:730px){
+  html{-webkit-text-size-adjust:100%;scroll-padding-top:52px}
+  .wrap{width:calc(100% - 20px)}
+  .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;padding-block:6px}
+  .bar .actions{display:contents}
+  .bar .display-pickers{grid-area:1 / 2;gap:4px}
+  .bar .display-pickers label>span,.bar .display-pickers .theme-picker::before{display:none}
+  .bar .display-pickers select{font-size:12px;height:33px;padding-inline:6px 18px;background-position:right 4px center}
+  .bar .brand{font-size:14px;letter-spacing:0;gap:5px}
+  .bar .header-info{grid-area:2 / 1 / 3 / -1;justify-self:start;gap:9px}
+  .bar #export{grid-area:2 / 2;justify-self:end;min-height:33px;padding:5px 9px;font-size:12px}
+  .bar .quiet{min-height:33px;font-size:12px;gap:4px}
+  .intro{padding:12px 0 5px;display:block;position:relative}
+  .intro h1{font-size:clamp(20px,6.3vw,26px);line-height:1.2}
+  .intro .intro-copy p{font-size:11px;gap:4px;margin-top:6px;flex-wrap:wrap;padding-right:75px}
+  .intro .author-signature{position:absolute;right:1px;bottom:3px}
+  .author-signature span{display:none}
+  .intro .author-signature b{font-size:20px}
+  .phone-nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-evenly;
+    margin:0 0 10px;padding-block:3px;border-bottom:1px solid var(--line);background:var(--paper)}
+  .phone-nav a,.phone-nav button{display:grid;place-items:center;flex:1 0 auto;min-height:36px;text-decoration:none;
+    background:transparent;color:var(--ink);border-radius:6px;font:600 13px var(--ui);padding:0 4px;touch-action:manipulation}
+  .phone-nav button,.phone-nav a:active,.phone-nav a:focus-visible{color:var(--accent);background:var(--accent-wash)}
+  .phone-nav button{border:1px solid var(--line)}
+  .live-monitor:not(.monitor-open){display:none}
+  .live-monitor.monitor-open{z-index:12;right:10px;overscroll-behavior:contain}
+  html:lang(en) .monitor-open .monitor-heading{flex-wrap:nowrap}
+  .monitor-open .monitor-heading{padding:7px;gap:4px}
+  .monitor-open #monitorHandle{flex:1 1 0;gap:3px 6px}
+  .monitor-open #monitorCount{margin-left:14px}
+  .monitor-open #monitorToggle{min-width:34px;min-height:34px;justify-content:center}
+  .plot-anchor{display:block;height:0;margin-bottom:-10px}
+  .workspace{grid-template-columns:minmax(0,1fr);gap:10px;padding-bottom:env(safe-area-inset-bottom)}
+  .workspace .results,.workspace .side-stack{display:contents}
+  .workspace [hidden]{display:none!important}
+  #warning{order:-5;overflow-wrap:anywhere}
+  #performance{order:-4;gap:6px}
+  .spectrum{order:-3}
+  #inputPanel{order:-2}
+  #pipePanel,#detailsPanel{order:-1}
+  .workspace :is(.parameters,.pipe-panel,.sweep,.later-diagnostics){min-width:0}
+  .metric{padding:8px 11px}
+  .metric-name{font-size:12px;line-height:1.2}
+  .metric p{display:flex;gap:4px;margin:4px 0 0}
+  .metric strong{font-size:clamp(22px,6.2vw,29px)}
+  .metric small{display:none}
+  .metric p b{font-size:11px;margin:0}
+  .sweep .sweep-head,.parameters .panel-head{padding:10px 11px;gap:7px;flex-wrap:wrap}
+  .sweep-head h2,.panel-head h2,.pipe-panel h2{font-size:17px}
+  .spectrum .sweep-head{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .spectrum .sweep-head>div:first-child,.spectrum .spec-actions{display:contents}
+  .spectrum .sweep-head h2{grid-area:1/1}
+  .spectrum .spec-actions .lock{grid-area:3/2;justify-self:end}
+  .spectrum .spec-modes{grid-area:3/1;justify-self:start}
+  .spectrum .sweep-head p{grid-area:2/1/3/-1;margin:0;gap:3px 6px;font-size:11.5px;line-height:1.4}
+  .spectrum .fft-control{grid-area:1/2;justify-self:end;gap:5px;font-size:12px}
+  .spectrum .fft-control select{height:33px;min-width:72px}
+  .spectrum .chart{margin:0 6px}
+  .spectrum .spec-rail{padding:7px 8px 0;gap:6px}
+  .spectrum .spec-rail .chart-legend{gap:4px 10px}
+  .spectrum .spec-rail .chart-legend span{font-size:11px;gap:4px}
+  .spec-zoom{width:100%;margin:0;gap:5px}
+  .spec-zoom small{margin-right:auto}
+  .spec-modes button,.spec-zoom button,.spec-inspect button,.spectrum .record button,#specToggle{height:34px}
+  #specIn,#specOut,.bin-step button{width:34px}
+  #spectrumHolder{height:clamp(224px,31svh,318px)}
+  #specPan{flex-wrap:wrap;gap:4px;margin-inline:10px}
+  #specScroll{min-width:96px;height:30px}
+  #specInspect{gap:5px;justify-content:space-between;padding:7px}
+  #binInput{font-size:16px;height:34px;width:70px}
+  #binReading{column-gap:9px}
+  .spectrum .spectrum-foot{font-size:12px;gap:4px 8px}
+  .spectrum .spectrum-foot .spec-list{width:100%}
+  .spec-table-wrap,.schedule-scroll,.stage-scroll{overscroll-behavior-inline:contain}
+  .spec-list :is(td,th){padding:9px 6px}
+  html:lang(en) .lane-cal-row{grid-template-columns:68px repeat(2,minmax(0,1fr))}
+  html:lang(en) .bandwidth-row{grid-template-columns:68px minmax(0,1fr)}
+  .param-body{display:block;padding:0 12px 12px}
+  .param-body .time{margin-top:12px;border-top:1px solid var(--line)}
+  .param-body .front-fold{margin:6px 0 0;padding:0}
+  .param-body .front-fold summary{padding-block:9px}
+  .param-body .voltage{padding-bottom:8px}
+  .workspace input[type=range]{min-height:24px}
+  .workspace input[type=checkbox]:not([role=switch]){min-width:16px;min-height:16px}
+  .workspace input[type=number]:not([disabled]),.workspace select:not(.caption-unit){min-height:36px}
+  .workspace .section-reset,.workspace .reset-group{min-height:32px}
+  .pipe-panel{padding:12px}
+  #bitStatus{white-space:nowrap}
+  #pipePanel .budget-head>span{display:flex;flex-wrap:wrap;gap:1px 6px;align-items:baseline}
+  #pipePanel .error-settings .effect-toggle{white-space:normal}
+  .pipe-panel .budget-head,.pipe-panel .pipe-title,.thermal-card .panel-head{flex-wrap:wrap;gap:5px 10px}
+  #pipePanel .error-grid{grid-template-columns:minmax(0,1fr)}
+  #pipePanel .error-settings .gain-input input[type=number]{width:64px}
+  .stage-fold summary small{font-size:11px}
+  .stage-fold+.stage-fold{padding-top:9px;margin-top:9px}
+  .stage-fold>summary .reset-group{margin:3px 0 3px 6px}
+  #detailsPanel .stage-fold[open]>summary{line-height:1.8}
+  .stage-fold[open] summary small{display:block;margin-left:0}
+  .fold-timing,.fold-timing .skew-mode,.fold-timing select{max-width:100%}
+  .stage-fold .assist,.sweep .sweep-head p,.diag-note,.probe,.lin-method{overflow-wrap:anywhere}
+  #detailsPanel :is(.stage-fold>summary,.reset-group,.section-reset),.later-diagnostics>summary,button{touch-action:manipulation}
+  .later-diagnostics>summary{font-size:15px}
+}
+@media(max-width:390px){
+  .bar .brand{font-size:13px}
+  .bar .logo{width:24px;height:24px}
+  .bar .display-pickers select{font-size:11px}
+  .bar .header-info .quiet svg,.bar #export svg{display:none}
+  .bar .header-info .quiet,.bar #export,.phone-nav a,.phone-nav button{font-size:12px}
+  .spectrum .spec-rail .chart-legend{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .spectrum .spec-modes button svg{display:none}
+  .metric{padding:8px}
+  .pipe-panel{padding:10px}
+  .spec-zoom small{font-size:11px}
+  .spec-inspect .bin-step{gap:3px}
+  #binInput{width:61px;padding:3px}
+  #specNear{padding-inline:6px}
+  #binPrev,#binNext{width:31px}
+  .param-body{padding-inline:9px}
+}
+@media(max-width:354px){
+  .bar .brand .logo{display:none}
+  .bar .display-pickers select{padding-left:3px}
+  .bar .header-info{gap:7px}
+  .bar .quiet,.bar #export{padding-inline:3px;font-size:11px}
+  .phone-nav :is(a,button){font-size:11px;padding:0 3px}
+  .spectrum .sweep-head h2{font-size:15px}
+  .param-body .sampling-row label{font-size:11.5px}
+  .sampling-row .channel-select{padding-inline:5px 15px;background-position:right 3px center}
+  .sampling-row .field .inline-unit{font-size:11px}
+  .spectrum .fft-control{font-size:0;gap:0}
+  .spectrum .spec-zoom small{max-width:120px}
+  .spec-inspect .bin-step label{font-size:11px}
+  .spec-inspect button#specNear{font-size:11px;padding:0 5px}
+  .spectrum .spec-inspect .bin-step{gap:2px}
+  .intro .intro-copy p{font-size:10.5px;gap:3px}
+}
+@media(min-width:540px) and (max-width:730px){
+  #performance{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .metric strong{font-size:23px}
+}
+
+/* On compact panels reuse the same inputs, rows and validation as the table.
+   Attribute captions follow the original headers when units or language change. */
+@container (max-width:705px){
+  #detailsPanel :is(#capsOverrides,#quantOverrides) table{min-width:0;display:block;margin:0}
+  :is(#capsOverrides,#quantOverrides) thead{display:none}
+  #errorRows,#phaseRows{display:block}
+  #errorRows tr:not(.cap-detail-row),#quantOverrides #phaseRows tr:not(.bit-row){
+    display:grid;align-items:start;position:relative;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px 12px;height:auto;border-top:1px solid var(--line);padding:7px 1px 12px;
+  }
+  #capsOverrides #errorRows tr>:is(th,td),#quantOverrides #phaseRows tr>:is(th,td){
+    width:auto;border:none;padding:0;min-width:0;line-height:1.4;white-space:normal;position:static}
+  #detailsPanel :is(#errorRows,#phaseRows) tr>th{
+    grid-column:1/-1;font:650 14px/36px var(--mono);color:var(--accent);background:var(--subtle);
+    border-radius:5px;padding-inline:8px;z-index:auto}
+  :is(#errorRows,#phaseRows) td[data-caption]::before{
+    display:block;content:attr(data-caption);margin-bottom:4px;color:var(--muted);font:500 12px/1.4 var(--ui)}
+  #detailsPanel :is(#errorRows,#phaseRows) tr:not(.cap-detail-row,.bit-row)>td:last-child{
+    position:absolute;top:7px;right:2px;height:36px;display:flex;align-items:center;gap:6px}
+  #detailsPanel :is(#errorRows,#phaseRows) tr>td:last-child::before{margin:0}
+  #detailsPanel #phaseRows tr>td:last-child{padding-right:9px}
+  #detailsPanel #phaseRows .bit-toggle,#errorRows td[data-caption]>.cap-expand{
+    position:static;transform:none;width:38px;height:36px;margin:0;background:var(--accent-wash)}
+  #errorRows tr:not(.cap-detail-row)>:nth-child(8){grid-row:2;grid-column:2}
+  #errorRows tr:not(.cap-detail-row)>:nth-child(7){grid-column:1/-1}
+  #errorRows td:nth-child(7) .stage-decision{gap:10px}
+  #errorRows .cap-detail-row,#phaseRows .bit-row{display:block;height:auto;padding-bottom:10px}
+  #errorRows .cap-detail-row td,#phaseRows .bit-row td{display:block}
+  #capsOverrides .cap-elements{display:block;max-height:min(65svh,550px);overscroll-behavior:contain}
+  #capsOverrides .cap-elements .cap-stage-tools{margin-bottom:10px}
+  #capsOverrides .cap-element-grid{grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr))}
+  #capsOverrides .cap-branch{padding-block:7px;border-top:1px solid var(--row-line)}
+  #capsOverrides .cap-branch label{overflow-wrap:anywhere}
+  #quantOverrides #phaseRows tr:not(.bit-row) :is(input,select){height:35px;font-size:14px}
+  #phaseRows tr:not(.bit-row)>td:nth-child(6):has(input[hidden]){display:none}
+  #phaseRows tr:not(.bit-row):has(td:nth-child(6)>input:not([hidden]))>td:nth-child(8){grid-column:1/-1}
+  #phaseRows :is(td:nth-child(7),td:nth-child(8))>span{line-height:34px}
+  #timingOverrides table{min-width:0;display:grid;grid-template-columns:60px repeat(2,minmax(0,1fr));align-items:center}
+  #timingOverrides :is(thead,tbody,tr){display:contents}
+  #timingOverrides tr>:is(th,td){grid-row:var(--stage-row,1);width:auto;min-width:0;position:static;
+    padding:5px 3px;align-content:center;min-height:40px;background:none;border:none}
+  #timingOverrides thead th{grid-column:1}
+  #timingOverrides table tr>th:first-child{width:auto;position:static}
+  #timingOverrides table tr>th{white-space:normal;line-height:1.3}
+  #timingOverrides tbody tr:first-child>*{grid-column:2}
+  #timingOverrides tbody tr:last-child>*{grid-column:3}
+  #timingOverrides tbody th,#timingOverrides thead th:first-child{color:var(--muted);font:500 12px var(--ui)}
+  #timingOverrides .error-pair{gap:4px}
+  #timingOverrides .error-pair input[type=number]{padding-inline:4px}
+}
+@container (max-width:360px){
+  #detailsPanel #errorRows tr:not(.cap-detail-row),#detailsPanel #phaseRows tr:not(.bit-row){column-gap:7px}
+  #detailsPanel :is(#errorRows,#phaseRows) td[data-caption]::before{font-size:11.5px}
+  #timingOverrides table{grid-template-columns:54px repeat(2,minmax(0,1fr))}
+  #timingOverrides .error-pair input[type=number]{font-size:12px}
+  #timingOverrides table tr>th{font-size:11px}
+  #ampDetail .amp-toolbar .model-toggle{white-space:normal}
+  #ampOverrides #ampRows td{white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:730px) and (pointer:coarse){
+  /* Keep numeric entry legible without the automatic focus zoom on iOS. */
+  .workspace :is(input[type=number],input[type=text]):focus{font-size:16px!important}
+  .workspace :is(button,select):not(.caption-unit,.inline-unit){min-height:36px}
+  input[type=range]{touch-action:pan-y}
+}
+
+/* The same clickable spur records fit on a narrow display without horizontal panning. */
+@container fft (max-width:525px){
+  .spec-table-wrap table,.spec-table-wrap tbody{display:block;min-width:0}
+  .spec-table-wrap thead{display:none}
+  .spec-table-wrap tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 5px;
+    align-items:center;padding:8px;border-bottom:1px solid var(--row-line)}
+  .spec-table-wrap tr:last-child{border:0}
+  .spec-table-wrap td{border:0;padding:0;font-size:11.5px;text-align:left}
+  .spec-table-wrap :is(td:first-child,button){white-space:normal;overflow-wrap:anywhere;text-align:left}
+  .spec-table-wrap td:nth-child(2)::after{content:" MHz"}
+  .spec-table-wrap td:nth-child(3)::before{content:"Bin "}
+  .spec-table-wrap td:nth-child(4)::after{content:" dBFS"}
+  .spec-table-wrap td:nth-child(5)::after{content:" dBc"}
+  .spec-table-wrap td:nth-child(3){grid-row:1;grid-column:2}
+  .spec-table-wrap td:nth-child(2){grid-column:1/-1;color:var(--muted)}
+  .spec-table-wrap td:nth-child(3),.spec-table-wrap td:nth-child(5){text-align:right}
+  .spec-table-wrap td::after,.spec-table-wrap td::before{color:var(--muted)}
+}
+
 </style>
 
 
@@ -794,12 +1182,16 @@ input::-webkit-strong-password-auto-fill-button{display:none!important;visibilit
 <option value="violet">紫色</option><option value="blue">蓝色</option><option value="teal">青绿</option><option value="amber">琥珀</option><option value="pink">粉色</option><option value="red">红色</option><option value="black">全黑字体</option><option value="dark">夜间模式</option>
 </select></label>
 <label class="language-picker"><span>语言</span><select id="languageChoice" aria-label="界面语言">
-<option value="zh-CN" lang="zh-CN" translate="no">简体中文</option><option value="en" lang="en" translate="no" selected>English</option>
+<option value="zh-CN" lang="zh-CN" translate="no">简体中文</option><option value="en" lang="en" translate="no">English</option>
 </select></label></div></div></div></header>
 <main class="wrap">
 <div class="intro"><div class="intro-copy"><h1>时间交织 ADC 频谱分析仪</h1><p><span id="channelStatus">2 路交替采样</span> <i></i> 时域量化 <i></i> 单边相干 FFT</p></div><div class="author-signature" translate="no" lang="en"><span>Design by</span> <b>Synalog</b></div></div>
+<nav class="phone-nav" aria-label="分区导航">
+<a href="#performance">频谱</a><a href="#inputPanel">输入</a><a href="#pipePanel">MDAC</a><a href="#thermalCard">噪声</a><a href="#plots">诊断</a>
+<button type="button" id="phoneMonitor" aria-controls="liveMonitor" aria-expanded="false">总览</button>
+</nav>
 <form class="workspace" autocomplete="off" novalidate>
-<aside class="side-stack"><section class="parameters">
+<aside class="side-stack"><section id="inputPanel" class="parameters">
 <div class="panel-head"><svg><use href="#i-sliders"/></svg><h2>计算参数</h2></div>
 <div class="param-body"><section><h3>采样条件</h3>
 <div class="sampling-row">
@@ -859,7 +1251,7 @@ input::-webkit-strong-password-auto-fill-button{display:none!important;visibilit
 <p class="gain-delta" id="deltaRow">MDAC 相对理想 ADC 的输出码差 RMS <b id="gainDelta">—</b> LSB</p></div></section>
 </aside>
 <div class="results"><div id="warning" role="alert" hidden></div>
-<div class="metrics">
+<div id="performance" class="metrics">
 <article class="metric sn"><div class="metric-name"><span class="dash"></span>SNDR</div><p><strong id="sndr">—</strong><b>dB</b></p><small>信噪失真比</small></article>
 <article class="metric nr"><div class="metric-name"><span class="dash"></span>SNR</div><p><strong id="snr">—</strong><b>dB</b></p><small>信噪比 · 排除 H2–H6</small></article>
 <article class="metric en"><div class="metric-name"><span class="dash"></span>ENOB</div><p><strong id="enob">—</strong><b>bit</b></p><small>有效位数</small></article>
@@ -884,12 +1276,28 @@ input::-webkit-strong-password-auto-fill-button{display:none!important;visibilit
 
 </section>
 <section class="sweep spectrum"><div class="sweep-head"><div><h2>输出频谱</h2><p><b class="spectrum-mode" id="spectrumMode">两路交织 TI Pipelined ADC</b><i></i> 矩形窗 <i></i> 单次 FFT <i></i> DC 排除</p></div>
-<label class="fft-control" for="fftSize">FFT 点数 <select id="fftSize"><option value="128">128</option><option value="256">256</option><option value="512">512</option><option value="1024">1024</option><option value="2048">2048</option><option value="4096">4096</option><option value="8192" selected>8192</option><option value="16384">16384</option><option value="32768">32768</option></select></label></div>
-<div class="chart"><div class="chart-legend"><span><b class="key spectrum-trace-key"></b>ADC 输出</span><span><b class="spot carrierMark"></b>基波</span><span><b class="spot peakMark"></b>最大非基波</span><span id="mirrorLegend"><b class="mirrorTick"></b>预期镜像</span></div>
-<div id="spectrumHolder"><svg id="spectrum" role="img" aria-label="ADC 单边输出频谱，横轴频率，纵轴每个 FFT 频点的 dBFS 电平"></svg><div id="specTip" hidden></div></div></div>
-<div class="spectrum-read"><div><span>基波</span><b id="carrierInfo">—</b></div><div><span>最大非基波</span><b id="peakInfo">—</b></div><div><span>预期交织镜像</span><b id="mirrorInfo">—</b></div></div>
+<div class="spec-actions">
+<div class="spec-modes" role="group" aria-label="频谱显示方式"><button id="specStems" type="button" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14V9M6 14V2M10 14V6M14 14V11"/></svg>离散谱线</button><button id="specLine" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 12L5 5L8 10L11 3L15 9"/></svg>包络线</button></div>
+<label class="lock"><input id="specTags" type="checkbox" checked>杂散标注</label>
+<label class="fft-control" for="fftSize">FFT 点数 <select id="fftSize"><option value="128">128</option><option value="256">256</option><option value="512">512</option><option value="1024">1024</option><option value="2048">2048</option><option value="4096">4096</option><option value="8192" selected>8192</option><option value="16384">16384</option><option value="32768">32768</option></select></label></div></div>
+<div class="chart" id="specChart"><div class="spec-rail"><div class="chart-legend"><span><b class="key spectrum-trace-key"></b>ADC 输出</span><span><b class="spot carrierMark"></b>基波</span><span><b class="spot peakMark"></b>最大非基波</span><span id="mirrorLegend"><b class="mirrorTick"></b>预期镜像</span></div>
+<div class="spec-zoom"><small>框选放大 · 双击复位</small><small class="touch-hint">横拖放大 · 点按定位</small><button id="specOut" type="button" title="缩小频谱" aria-label="缩小频谱">−</button><button id="specIn" type="button" title="放大频谱" aria-label="放大频谱">+</button><button type="button" id="specFull">全频</button></div></div>
+<div id="spectrumHolder"><svg id="spectrum" tabindex="0" role="img" aria-label="ADC 单边输出频谱，横轴频率，纵轴每个 FFT 频点的 dBFS 电平" aria-describedby="specDirections"></svg><div id="specBand" hidden></div><div id="specTip" translate="no" hidden></div></div>
+<div id="specPan" hidden><span id="specBounds" translate="no"></span><input type="range" min="0" step="1" id="specScroll" aria-label="平移频谱窗口"></div>
+<div class="spec-inspect" id="specInspect">
+<div class="bin-step"><label for="binInput">Bin</label><button type="button" id="binPrev" aria-label="上一个频点" title="上一个频点">‹</button><input type="number" step="1" min="0" id="binInput" aria-label="FFT 频点编号"><button type="button" id="binNext" aria-label="下一个频点" title="下一个频点">›</button></div>
+<div id="binReading" aria-live="polite" translate="no"></div>
+<button type="button" id="specNear">逐点放大</button></div></div>
+<span class="spec-sr" id="specDirections">拖动选择频段，点击定位。方向键逐点移动，加减键缩放，Esc 复位。</span>
+<div class="spectrum-foot">
+<div class="spectrum-read"><div><span>基波</span><b id="carrierInfo">—</b></div><div><span>最大非基波</span><b id="peakInfo">—</b></div><div><span>预期交织镜像</span><b id="mirrorInfo">—</b></div>
+<button type="button" id="specToggle" aria-controls="specList" aria-expanded="false">谐波与交织镜像 <small translate="no" id="specMatch"></small></button></div>
+<div class="spec-list" id="specList" hidden>
+<p class="assist">按折叠频率标记候选来源，不代表已检出失真。≈ 表示理论位置落在两格之间，幅度取最近的频点。点击行内频点可放大。图底空心标记中，−∞ 表示零功率，↓ 表示低于显示范围。</p>
+<div class="spec-table-wrap"><table><thead><tr><th>候选来源</th><th>理论频率 (MHz)</th><th>Bin</th><th>dBFS</th><th>dBc</th></tr></thead><tbody id="specRows" translate="no"></tbody></table></div></div>
 <details class="mirror-list" id="mirrorDetails" hidden><summary>查看全部镜像频率</summary><p id="mirrorList"></p></details>
-<div class="record"><span>相干输入 <b id="actualFreq">—</b></span><span>频率分辨率 <b id="binWidth">—</b></span><button type="button" id="resample">更换噪声样本</button></div>
+<div class="record"><span>相干输入 <b id="actualFreq">—</b></span><span>频率分辨率 <b id="binWidth">—</b></span><label class="lock" title="仍使用互质频点，尽量远离分母不超过 12 的低阶频率比。实际输入频率可能偏移。"><input type="checkbox" id="avoidRatios" checked>避开低阶频率比</label><span id="toneDelta" translate="no"></span><button type="button" id="resample">更换噪声样本</button></div>
+</div>
 <p id="timingNote" class="assist" hidden>级内时差相对于单路采样周期较大，后级残差的一阶斜率近似精度有限。</p><p id="clipNote" hidden></p><p id="residueClipNote" class="assist" hidden></p><p id="roundingNote" class="assist" hidden></p></section>
 <section id="detailsPanel" class="pipe-panel">
 <details id="quantDetail" class="stage-fold"><summary>子ADC量化精度与时序配置 <small id="quantStatus">全局参数</small><span id="periodLabel"></span><button type="button" class="reset-group" id="quantReset" aria-label="子ADC量化精度与时序配置：恢复全局参数">恢复全局参数</button><button type="button" class="reset-group" id="phaseReset">重置时序</button></summary>
@@ -911,7 +1319,7 @@ input::-webkit-strong-password-auto-fill-button{display:none!important;visibilit
 <label>Flash 比较器数<span class="count-field"><input id="commonComparators" type="number" step="1" aria-describedby="commonCountHint"><small class="count-hint" id="commonCountHint"></small></span></label>
 <label>全局 SAR 开关策略<select id="commonStrategy"></select></label>
 </div>
-<fieldset id="capsOverrides" class="stage-overrides" aria-label="电容失配、采样电容与比较器的逐级参数"><div class="stage-scroll cap-scroll"><table aria-label="逐级电容失配、采样电容与比较器"><thead><tr><th>级</th><th>σ(Cu)/Cu (%)</th><th>单位 Cu (<span id="stageUnitLabel">fF</span>/侧)</th><th>采样 CΣ (<span id="stageTotalLabel">fF</span>/侧)</th><th>比较器电容 (fF)</th><th>比较器量化时间 (ps)</th><th>开关策略 / 比较器数</th><th>反馈 Cf (pF/侧)</th><th aria-label="展开逐位电容"></th></tr></thead><tbody id="errorRows"></tbody></table></div></fieldset><p class="assist" id="cmpWarning" role="alert" hidden></p><p class="assist cap-note"><span>比较器量化时间默认 0 ps。展开右侧三角可逐个设置，清空恢复本级值。SAR 各位共用一只比较器，Flash 各支路独立判决并立即翻转。</span> 每级的采样电容按本级比较器数或 SAR 阵列换算。展开右侧三角可设置各支路 Cu、SAR 电容权重或 Flash 比较器阈值。在 SAR 展开区点击「添加CDAC冗余位」，即可设置该位电容和判决拍次。「数字重建权重」默认按原始位的理想二进制权重拼码；选择「跟随电容比例」后，原始位和冗余位均按设定电容比例参与编码。清空阈值可恢复理想位置，清空支路电容可恢复本级 Cu。修改整级 Cu 或 CΣ 会等比例缩放支路电容。Flash 比较器数为 0 时直接设置放大级 CΣ。其他情况下，Cu 和 CΣ 可任选一项输入，另一项自动换算。修改位数或类型时保留最后编辑的一项。清空该级数值可恢复全局设置。<span id="capBasisNote"></span></p></details>
+<fieldset id="capsOverrides" class="stage-overrides" aria-label="电容失配、采样电容与比较器的逐级参数"><div class="stage-scroll cap-scroll"><table aria-label="逐级电容失配、采样电容与比较器"><thead><tr><th>级</th><th>σ(Cu)/Cu (%)</th><th>单位 Cu (<span id="stageUnitLabel">fF</span>/侧)</th><th>采样 CΣ (<span id="stageTotalLabel">fF</span>/侧)</th><th>比较器电容 (fF)</th><th>比较器量化时间 (ps)</th><th>开关策略 / 比较器数</th><th>反馈 Cf (pF/侧)</th><th aria-label="展开逐位电容"></th></tr></thead><tbody id="errorRows"></tbody></table></div></fieldset><p class="assist" id="cmpWarning" role="alert" hidden></p><p class="assist cap-note"><span id="capBasisNote"></span> 展开各级可设置支路电容、比较器参数和 SAR 位权。清空逐级输入可恢复全局值。</p></details>
 <details id="ampDetail" class="stage-fold"><summary>级间放大器误差与非线性 <small id="ampStatus"></small><button type="button" class="reset-group" id="ampReset">恢复全局参数</button></summary>
 <div class="amp-toolbar"><label>级间放大器类型<select id="thermalMode"><option value="flip">电荷翻转</option><option value="transfer">电荷再分配</option><option value="open">开环放大器</option></select></label>
 <label>Ibias (mA)<input id="commonIbias" type="number" min="0" step="any" placeholder="∞"></label>
@@ -939,7 +1347,7 @@ input::-webkit-strong-password-auto-fill-button{display:none!important;visibilit
 </div><div class="skew-mode"><label for="skewMode">级内 skew 基准</label><select id="skewMode"><option value="interleave">同一级各交织通道的时差</option><option value="absolute">相对本级标称采样时刻</option></select></div>
 </div>
 <fieldset id="timingOverrides" class="stage-overrides" aria-label="各级 jitter 与 skew 参数"><div class="stage-scroll"><table aria-label="级内 jitter 与 skew"><thead><tr><th scope="col">参数</th></tr></thead><tbody id="timingRows"><tr><th scope="row">Jitter RMS (fs)</th></tr><tr><th scope="row">Skew (fs)</th></tr></tbody></table></div></fieldset></details></section>
-<details class="later-diagnostics" id="laterDiagnostics"><summary>各级余差曲线</summary><div id="laterCharts"><section class="sweep diagnostic"><div class="sweep-head"><div><h2 id="diagTitle">MDAC1 余差传输曲线</h2><p id="diagSubtitle"></p></div></div>
+<div id="plots" class="plot-anchor"></div><details class="later-diagnostics" id="laterDiagnostics"><summary>各级余差曲线</summary><div id="laterCharts"><section class="sweep diagnostic"><div class="sweep-head"><div><h2 id="diagTitle">MDAC1 余差传输曲线</h2><p id="diagSubtitle"></p></div></div>
 <div class="chart"><div class="diag-tools"><div class="chart-legend" id="diagLegend"></div><label id="axisOption" class="axis-option" hidden><input id="fullScaleAxis" type="checkbox">仅显示本级理想量化范围</label></div><div class="diag-chart-holder" id="chartHolder"><svg class="diag-chart" id="chart" role="img" aria-label="MDAC1 输入与余差电压"></svg></div></div>
 <div class="diag-domain" id="diagDomain" hidden><span id="domainReadout"></span><label><input id="followProbe" type="checkbox" checked>跟随前级探测点</label></div>
 <div class="probe"><label for="probeVin">探测输入 <b id="probeVolts">—</b></label><input id="probeVin" type="range" min="-1" max="1" step="0.001" value="0.33" aria-label="MDAC1 探测差分输入，占满量程峰值比例"><span class="probe-result" id="probeResult"></span></div>
@@ -1029,7 +1437,11 @@ input::-webkit-strong-password-auto-fill-button{display:none!important;visibilit
 <p>系数 2 对应完全差分两侧的独立噪声。各级按后级采样时刻的小信号增益折算。压摆时噪声预算为小信号近似。预算仅读取开关采样和独立反馈复位产生的噪声。实际电路中的运放噪声、寄生与开关相位相关项需按电路另行评估。仅噪声限值按当前输入正弦的 RMS 计算，SNDR = 20 log₁₀(V信号,RMS/σ输入)，ENOB = (SNDR − 1.7609)/6.0206。打开热噪声开关后，采样噪声在本级判码前注入，独立 Cf 复位噪声在本级残差输出注入。每级、各通道和各次采样均独立。</p>
 <h3>前端单项误差</h3><p>前端旁的读数按该项设定值单独计算，即使未勾选整体开关也能预览。使用同一相干输入、FFT 长度和噪声种子，用浮点采样分别计算 jitter、skew、增益误差或失调，排除量化、热噪声和其余非理想项。误差为零时理论读数记为 ∞。随机 jitter 的 SFDR 随 FFT 记录变化。0 MHz 按零直流输入处理，交流指标记为 —。正频率按实际显示的相干频点仿真。</p>
 <h3>输入与理想 DAC 重建</h3><p>输入曲线按 FFT 使用的相干频率和初相位绘制。对同一记录中的偏移二进制输出码 D，理想 DAC 电压为 [(D + 0.5)/2ᴺ − 0.5] × Vpp，每个电平保持一个总采样周期。窗口 RMS 误差取标称采样时刻的 DAC 电压与理想输入电压之差。</p>
-<h3>FFT 读数</h3><p>单边频谱以满量程正弦的 RMS 功率为 0 dBFS。计算使用全部原始 FFT 频点，图中同一像素列按该列的频点范围保留峰值。搜索排除直流与已知基波，保留谐波、镜像、噪声峰和奈奎斯特频点。</p>
+<h3>频谱浏览与标注</h3>
+<p>离散谱线逐点绘制，包络线连接每列像素的峰值。框选频段或点击频点后逐点放大。输入 Bin 编号或用左右键逐点移动。直流不参与动态指标，仍可读取 Bin 0。</p>
+<p>HD2、HD3、HD4 取实际相干频率的倍频。TI 镜像按 h·fin + j·Fs/M 折叠到第一奈奎斯特区。h 为 0 时标出通道失调位置，h 为 1 时对应基波镜像。重合标记不区分各来源的功率。</p>
+<p>避开低阶频率比时，在原奈奎斯特区选择最接近目标的互质频点，尽量让第 2 至 12 次谐波远离非零采样率整数倍。保护间隔为 min(128, N/64) 个频点，搜索范围为目标附近 ±(⌈N/128⌉+2) 格。无解时保留最近互质频点。该选项会改变仿真激励，不能消除非线性。</p>
+<h3>FFT 读数</h3><p>单边频谱以满量程正弦的 RMS 功率为 0 dBFS。计算使用全部原始 FFT 频点，显示模式与缩放不改变计算结果。搜索排除直流与已知基波，保留谐波、镜像、噪声峰和奈奎斯特频点。</p>
 <div class="equations">SFDR = 10 log₁₀(P基波 / P最大非基波频点)<br>SNDR = 10 log₁₀(P基波 / ΣP其他非直流频点)<br>SNR = 10 log₁₀(P基波 / ΣP噪声频点)，排除 DC、基波以及折叠后的二至六次谐波频点<br>ENOB = (SNDR − 1.7609) / 6.0206</div>
 <p>当噪声底主导时，最大非基波频点可能是随机峰。单次 FFT 的 SFDR 随记录长度和随机样本变化；稳定杂散主导时，改变 jitter 后 SFDR 也可能变化很小。ENOB 按当前激励的 SNDR 换算，不补偿输入幅度回退。</p>
 <h3>误差预算</h3><p>预算按未削顶单音估算，量化噪声用 1 LSB/√12 RMS，额外白噪声用输入的 RMS 电压。增益和失调按各路相对通道均值的方差估算。各项换算为功率后计算占比。MDAC 的增益、电容和级内时序误差另用输出码差 RMS（LSB）表示，对照为相同前端采样及白噪声下的理想 N bit 量化结果。顶部四项指标、Jitter 扫描和 CSV 均从量化输出的 FFT 直接计算。</p>
@@ -1945,6 +2357,7 @@ const PipelineADC = (() => {
   return {outputVoltage,acquisitionWindow,inputLoadPf,sarLoadFf,sarStepScale,feedbackPf,comparisonIssue,advance,flashOutput,exceedsRange,capacitorGroups,sarSequence,unitRatio,amplifier,settledOutput,maxBits,inspect,configuredStages,converter,gaussian,thermalBudget,arrayUnits,strategies,stageDiagnostic,stageOutputRange,flashThreshold,precision,amplifierOnly,codeWidth,coverageMinimum};
 })();
 
+;
 "use strict";
 const TimingModel = (() => {
   const tau = 2 * Math.PI;
@@ -1985,11 +2398,33 @@ const TimingModel = (() => {
     while(!coprime(upper,n))upper++;
     return lower>0 && target-lower<=upper-target?lower:upper;
   }
+  // For a reduced p/q the q-th harmonic wraps to within |q*k - p*N|
+  // bins of DC. Search by distance from the requested tone, never by FFT
+  // power. The bounded search keeps the same Nyquist zone and limits detuning.
+  function separatedTone(k,n){
+    const guard=Math.min(128,n/64);
+    for(let q=2;q<=12;q++){
+      const multiple=Math.round(q*k/n);
+      if(multiple && Math.abs(q*k-multiple*n)<guard)return false;
+    }
+    return true;
+  }
+  function chooseCycles(target,n,avoid){
+    const nearest=coherentCycles(target,n);
+    if(!avoid || separatedTone(nearest,n))return nearest;
+    const radius=Math.ceil(n/128)+2;
+    let best=0,distance=Infinity;
+    for(let k=Math.max(1,Math.ceil(target-radius));k<=Math.min(n/2-1,target+radius);k++){
+      const delta=Math.abs(k-target);
+      if(delta<distance && coprime(k,n) && separatedTone(k,n)){best=k;distance=delta;}
+    }
+    return best||nearest;
+  }
   function coherentTone(p){
     const n=p.size,df=p.rate*1000/n,target=Math.min(n,p.freq/df);
     // Keep the physical frequency in its requested Nyquist zone.
     const secondZone=target>n/2;
-    const folded=p.freq===0?0:coherentCycles(secondZone?n-target:target,n);
+    const folded=p.freq===0?0:chooseCycles(secondZone?n-target:target,n,p.avoidRatios);
     const cycles=secondZone?n-folded:folded;
     return {cycles,df,actual:cycles*df};
   }
@@ -2065,7 +2500,7 @@ const TimingModel = (() => {
     const bandwidthPhase=bandwidth.map(h=>p.frontBandwidthOn?h.phase:0);
     const dcOffsets=offsetErrors.map(v=>p.frontOffsetOn?v:0);
     const varies=values=>values.some(v=>v!==values[0]);
-    const hasMirror=channels>1 && (varies(offsets) || varies(gains) || varies(bandwidthPhase) || (p.pipeline?.skewMode!=="absolute" && stages.some(s=>s.skewFs)));
+    const hasMirror=channels>1 && (stages.some(s=>s.capPct>0) || varies(offsets) || varies(gains) || varies(bandwidthPhase) || (p.pipeline?.skewMode!=="absolute" && stages.some(s=>s.skewFs)));
     // Fold the input harmonics onto the one-sided FFT grid before summing noise.
     const harmonics=new Set();
     for(let order=2;order<=6;order++){
@@ -2237,11 +2672,12 @@ const TimingModel = (() => {
       if(cycles===0)return 0;
       return amp*p.vpp/2*Math.sin(tau*((wrapped*sample)%n)/n+initialPhase);
     }
-    return {evaluate,isolated,thermal,budget,inputVolts,df,actual,carrierBin,mirrorBins,offsets,gains,bandwidth,bandwidthPhase,hasMirror,largeStageDelay};
+    return {evaluate,isolated,thermal,budget,inputVolts,df,actual,cycles,carrierBin,mirrorBins,offsets,gains,bandwidth,bandwidthPhase,hasMirror,largeStageDelay};
   }
-  return {prepare,recordLength,coherentTone,bandwidthResponses};
+  return {prepare,recordLength,coherentTone,bandwidthResponses,separatedTone};
 })();
 
+;
 "use strict";
 // Uniform DC code-density test. Keep the whole input range even when displaying
 // a small code window: offsets and folded-back branches can move its transitions.
@@ -2305,7 +2741,7 @@ const StaticLinearity = (() => {
 })();
 
 </script>
-<script type="text/plain" id="fft-scan-worker">
+<script id="fft-scan-worker" type="text/plain">
 "use strict";
 
 self.onmessage = ({data}) => {
@@ -2367,6 +2803,7 @@ const DisplayUnits=(()=>{
   return {read,write,display,bind};
 })();
 
+;
 "use strict";
 // Ratios keep the shape of a custom array when its stage Cu or CΣ is rescaled.
 function stageCapEditor(stageNumber,stageLabel,mainRow,baseField,totalField,onEdit,isTotalBasis){
@@ -2602,6 +3039,7 @@ function stageCapEditor(stageNumber,stageLabel,mainRow,baseField,totalField,onEd
   return {config,render,showRatios,hide:()=>{detail.hidden=true;},reset:()=>{settings.clear();thresholdsMv.clear();comparatorCaps.clear();comparatorTimes.clear();decode.value="binary";}};
 }
 
+;
 "use strict";
 // Keep phase fractions across sample-rate changes. Only the edited stage is
 // rebalanced, and extra SAR decisions use their configured physical order.
@@ -2916,6 +3354,7 @@ function createStageSettings(id,label,ampRow,phaseRow,control,onEdit,showGlobal,
   return {sync,readAmp,resetPhase,resetAmp,hide};
 }
 
+;
 "use strict";
 
 // One physical sample moves through the stages. A downstream aperture
@@ -3065,6 +3504,7 @@ function createPipelineTiming(){
   return {update(stages,period,invalid){pending={stages,period,invalid};render();}};
 }
 
+;
 "use strict";
 const PipelinePanel=(()=>{
   const node=id=>document.getElementById(id);
@@ -3119,7 +3559,9 @@ const PipelinePanel=(()=>{
     const body=node(id),heading=document.createElement("th");
     heading.scope="col";heading.textContent=label;
     body.closest("table").tHead.rows[0].append(heading);
-    return [heading,...Array.from(body.rows,row=>row.insertCell())];
+    const cells=[heading,...Array.from(body.rows,row=>row.insertCell())];
+    for(const cell of cells)cell.style.setProperty("--stage-row",heading.cellIndex+1);
+    return cells;
   }
   function linkedCaps(total,unit){
     total.dataset.basis="shared";
@@ -3151,7 +3593,11 @@ const PipelinePanel=(()=>{
     };
   }
   function strategyOptions(field){
-    for(const [value,text] of Object.entries(PipelineADC.strategies))field.add(new Option(text,value));
+    for(const [value,text] of Object.entries(PipelineADC.strategies)){
+      const option=new Option(value==="split"?"MSB 分裂":value==="vcm"?"VCM-based":text,value);
+      option.title=text;
+      field.add(option);
+    }
   }
   const limitCount=(value,min,max)=>Math.max(min,Math.min(max,value));
   function setCountBounds(field,min,max){
@@ -3194,6 +3640,19 @@ const PipelinePanel=(()=>{
   }
   let pipelineTiming;
   function setup(onEdit){
+    // Keep labels on narrow stage cards in sync with the shared table units and language.
+    for(const id of ["errorRows","phaseRows"]){
+      const body=node(id),head=body.closest("table").tHead;
+      const syncLabels=()=>{
+        const captions=Array.from(head.rows[0].cells,cell=>cell.textContent.trim());
+        for(const row of body.rows){
+          if(row.cells.length!==captions.length)continue;
+          for(const cell of row.cells)cell.dataset.caption=captions[cell.cellIndex];
+        }
+      };
+      new MutationObserver(syncLabels).observe(head,{childList:true,characterData:true,subtree:true});
+      queueMicrotask(syncLabels);
+    }
     pipelineTiming=createPipelineTiming();
     phaseDefaults=createPhaseDefaults(onEdit);
     options(node("stageCount"),range(1,10),5);
@@ -3364,7 +3823,7 @@ const PipelinePanel=(()=>{
     }
     const sharedCount=PipelineADC.arrayUnits(sharedType,sharedBits,sharedStrategy,inheritedCount(maximum));
     const sharedCaps=commonCaps(sharedCount);
-    node("capBasisNote").textContent=sharedCount===0?"当前全局 CΣ 用于纯放大级。":commonBasis==="unit"?"当前固定全局 Cu，改变阵列或比较器数会重算总电容。":"当前固定全局 CΣ，改变阵列或比较器数会重算单位电容。";
+    node("capBasisNote").textContent=sharedCount===0?"纯放大级直接设置 CΣ。":commonBasis==="unit"?"固定全局 Cu，自动换算 CΣ。":"固定全局 CΣ，自动换算 Cu。";
     const stages=[],sharedMode=node("thermalMode").value;
     let tailStage=null;
     const peakMv=node("vpp").valueAsNumber*500;
@@ -3545,85 +4004,442 @@ const PipelinePanel=(()=>{
   return {setup,read};
 })();
 
+;
 "use strict";
+// All geometry is in integer FFT bins. Keep fractional image locations as
+// integer numerators over M until the last step (non-integral lane frames).
+const SpectrumMath=(()=>{
+  function candidates(cycles,n,m){
+    if(!cycles)return [];
+    const list=[];
+    function add(order,shift){
+      const raw=(order*cycles*m+shift*n)%(n*m);
+      const num=Math.min(raw,n*m-raw),bin=num/m;
+      list.push({order,shift:shift*2>=m?shift-m:shift,bin,k:Math.round(bin),exact:num%m===0});
+    }
+    for(let order=2;order<=4;order++)add(order,0);
+    for(const h of [1,0,2,3,4]){
+      for(let j=1;j<m;j++){
+        if(!h && j>m/2)break;
+        add(h,j);
+      }
+    }
+    return list;
+  }
+  function windowAt(center,span,max){
+    span=Math.min(max,Math.max(4,Math.round(span)));
+    const lo=Math.min(max-span,Math.max(0,Math.round(center-span/2)));
+    return {lo,hi:lo+span};
+  }
+  return {candidates,windowAt};
+})();
+
+const spec={
+  mode:"stems",lo:0,hi:0,k:0,key:"",drag:null,pinned:false,
+  candidates:[],groups:new Map(),marks:[],lastRows:null
+};
+const specText=(cn,en)=>document.documentElement.lang==="en"?en:cn;
+const specDb=power=>power>0?10*Math.log10(power):-Infinity;
+function specNum(x){return Number(x.toPrecision(10)).toString();}
+function featureName(c,verbose=false){
+  const hd=c.order>1?"HD"+c.order:"";
+  if(!c.shift)return hd;
+  if(!verbose)return c.order===0?specText("通道失调","TI offset"):
+    hd?hd+specText(" 镜像"," image"):specText("基波镜像","Fin image");
+  const order=c.order===0?specText("通道失调","Offset"):hd||"Fin";
+  const j=Math.abs(c.shift);
+  return order+(c.order===0?"  ":c.shift<0?" − ":" + ")+(j===1?"":j+"·")+"Fs/"+state.params.channels;
+}
+function matchName(k){
+  if(!el("specTags").checked)return k?"":"DC";
+  const matches=spec.groups.get(k)||[];
+  const names=Array.from(new Set(matches.map(c=>(c.exact?"":"≈ ")+featureName(c))));
+  if(!k)names.unshift("DC");
+  else if(k===state.engine.carrierBin)names.unshift("Fin");
+  return names.join(" / ");
+}
+function specLevel(k){
+  const p=state.point.powers,a=specDb(p[k]);
+  const ref=state.engine.carrierBin?specDb(p[state.engine.carrierBin]):-Infinity;
+  return [fmt(a),Number.isFinite(ref)?fmt(a-ref):"—"];
+}
+function readout(k){
+  const [abs,rel]=specLevel(k);
+  return [specNum(k*state.engine.df)+" MHz",abs+" dBFS",rel+" dBc"];
+}
+function specSelect(k,pin=true){
+  if(!state.point || !Number.isFinite(k))return;
+  spec.k=Math.max(0,Math.min(state.params.size/2,Math.round(k)));
+  spec.pinned=pin;
+  if(spec.k<spec.lo || spec.k>spec.hi){
+    Object.assign(spec,SpectrumMath.windowAt(spec.k,spec.hi-spec.lo,state.params.size/2));
+    drawSpectrum();
+  }else showBin();
+}
+function showBin(){
+  const layout=state.specLayout;
+  if(!layout)return;
+  const {X,Y,top,bottom}=layout,k=spec.k,max=state.params.size/2;
+  el("binPrev").disabled=k<=0;el("binNext").disabled=k>=max;
+  const input=el("binInput");
+  input.max=String(max);
+  if(document.activeElement!==input || !input.validity.valid || input.valueAsNumber!==k)input.value=k;
+  const name=matchName(k);
+  const parts=readout(k);
+  if(name)parts.push(name);
+  el("binReading").replaceChildren(...parts.map((text,i)=>{
+    const tag=document.createElement(i===3?"em":"span");
+    tag.textContent=text;return tag;
+  }));
+  const cursor=el("specCursor");
+  if(cursor){
+    cursor.setAttribute("visibility",spec.pinned?"visible":"hidden");
+    cursor.setAttribute("transform","translate("+X(k)+" 0)");
+    cursor.lastChild.setAttribute("cy",Y(specDb(state.point.powers[k])));
+  }
+}
+function selectSpan(lo,hi,center){
+  if(!state.point)return;
+  Object.assign(spec,SpectrumMath.windowAt((lo+hi)/2,hi-lo,state.params.size/2));
+  if(center!==undefined){spec.k=center;spec.pinned=true;}
+  if(spec.k<spec.lo||spec.k>spec.hi){
+    spec.k=Math.round((spec.hi+spec.lo)/2);spec.pinned=true;
+  }
+  drawSpectrum();
+}
+function specZoom(scale){
+  const center=spec.k,half=(spec.hi-spec.lo)*scale/2;
+  selectSpan(center-half,center+half,center);
+}
+function specFocus(k){
+  if(state.point && Number.isFinite(k))selectSpan(k-16,k+16,k);
+}
+function specReset(){
+  if(!state.point)return;
+  spec.pinned=false;
+  spec.k=state.point.peakBin||state.engine.carrierBin;
+  selectSpan(0,state.params.size/2);
+}
+function setSpecList(open){
+  el("specToggle").setAttribute("aria-expanded",String(open));
+  el("specList").hidden=!open;
+  if(open)listFeatures();
+}
+function listFeatures(force=false){
+  if(el("specList").hidden||!state.point)return;
+  if(!force && spec.lastRows===state.point)return;
+  spec.lastRows=state.point;
+  const body=el("specRows");
+  body.replaceChildren();
+  for(const c of spec.candidates){
+    const row=body.insertRow(),vals=specLevel(c.k);
+    const button=document.createElement("button");
+    button.type="button";button.dataset.bin=c.k;
+    button.textContent=featureName(c,true);
+    button.title=specText("放大至 Bin ","Zoom to bin ")+c.k;
+    row.insertCell().append(button);
+    row.insertCell().textContent=specNum(c.bin*state.engine.df);
+    row.insertCell().textContent=(c.exact?"":"≈ ")+c.k;
+    for(const v of vals)row.insertCell().textContent=v;
+    if(c.k===state.point.peakBin && c.k)row.className="spec-peak-row";
+  }
+}
+function syncSpecControls(){
+  const e=state.engine,m=state.point,p=state.params;
+  const enabled=!!m;
+  for(const id of ["binInput","specNear","binPrev","binNext","specIn","specOut","specFull"])el(id).disabled=!enabled;
+  el("specPan").hidden=true;
+  el("specToggle").hidden=!e?.carrierBin;
+  if(!e?.carrierBin)setSpecList(false);
+  el("toneDelta").textContent="";
+  el("specChart").classList.toggle("is-line",spec.mode==="line");
+  if(!enabled){spec.lastRows=null;el("binReading").textContent="—";el("binInput").value="";return;}
+  const nyq=p.size/2,key=[p.size,p.rate,p.channels,e.cycles].join("/");
+  if(key!==spec.key){
+    spec.key=key;spec.lo=0;spec.hi=nyq;spec.pinned=false;
+    spec.candidates=SpectrumMath.candidates(e.cycles,p.size,p.channels);
+    spec.groups=new Map();
+    for(const c of spec.candidates){
+      if(!spec.groups.has(c.k))spec.groups.set(c.k,[]);
+      spec.groups.get(c.k).push(c);
+    }
+    spec.lastRows=null;
+  }
+  if(!spec.pinned)spec.k=m.peakBin||e.carrierBin;
+  if(spec.k<spec.lo||spec.k>spec.hi)spec.k=Math.round((spec.lo+spec.hi)/2);
+  const span=spec.hi-spec.lo;
+  el("specIn").disabled=span<=4;
+  el("specOut").disabled=el("specFull").disabled=span===nyq;
+  el("specPan").hidden=span===nyq;
+  el("specScroll").max=nyq-span;el("specScroll").value=spec.lo;
+  el("specBounds").textContent="Bin "+spec.lo+" – "+spec.hi;
+  const id=matchName(m.peakBin);
+  el("specMatch").textContent=m.peakBin && id?specText("最大杂散匹配 ","Peak matches ")+id:
+    specText("按频率匹配","Frequency matches");
+  if(p.freq && p.avoidRatios){
+    const delta=e.actual-p.freq,ok=TimingModel.separatedTone(e.carrierBin,p.size);
+    el("toneDelta").textContent="k = "+e.cycles+" · Δfin "+(delta>0?"+":"")+Number(delta.toPrecision(6))+" MHz"+
+      (ok?"":specText(" · 未找到更优频点"," · No suitable bin"));
+  }
+  listFeatures();
+}
+
 function drawSpectrum(){
   const svg=el("spectrum"),holder=el("spectrumHolder"),w=holder.clientWidth,h=holder.clientHeight;
   if(!w || !h)return;
   const m=state.point,engine=state.engine;
-  state.specLayout=null;el("specTip").hidden=true;svg.replaceChildren();
+  state.specLayout=null;el("specTip").hidden=el("specBand").hidden=true;spec.drag=null;svg.replaceChildren();
+  spec.marks=[];syncSpecControls();
   svg.setAttribute("viewBox","0 0 "+w+" "+h);
   const put=(tag,attrs,text)=>svgElement(svg,tag,attrs,text);
   const label=(x,y,t,anchor="start",fill="var(--plot-label)")=>put("text",{x,y,"text-anchor":anchor,fill},t);
   if(!m){label(w/2,h/2,state.noDigital?"当前配置无数字输出":"请检查计算参数","middle");return;}
-  const left=50,right=w-19,top=26,bottom=h-41,nyq=m.powers.length-1;
-  const width=Math.max(1,Math.floor(right-left));
-  const frequency=nyq*engine.df,unit=frequency>=1000?"GHz":frequency>=1?"MHz":"kHz";
+  const left=w<450?42:51,right=w-19,top=27,bottom=h-42;
+  const width=right-left,lo=spec.lo,hi=spec.hi,span=hi-lo;
+  const frequency=hi*engine.df,unit=frequency>=1000?"GHz":frequency>=1?"MHz":"kHz";
   const factor=unit==="GHz"?.001:unit==="kHz"?1000:1;
-  // Per-pixel extrema preserve narrow spurs even for a 16384-point transform.
-  const peaks=new Uint32Array(width),maxDb=new Float64Array(width).fill(-Infinity);
-  const minDb=new Float64Array(width).fill(Infinity),sampleLevels=[];
-  const powerDb=p=>p>0?10*Math.log10(p):-Infinity;
-  for(let k=1;k<=nyq;k++){
-    const px=Math.min(width-1,Math.floor(k/nyq*width)),value=powerDb(m.powers[k]);
-    if(value>maxDb[px]){maxDb[px]=value;peaks[px]=k;}
-    if(value<minDb[px])minDb[px]=value;
-    if(k%8===1 && Number.isFinite(value))sampleLevels.push(value);
+  const db=specDb;
+  const sampleLevels=[];
+  for(let k=1;k<m.powers.length;k+=4){
+    const a=db(m.powers[k]);if(Number.isFinite(a))sampleLevels.push(a);
   }
   sampleLevels.sort((a,b)=>a-b);
-  const median=sampleLevels[Math.floor(sampleLevels.length/2)]??-150;
-  const floor=Math.max(-320,Math.min(-40,Math.floor((median-20)/20)*20));
-  const ceiling=10;
-  const Y=db=>bottom-(Math.max(floor,Math.min(ceiling,db))-floor)/(ceiling-floor)*(bottom-top);
-  const X=k=>left+k/nyq*(right-left);
+  let floor=Math.max(-320,Math.min(-60,Math.floor(((sampleLevels[Math.floor(sampleLevels.length/2)]??-140)-24)/20)*20));
+  if(span<width){
+    for(let k=lo;k<=hi;k++){
+      const v=db(m.powers[k]);
+      if(Number.isFinite(v))floor=Math.max(-320,Math.min(floor,20*Math.floor((v-3)/20)));
+    }
+  }
+  const ceiling=12;
+  const Y=v=>bottom-(Math.max(floor,Math.min(ceiling,v))-floor)/(ceiling-floor)*(bottom-top);
+  const X=k=>left+(k-lo)/span*width;
   const grid=(x1,y1,x2,y2)=>put("line",{x1,y1,x2,y2,stroke:"var(--grid)"});
   label(left,16,"dBFS / bin");
   label((left+right)/2,h-8,"频率 ("+unit+")","middle");
-  const ystep=floor < -155?40:20;
-  for(let db=0;db>=floor;db-=ystep){grid(left,Y(db),right,Y(db));label(left-7,Y(db)+4,String(db),"end");}
-  const ticks=w<460?4:6;
-  for(let i=0;i<=ticks;i++){
-    const x=left+i/ticks*(right-left);grid(x,top,x,bottom);
-    label(x,bottom+16,short(Number((frequency*factor*i/ticks).toPrecision(5))),i===0?"start":i===ticks?"end":"middle");
+  const ystep=Math.ceil(-floor/Math.max(3,Math.floor((bottom-top)/20))/20)*20;
+  for(let v=0;v>=floor;v-=ystep){grid(left,Y(v),right,Y(v));label(left-7,Y(v)+4,String(v),"end");}
+  const count=Math.max(1,Math.min(span,Math.floor(width/(span<100?113:88)),8));
+  const digits=Math.max(0,Math.ceil(-Math.log10(span*engine.df*factor/count))+1);
+  for(let i=0;i<=count;i++){
+    const tick=lo+(span<=128?Math.round(span*i/count):span*i/count);
+    const x=X(tick);
+    grid(x,top,x,bottom);
+    let value=tick*engine.df*factor;
+    const text=(value&&value<.0001)?Number(value.toPrecision(6)).toString():
+      Number(value.toFixed(Math.min(11,Math.max(3,digits)))).toString();
+    label(x,bottom+17,text,i===0?"start":i===count?"end":"middle");
   }
-  let envelope="",trace="";
-  for(let px=0;px<width;px++){
-    if(!peaks[px])continue;
-    const x=(left+px+.5).toFixed(1),high=Y(maxDb[px]).toFixed(1),low=Y(minDb[px]).toFixed(1);
-    envelope+="M"+x+" "+low+"V"+high;
-    trace+=(trace?"L":"M")+x+" "+high;
+  // No per-pixel maxima in stem mode. Even coincident screen pixels retain
+  // distinct x coordinates, so there is no interpolation between FFT bins.
+  const sparse=width/span>=5,step=width/span;
+  if(sparse)for(let k=lo;k<=hi;k++){
+    put("line",{x1:X(k),x2:X(k),y1:bottom,y2:bottom+3,stroke:"var(--grid-axis)"});
   }
-  put("path",{d:envelope,stroke:"var(--spectrum-envelope)","stroke-width":.85,opacity:.65,fill:"none"});
-  put("path",{d:trace,stroke:"var(--spectrum-line)","stroke-width":1.05,fill:"none"});
-  function mark(k,color,diamond){
-    if(!k)return;
-    const x=X(k),y=Y(powerDb(m.powers[k]));
-    put("line",{x1:x,y1:y,x2:x,y2:bottom,stroke:color,opacity:.55,"stroke-width":1});
-    if(diamond)put("path",{d:"M"+x+" "+(y-4.4)+"l4.4 4.4-4.4 4.4-4.4-4.4Z",fill:color,stroke:"var(--paper)"});
-    else put("circle",{cx:x,cy:y,r:4.2,fill:color,stroke:"var(--paper)"});
+  if(spec.mode==="stems"){
+    let stems="",dots="";
+    for(let k=Math.max(1,lo);k<=hi;k++){
+      const v=db(m.powers[k]);
+      if(!Number.isFinite(v)||v<=floor)continue;
+      const x=X(k).toFixed(3),y=Y(v).toFixed(2);
+      stems+="M"+x+" "+bottom+"V"+y;
+      dots+="M"+x+" "+y+"h.01";
+    }
+    put("path",{d:stems,stroke:"var(--spectrum-line)","stroke-width":sparse?1.45:step<1?.6:1,
+      opacity:sparse?.88:Math.min(.66,Math.max(.12,step*.75)),fill:"none"});
+    put("path",{d:dots,"stroke-width":sparse?4:1.25,"stroke-linecap":"round",
+      stroke:"var(--spectrum-line)",opacity:sparse?1:.83,fill:"none"});
+  }else{
+    let d="",last=-1,max=-Infinity,idx=0;
+    function flush(){if(idx)d+=(d?"L":"M")+X(idx).toFixed(2)+" "+Y(max).toFixed(2);}
+    for(let k=Math.max(1,lo);k<=hi;k++){
+      const col=Math.floor(X(k)),v=db(m.powers[k]);
+      if(col!==last){flush();max=v;idx=k;last=col;}
+      else if(v>max){max=v;idx=k;}
+    }
+    flush();
+    put("path",{d,stroke:"var(--spectrum-line)","stroke-width":1.15,fill:"none"});
   }
-  if(engine.hasMirror){
-    for(const bin of engine.mirrorBins){
-      const x=X(bin);
-      put("line",{x1:x,x2:x,y1:bottom-8,y2:bottom,stroke:"var(--mirror)","stroke-width":2});
+  state.specLayout={left,right,top,bottom,X,Y,lo,hi,step};
+  const markTags=el("specTags").checked,items=new Map();
+  el("mirrorLegend").hidden=!markTags||!engine.carrierBin||state.params.channels===1;
+  function add(k,title,color,shape,rank){
+    if(!k||k<lo||k>hi)return;
+    if(!items.has(k))items.set(k,{k,title,color,shape,rank});
+  }
+  add(engine.carrierBin,"Fin","var(--carrier)","circle",1);
+  const match=matchName(m.peakBin);
+  add(m.peakBin,match||specText("最大杂散","Peak"),"var(--spur)","diamond",2);
+  if(markTags && engine.carrierBin){
+    for(const [k,group] of spec.groups){
+      const c=group[0];
+      // Show secondary images on zoom or when they are the dominant spur.
+      if(c.shift && c.order!==1 && span>128)continue;
+      add(k,matchName(k),c.shift?"var(--mirror)":"var(--hd)",c.shift?"square":"circle",c.shift?4:3);
     }
   }
-  mark(engine.carrierBin,"var(--carrier)",false);mark(m.peakBin,"var(--spur)",true);
-  state.specLayout={left,right,top,bottom,peaks,nyq};
-}
-function spectrumAt(event){
-  const layout=state.specLayout,tip=el("specTip");
-  if(!layout)return;
-  const rect=el("spectrum").getBoundingClientRect(),x=event.clientX-rect.left,y=event.clientY-rect.top;
-  if(x<layout.left || x>layout.right || y<layout.top || y>layout.bottom){tip.hidden=true;return;}
-  const px=Math.min(layout.peaks.length-1,Math.floor(x-layout.left));
-  const k=layout.peaks[px] || Math.max(1,Math.round((x-layout.left)/(layout.right-layout.left)*layout.nyq));
-  const power=state.point.powers[k],mhz=Number((k*state.engine.df).toPrecision(8));
-  tip.textContent="Bin "+k+" · "+mhz+" MHz · "+fmt(10*Math.log10(power))+" dBFS";
-  tip.hidden=false;
-  tip.style.left=Math.max(3,Math.min(rect.width-tip.offsetWidth-3,x+8))+"px";
-  tip.style.top=Math.max(2,Math.min(rect.height-tip.offsetHeight-3,y-tip.offsetHeight-5))+"px";
+  const boxes=[];
+  for(const item of items.values()){
+    const {k,shape}=item;
+    const level=db(m.powers[k]),clipped=level<=floor;
+    const color=clipped?"var(--muted)":item.color;
+    const title=item.title+(clipped?(Number.isFinite(level)?" ↓":" −∞"):"");
+    const x=X(k),y=Y(level);
+    put("line",{x1:x,x2:x,y1:bottom,y2:y,stroke:color,opacity:.85,"stroke-width":1.4});
+    const attrs={fill:clipped?"var(--paper)":color,stroke:clipped?color:"var(--paper)","stroke-width":1.25,"data-k":k};
+    if(shape==="diamond")put("path",{...attrs,d:"M"+x+" "+(y-5.2)+"l5.2 5.2-5.2 5.2-5.2-5.2Z"});
+    else if(shape==="square")put("rect",{...attrs,x:x-4,y:y-4,width:8,height:8,rx:1.3});
+    else put("circle",{...attrs,cx:x,cy:y,r:4.1});
+    spec.marks.push({k,x,y,title,color});
+  }
+  for(const {x,y,color,k,title} of spec.marks){
+    if(!markTags)break;
+    const text=title.length>22?title.split(" / ")[0]+" +":title;
+    const bw=Math.ceil([...text].reduce((n,c)=>n+(/[\u3400-\u9fff]/.test(c)?12:7.3),0))+12;
+    const near=spec.marks.find(p=>p.k!==k && Math.abs(p.x-x)<bw/2+12 && Math.abs(p.y-y)<45);
+    const offset=near?(near.x>x?-1:1)*(bw/2+5):0;
+    const bx=Math.max(left,Math.min(right-bw,x-bw/2+offset));
+    const maxY=bottom-21;
+    // Stack near-colliding labels (especially HD2/HD3 around Fs/5).
+    let by=Math.max(top-8,Math.min(maxY,y-29));
+    const Ys=Array.from({length:Math.ceil((bottom-top)/22)+1},(_,i)=>i===0?by:
+      by+(i%2? -1:1)*Math.ceil(i/2)*22);
+    for(let t=top;t<=maxY;t+=22)Ys.push(t);
+    by=Ys.find(v=>v>=top-9 && v<=maxY && !boxes.some(b=>bx<b.x+b.w+3 && bx+bw+3>b.x && Math.abs(v-b.y)<21)
+      && !spec.marks.some(mark=>mark.x>=bx-4 && mark.x<bx+bw+4 && mark.y>=v-5 && mark.y<=v+24));
+    if(by===undefined)continue;
+    boxes.push({x:bx,y:by,w:bw});
+    const g=put("g",{"data-k":k,class:"spec-tag"});
+    const edge=by>y?by:by+18;
+    svgElement(g,"line",{"pointer-events":"none",x1:Math.max(bx+5,Math.min(bx+bw-5,x)),y1:edge,x2:x,y2:y+(edge>y?5:-5),stroke:color,"stroke-dasharray":"2 2",opacity:.65});
+    svgElement(g,"rect",{x:bx,y:by,width:bw,height:18,rx:4,fill:"var(--paper)",stroke:color,"stroke-opacity":.43});
+    svgElement(g,"text",{x:bx+bw/2,y:by+13,fill:color,"text-anchor":"middle","font-weight":650},text);
+  }
+  const cursor=put("g",{id:"specCursor","pointer-events":"none"});
+  svgElement(cursor,"line",{x1:0,x2:0,y1:top,y2:bottom,stroke:"var(--ink)","stroke-dasharray":"3 3",opacity:.65});
+  svgElement(cursor,"circle",{cx:0,cy:bottom,r:6,fill:"none",stroke:"var(--ink)","stroke-width":1.3});
+  const tag=svg.querySelector(".spec-tag");
+  if(tag)svg.insertBefore(cursor,tag);
+  showBin();
 }
 
+function setupSpectrum(){
+  const svg=el("spectrum"),tip=el("specTip"),band=el("specBand"),bin=el("binInput");
+  const click=(id,fn)=>el(id).addEventListener("click",fn);
+  for(const [id,mode] of [["specStems","stems"],["specLine","line"]]){
+    click(id,()=>{
+      spec.mode=mode;
+      el("specStems").setAttribute("aria-pressed",mode==="stems");
+      el("specLine").setAttribute("aria-pressed",mode==="line");
+      drawSpectrum();
+    });
+  }
+  el("specTags").addEventListener("change",drawSpectrum);
+  click("specIn",()=>specZoom(.25));
+  click("specOut",()=>specZoom(4));
+  click("specFull",specReset);
+  click("specNear",()=>specFocus(spec.k));
+  click("binPrev",()=>specSelect(spec.k-1));
+  click("binNext",()=>specSelect(spec.k+1));
+  function commitBin(){
+    if(Number.isFinite(bin.valueAsNumber))specSelect(bin.valueAsNumber);
+    else showBin();
+  }
+  bin.addEventListener("change",commitBin);
+  bin.addEventListener("keydown",event=>{
+    if(event.key==="Enter"){event.preventDefault();commitBin();bin.blur();}
+  });
+  el("specScroll").addEventListener("input",event=>{
+    const lo=event.target.valueAsNumber,span=spec.hi-spec.lo;
+    selectSpan(lo,lo+span,Math.round(lo+span/2));
+  });
+  click("specToggle",()=>setSpecList(el("specList").hidden));
+  el("specRows").addEventListener("click",event=>{
+    const row=event.target.closest("tr");
+    if(row){
+      specFocus(+row.querySelector("button").dataset.bin);
+      svg.focus({preventScroll:true});
+      svg.scrollIntoView({block:"nearest"});
+    }
+  });
+  for(const id of ["carrierInfo","peakInfo"]){
+    const node=el(id);
+    node.setAttribute("role","button");node.tabIndex=0;
+    click(id,()=>specFocus(id==="carrierInfo"?state.engine?.carrierBin:state.point?.peakBin));
+    node.addEventListener("keydown",event=>{
+      if(event.key==="Enter"||event.key===" "){event.preventDefault();node.click();}
+    });
+  }
+  function coords(event){
+    const r=svg.getBoundingClientRect(),l=state.specLayout;
+    const px=event.clientX-r.left,py=event.clientY-r.top;
+    const x=Math.max(l.left,Math.min(l.right,px));
+    const nearest=Math.round((x-l.left)/l.step+l.lo);
+    const tag=event.target.closest("[data-k]");
+    const inside=!!tag || px>=l.left-3 && px<=l.right+3 && py>=l.top-5 && py<=l.bottom+5;
+    let k=tag?Number(tag.dataset.k):nearest;
+    if(!tag && l.step<4){
+      let distance=8;
+      for(const mark of spec.marks){
+        const d=Math.hypot(mark.x-x,mark.y-py);
+        if(d<distance){k=mark.k;distance=d;}
+      }
+    }
+    return {x,y:py,k,nearest,inside};
+  }
+  const cancel=()=>{spec.drag=null;band.hidden=tip.hidden=true;};
+  svg.addEventListener("pointerdown",event=>{
+    if(!state.specLayout||event.button!==0||!event.isPrimary)return;
+    const a=coords(event);
+    if(!a.inside)return;
+    svg.focus({preventScroll:true});
+    tip.hidden=true;
+    spec.drag={...a,pointerId:event.pointerId};
+    svg.setPointerCapture(event.pointerId);
+  });
+  svg.addEventListener("pointermove",event=>{
+    if(!state.specLayout || !event.isPrimary)return;
+    const {x,y,k,inside}=coords(event);
+    if(spec.drag){
+      const {top,bottom}=state.specLayout;
+      band.hidden=Math.abs(spec.drag.x-x)<5;
+      Object.assign(band.style,{left:Math.min(x,spec.drag.x)+"px",width:Math.abs(x-spec.drag.x)+"px",
+        top:top+"px",height:(bottom-top)+"px"});
+      return;
+    }
+    tip.hidden=!inside;
+    if(!inside)return;
+    const [freq,power,relative]=readout(k),name=matchName(k);
+    tip.textContent="Bin "+k+(name?"  ·  "+name:"")+"\n"+freq+"\n"+power+"  ·  "+relative;
+    tip.style.left="2px";
+    const w=tip.offsetWidth,h=tip.offsetHeight;
+    tip.style.left=Math.max(2,x+w+16<svg.clientWidth?x+12:x-w-12)+"px";
+    tip.style.top=Math.min(svg.clientHeight-h-2,Math.max(2,y-h-8))+"px";
+  });
+  svg.addEventListener("pointerup",event=>{
+    const start=spec.drag;
+    if(!start||start.pointerId!==event.pointerId)return;
+    const end=coords(event);
+    cancel();
+    if(Math.abs(start.x-end.x)>=5){
+      const lo=Math.min(start.nearest,end.nearest),hi=Math.max(start.nearest,end.nearest);
+      selectSpan(lo,hi,Math.round((lo+hi)/2));
+    }else specSelect(start.k);
+  });
+  svg.addEventListener("pointerleave",()=>{tip.hidden=true;});
+  svg.addEventListener("pointercancel",cancel);
+  svg.addEventListener("lostpointercapture",cancel);
+  svg.addEventListener("dblclick",specReset);
+  svg.addEventListener("keydown",event=>{
+    if(!state.specLayout)return;
+    const fn=({ArrowLeft:()=>specSelect(spec.k-1),ArrowRight:()=>specSelect(spec.k+1),
+      Home:()=>specSelect(spec.lo),End:()=>specSelect(spec.hi),"+":()=>specZoom(.25),
+      "=":()=>specZoom(.25),"-":()=>specZoom(4),Escape:specReset})[event.key];
+    if(fn){event.preventDefault();tip.hidden=true;fn();}
+  });
+}
+
+;
 "use strict";
 function enableMonitorDrag(panel,handle){
   const signature=document.querySelector(".author-signature"),inset=8,gap=18;
@@ -3690,18 +4506,25 @@ function enableMonitorDrag(panel,handle){
 }
 function setupMonitor(){
   const panel=el("liveMonitor"),toggle=el("monitorToggle");
+  const phoneButton=el("phoneMonitor");
   enableMonitorDrag(panel,el("monitorHandle"));
   // Narrow windows have no dedicated rail. Keep controls accessible during edits.
   function setExpanded(value){
     panel.classList.toggle("monitor-open",value);
     toggle.setAttribute("aria-expanded",String(value));
+    phoneButton.setAttribute("aria-expanded",String(value));
+    if(!value && panel.contains(document.activeElement) && phoneButton.offsetWidth)phoneButton.focus({preventScroll:true});
   }
+  phoneButton.addEventListener("click",()=>{
+    setExpanded(!panel.classList.contains("monitor-open"));
+    if(panel.classList.contains("monitor-open"))toggle.focus({preventScroll:true});
+  });
   toggle.addEventListener("click",()=>setExpanded(toggle.getAttribute("aria-expanded")!=="true"));
   panel.addEventListener("keydown",event=>{
-    if(event.key==="Escape" && toggle.offsetWidth){setExpanded(false);toggle.focus();}
+    if(event.key==="Escape" && toggle.offsetWidth){setExpanded(false);if(toggle.offsetWidth)toggle.focus();}
   });
   document.addEventListener("pointerdown",event=>{
-    if(panel.classList.contains("monitor-open") && !panel.contains(event.target))setExpanded(false);
+    if(panel.classList.contains("monitor-open") && !panel.contains(event.target) && !phoneButton.contains(event.target))setExpanded(false);
   });
   el("resetAll").addEventListener("click",()=>{
     // Recreate the same model as a fresh open, including seeds, unit scales,
@@ -3843,6 +4666,7 @@ function setupMonitor(){
   return {sync};
 }
 
+;
 "use strict";
 function setupLinearity(){
   const lane=el("linLane"),mode=el("linMode"),start=el("linStart");
@@ -3965,6 +4789,7 @@ function setupLinearity(){
   return {setParams(p){params=p;refresh();}};
 }
 
+;
 "use strict";
 document.querySelector("form.workspace").addEventListener("submit",event=>event.preventDefault());
 const el = id => document.getElementById(id);
@@ -3996,7 +4821,7 @@ function getParams(arch,active) {
   if(v.channels===1 || !v.frontSkewOn)v.skew=0;
   Object.assign(v,lanePanel.read(v.channels));
   if(v.error)return {error:v.error};
-  v.size=Number(el("fftSize").value);v.seed=state.seed;
+  v.avoidRatios=el("avoidRatios").checked;v.size=Number(el("fftSize").value);v.seed=state.seed;
   v.pipeline=active?arch.pipeline:null;
   return v;
 }
@@ -4020,11 +4845,11 @@ function receiveScan(data){
 }
 let scanWorkerUrl;
 function createAnalysisWorker(){
-  if(!scanWorkerUrl){
-    const src=document.getElementById("fft-model").textContent+";"+document.getElementById("fft-scan-worker").textContent;
-    scanWorkerUrl=URL.createObjectURL(new Blob([src],{type:"text/javascript"}));
-  }
-  return new Worker(scanWorkerUrl);
+ if(!scanWorkerUrl){
+  const src=document.getElementById("fft-model").textContent+";"+document.getElementById("fft-scan-worker").textContent;
+  scanWorkerUrl=URL.createObjectURL(new Blob([src],{type:"text/javascript"}));
+ }
+ return new Worker(scanWorkerUrl);
 }
 function startScan(params,key){
   // Yield between groups if a browser does not allow a worker.
@@ -4143,7 +4968,7 @@ function update(source) {
   el("resolutionMode").textContent=active?"随 MDAC 加权位数更新":"手动设置 · 理想均匀量化";
   el("thermalControl").hidden=!active;el("thermalPreview").hidden=active;
   el("thermalOn").disabled=!active;el("deltaRow").hidden=!active;
-  const key=p.error ? "" : JSON.stringify([p.rate,p.freq,p.size,p.bits,p.vpp,p.level,p.noiseV,p.skew,p.seed,p.channels,p.frontJitterOn,p.frontSkewOn,p.frontGainOn,p.frontOffsetOn,p.frontBandwidthOn,p.laneBandwidthGHz,p.laneGain,p.laneOffset,p.laneJitter,p.laneSkew,p.pipeline]);
+  const key=p.error ? "" : JSON.stringify([p.rate,p.freq,p.size,p.avoidRatios,p.bits,p.vpp,p.level,p.noiseV,p.skew,p.seed,p.channels,p.frontJitterOn,p.frontSkewOn,p.frontGainOn,p.frontOffsetOn,p.frontBandwidthOn,p.laneBandwidthGHz,p.laneGain,p.laneOffset,p.laneJitter,p.laneSkew,p.pipeline]);
   state.params=p.error?null:p;
   if(key!==state.key){
     stopScan();state.key=key;state.engine=p.error || state.noDigital?null:TimingModel.prepare(p);
@@ -4527,7 +5352,10 @@ function plotSettling(parts,stage,data,peak,width,height,key,index){
     if(w<=0)return;
     const box=put("rect",{x,y:5,width:w,height:21,rx:3,fill:color,opacity:.1});
     svgElement(box,"title",{},caption+" · "+number(to-from)+" ps");
-    if(w>=(caption==="放大"?100:64))text(x+w/2,20,caption,"middle",color);
+    if(w>=(caption==="CDAC"?36:31)){
+      const label=text(x+w/2,20,caption,"middle",color);
+      if(w<(caption==="放大"?100:64))label.classList.add("compact-phase");
+    }
     line(x,28,x,bottom,"var(--grid-axis)");
   }
   band(0,phase.sample,"采样",sampleColor);
@@ -4539,7 +5367,6 @@ function plotSettling(parts,stage,data,peak,width,height,key,index){
     line(left,Y(v),right,Y(v));text(left-5,Y(v)+4,String(Number(v.toPrecision(5))),"end");
   }
   text(6,20,"V","start");
-  text((left+right)/2,height-5,"时间 (ps)");
   // Axis ticks belong to phase and bit boundaries. Switching instants
   // are local annotations and never add unrelated divisions to the axis.
   const boundaries=[phase.sample];
@@ -4547,17 +5374,25 @@ function plotSettling(parts,stage,data,peak,width,height,key,index){
   if(phase.bits.length)boundaries[boundaries.length-1]=offset;
   const ticks=new Map();
   for(const t of [0,total,phase.sample,offset,...boundaries])ticks.set(t.toFixed(3),t);
-  const tickRows=[[],[]],labels=[];
-  for(const [str,ps] of ticks){
-    const x=X(ps),half=str.length*3.85;
+  // Stagger close boundaries instead of dropping a bit time on narrow screens.
+  // Extend only the axis area, leaving the waveform and its drag coordinates intact.
+  const rowEnds=[],compact=width<450;
+  for(const [str,ps] of [...ticks].sort((a,b)=>a[1]-b[1])){
+    const x=X(ps),half=str.length*(compact?3.15:3.85);
     const tx=Math.max(left+half,Math.min(right-half,x));
-    const row=tickRows.findIndex(placed=>placed.every(([lo,hi])=>tx+half+4<=lo || tx-half-4>=hi));
+    let row=rowEnds.findIndex(end=>end+4<=tx-half);
+    if(row===-1)row=rowEnds.length;
+    rowEnds[row]=tx+half;
     line(x,top,x,bottom+3);
-    if(row===-1)continue;
-    tickRows[row].push([tx-half,tx+half]);
-    labels.push({ps,tx,row,str});
+    const label=text(tx,bottom+15+row*13,str);
+    if(compact)label.style.fontSize="10px";
   }
-  for(const {tx,row,str} of labels.sort((a,b)=>a.ps-b.ps))text(tx,bottom+15+row*13,str);
+  const extra=Math.max(0,rowEnds.length-2)*13;
+  if(extra){
+    svg.parentElement.style.setProperty("--axis-extra",extra+"px");
+    svg.setAttribute("viewBox","0 0 "+width+" "+(height+extra));
+  }
+  text((left+right)/2,height+extra-5,"时间 (ps)");
   function markSwitch(t,label){
     const mark=line(X(t),top,X(t),bottom,accent,{"stroke-dasharray":"3 4","stroke-opacity":.6});
     svgElement(mark,"title",{},label+" · "+t.toFixed(3)+" ps");
@@ -4828,7 +5663,7 @@ el("closeHelp").addEventListener("click",()=>el("help").close());
 el("help").addEventListener("click",event=>{if(event.target===el("help")){const r=el("help").getBoundingClientRect();if(event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom) el("help").close();}});
 function exportCsv(){
   const p=state.params;if(!p || state.stride!==1)return;
-  const head="Jitter_rms_fs,Skew_relative_fs,Fs_total_GSa_per_s,Fin_requested_MHz,Fin_coherent_MHz,ADC_bits,FullScale_diff_Vpp,Input_dBFS,White_noise_Vrms,FFT_length,Seed,SNDR_dB,ENOB_bit,SFDR_FFT_dBc,Interleaved_channels,Channel_rate_MSps,MDAC_count,MDAC_bits,MDAC_overlap_bits,MDAC_gain_error_percent,Backend,Backend_bits,MDAC_subADC,MDAC_Cu_sigma_percent,MDAC_jitter_rms_fs,MDAC_skew_fs,MDAC_skew_mode,MDAC_gain_on,MDAC_cap_on,MDAC_jitter_on,MDAC_skew_on,Frontend_jitter_on,Frontend_skew_on,Effective_frontend_jitter_fs,kTC_enabled,Temperature_K,Csample_per_side_pF,MDAC_topology,Cf_per_side_pF,kTC_input_rms_V,Cu_per_side_fF,Flash_comparators,SAR_switching,Pipeline_enabled,MDAC_LSB_precision_bits,MDAC_branch_Cu_ratios,Flash_threshold_overrides_mV,SAR_array_weights,SAR_extra_slots,SAR_redundant_feedback,Frontend_gain_on,Frontend_offset_on,Channel_gain_error_percent,Channel_offset_mV,Channel_skew_relative_to_first_fs,Channel_effective_jitter_fs,SAR_digital_weight_mode,Backend_settings_JSON,Frontend_bandwidth_on,Channel_bandwidth_GHz,Stage_settling_JSON";
+  const head="Jitter_rms_fs,Skew_relative_fs,Fs_total_GSa_per_s,Fin_requested_MHz,Fin_coherent_MHz,ADC_bits,FullScale_diff_Vpp,Input_dBFS,White_noise_Vrms,FFT_length,Seed,SNDR_dB,ENOB_bit,SFDR_FFT_dBc,Interleaved_channels,Channel_rate_MSps,MDAC_count,MDAC_bits,MDAC_overlap_bits,MDAC_gain_error_percent,Backend,Backend_bits,MDAC_subADC,MDAC_Cu_sigma_percent,MDAC_jitter_rms_fs,MDAC_skew_fs,MDAC_skew_mode,MDAC_gain_on,MDAC_cap_on,MDAC_jitter_on,MDAC_skew_on,Frontend_jitter_on,Frontend_skew_on,Effective_frontend_jitter_fs,kTC_enabled,Temperature_K,Csample_per_side_pF,MDAC_topology,Cf_per_side_pF,kTC_input_rms_V,Cu_per_side_fF,Flash_comparators,SAR_switching,Pipeline_enabled,MDAC_LSB_precision_bits,MDAC_branch_Cu_ratios,Flash_threshold_overrides_mV,SAR_array_weights,SAR_extra_slots,SAR_redundant_feedback,Frontend_gain_on,Frontend_offset_on,Channel_gain_error_percent,Channel_offset_mV,Channel_skew_relative_to_first_fs,Channel_effective_jitter_fs,SAR_digital_weight_mode,Backend_settings_JSON,Frontend_bandwidth_on,Channel_bandwidth_GHz,Stage_settling_JSON,Avoid_low_ratios,Fin_cycles";
   const arch=p.pipeline;
   const backendSettings=arch?.tailStage?'"'+JSON.stringify(arch.tailStage).replaceAll('"','""')+'"':"";
   const stages=arch?.stages??[];
@@ -4854,7 +5689,7 @@ function exportCsv(){
       ...[scan[i],scan[i+1],scan[i+2]].map(n=>Number.isFinite(n)?n.toFixed(8):String(n)),p.channels,p.rate*1000/p.channels,...configColumns,p.frontJitterOn?j:0,...modelColumns,Number(p.frontGainOn),Number(p.frontOffsetOn),
       p.laneGain.join("|"),p.laneOffset.join("|"),p.laneSkew.map((v,i)=>p.frontSkewOn?(v??i*p.skew/Math.max(1,p.channels-1)):0).join("|"),
       p.laneJitter.map(v=>p.frontJitterOn?(v??j):0).join("|"),
-      stages.map(s=>s.type==="sar"?(s.followCapWeights?"capacitors":"binary"):"").join("|"),backendSettings,Number(p.frontBandwidthOn),p.laneBandwidthGHz?.join("|")??"",settlingColumn].join(","));
+      stages.map(s=>s.type==="sar"?(s.followCapWeights?"capacitors":"binary"):"").join("|"),backendSettings,Number(p.frontBandwidthOn),p.laneBandwidthGHz?.join("|")??"",settlingColumn,Number(p.avoidRatios),state.engine.cycles].join(","));
   }
   const blob=new Blob(["\uFEFF"+rows.join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"});
   const url=URL.createObjectURL(blob), a=document.createElement("a");a.href=url;a.download="ti-adc-"+p.channels+"ch-jitter-"+short(p.freq)+"MHz-skew-"+short(p.skew)+"fs.csv";
@@ -4865,11 +5700,9 @@ el("export").addEventListener("click",()=>{
   if(state.stride===1)exportCsv();
   else {state.waitingExport=true;ensureScan();exportLabel("正在生成 CSV…");}
 });
-for(const id of ["channels","noiseOn","noiseUnit","fftSize","frontJitterOn","frontSkewOn","frontGainOn","frontOffsetOn","frontBandwidthOn"])el(id).addEventListener("change",()=>update(id));
+for(const id of ["channels","noiseOn","noiseUnit","fftSize","avoidRatios","frontJitterOn","frontSkewOn","frontGainOn","frontOffsetOn","frontBandwidthOn"])el(id).addEventListener("change",()=>update(id));
 el("resample").addEventListener("click",()=>{state.seed=(state.seed+1)>>>0;update("seed");});
-el("spectrum").addEventListener("pointermove",spectrumAt);
-el("spectrum").addEventListener("click",spectrumAt);
-el("spectrum").addEventListener("pointerleave",()=>{el("specTip").hidden=true;});
+setupSpectrum();
 new ResizeObserver(drawSpectrum).observe(el("spectrumHolder"));
 
 const themeChoice=el("themeChoice");
@@ -5041,10 +5874,37 @@ function setupLanePanel(){
   return {read,sync,syncOffsetScale,showResponses,offsetDisplay:mv=>[mv/scale(shownUnit),shownUnit]};
 }
 
+;
 "use strict";
 // Keys are the source labels used by the HTML, plots and simulation diagnostics.
 (() => {
   const english = {
+    "分区导航": "Jump to section",
+    "横拖放大 · 点按定位": "Drag to zoom · Tap a bin",
+    "频谱显示方式": "Spectrum view",
+    "离散谱线": "Stems",
+    "包络线": "Envelope",
+    "杂散标注": "Spur labels",
+    "框选放大 · 双击复位": "Drag to zoom · Double-click to reset",
+    "缩小频谱": "Zoom out",
+    "放大频谱": "Zoom in",
+    "全频": "Full span",
+    "平移频谱窗口": "Pan spectrum",
+    "上一个频点": "Previous bin",
+    "下一个频点": "Next bin",
+    "FFT 频点编号": "FFT bin number",
+    "逐点放大": "Zoom to bin",
+    "拖动选择频段，点击定位。方向键逐点移动，加减键缩放，Esc 复位。": "Drag to zoom or click a bin. Use the arrow keys to step, + and − to zoom, and Esc to reset.",
+    "谐波与交织镜像": "Harmonics and interleaving images",
+    "按折叠频率标记候选来源，不代表已检出失真。≈ 表示理论位置落在两格之间，幅度取最近的频点。点击行内频点可放大。图底空心标记中，−∞ 表示零功率，↓ 表示低于显示范围。": "Labels mark possible sources by folded frequency. They do not confirm distortion. ≈ indicates an off-grid frequency with the level read at the nearest bin. Click a row to zoom. Hollow markers on the baseline show zero power (−∞) or values below the display range (↓).",
+    "候选来源": "Possible source",
+    "理论频率 (MHz)": "Predicted (MHz)",
+    "避开低阶频率比": "Avoid low-order ratios",
+    "仍使用互质频点，尽量远离分母不超过 12 的低阶频率比。实际输入频率可能偏移。": "Prefer a coprime bin away from ratios with denominators up to 12. This may shift the simulated input.",
+    "频谱浏览与标注": "Spectrum controls and labels",
+    "离散谱线逐点绘制，包络线连接每列像素的峰值。框选频段或点击频点后逐点放大。输入 Bin 编号或用左右键逐点移动。直流不参与动态指标，仍可读取 Bin 0。": "Stems show individual FFT bins. The envelope connects the peak in each pixel column. Drag over a band or click a bin and select Zoom to bin. Enter a bin number or step with the arrow keys. DC is excluded from dynamic metrics. Bin 0 is available for inspection.",
+    "HD2、HD3、HD4 取实际相干频率的倍频。TI 镜像按 h·fin + j·Fs/M 折叠到第一奈奎斯特区。h 为 0 时标出通道失调位置，h 为 1 时对应基波镜像。重合标记不区分各来源的功率。": "HD2, HD3 and HD4 use multiples of the actual coherent tone. TI images fold h·fin + j·Fs/M into the first Nyquist zone. h = 0 marks channel offset frequencies and h = 1 marks fundamental images. Coincident sources cannot be separated by frequency alone.",
+    "避开低阶频率比时，在原奈奎斯特区选择最接近目标的互质频点，尽量让第 2 至 12 次谐波远离非零采样率整数倍。保护间隔为 min(128, N/64) 个频点，搜索范围为目标附近 ±(⌈N/128⌉+2) 格。无解时保留最近互质频点。该选项会改变仿真激励，不能消除非线性。": "To avoid low-order ratios the analyzer searches for the closest coprime bin in the same Nyquist zone that keeps harmonics 2 through 12 away from nonzero multiples of the sample rate. It uses a guard of min(128, N/64) bins and searches within ±(⌈N/128⌉+2) bins. If none qualify it keeps the original nearest coprime bin. This changes the stimulus and does not remove nonlinearities.",
     "三次项按差分输出电压计算。设 V₀ 为计入增益误差、建立时间和压摆后的输出，Vout = V₀ + k₃·V₀³，电压单位为 V。k₃ 默认为 0，负值表示压缩，正值表示扩张。此近似适用于弱非线性区，小信号增益保持不变。": "The cubic term uses differential output voltage in volts. V₀ includes gain error, settling and slew limits. Vout = V₀ + k₃·V₀³. The default k₃ is zero. Negative values compress the signal and positive values expand it. This approximation applies to weak nonlinearity and preserves small-signal gain.",
     "Vout = V₀ + k₃·V₀³，V₀ 为原差分输出。k₃ 为负时压缩，为正时扩张。": "Vout = V₀ + k₃·V₀³, where V₀ is the original differential output. Negative k₃ compresses and positive k₃ expands the signal.",
     "三次项系数 k₃ (V⁻²)": "Cubic k₃ (V⁻²)",
@@ -5064,7 +5924,7 @@ function setupLanePanel(){
     "保持 ": "Hold ",
     "子路周期 T = ": "T = ",
     "比较器量化时间默认 0 ps，按单只比较器、本级、全局的顺序取值。SAR 每位从本拍起点开始比较，在起点加量化时间处翻转，余下时间留给 CDAC 建立。位周期不变，量化时间不能超过最短一拍。模型采用理想开关，未加入 CDAC 的 RC 建立误差。Flash 各支路从采样结束时并行比较，判决前保持采样电荷，判决后立即按该支路电容权重接入。相同时刻的判决一起更新。放大器从上一步的输出继续建立，后级只采到关断前已建立的输出。末级 Flash 在读出相内完成判决。": "Comparator decision time defaults to 0 ps. Individual settings take priority over stage and global values. Each SAR bit begins comparison at the start of its slot and switches after the specified delay. The rest of the slot is available for CDAC settling. The delay must fit the shortest slot. Switches are ideal and CDAC RC errors are omitted. Flash comparators start in parallel at the end of sampling. Each branch holds its charge until its decision, then contributes immediately in proportion to its capacitance. Simultaneous events are grouped. The amplifier continues from its previous output. Only the value at the following hold edge is captured. The terminal Flash stage completes decisions during readout.",
-    "比较器量化时间默认 0 ps。展开右侧三角可逐个设置，清空恢复本级值。SAR 各位共用一只比较器，Flash 各支路独立判决并立即翻转。": "Decision time defaults to 0 ps. Expand a stage to set individual delays. Clear a field to inherit the stage value. SAR bits share a single comparator. Each Flash branch switches as soon as its own decision is ready.",
+
     "比较器量化时间 (ps)": "Decision time (ps)",
     "比较器量化时间": "Decision time",
     " 的比较器量化时间须为非负数。": " comparator decision time must be nonnegative.",
@@ -5078,7 +5938,7 @@ function setupLanePanel(){
 
     "噪声增益 1/β = ": "Noise gain 1/β = ",
     "采样对齐前级放大相": "Align acquisition to preceding amplification",
-    "对齐前级放大相": "Previous amp alignment",
+    "对齐前级放大相": "Alignment",
     "末端对齐": "End",
     "起点对齐": "Start",
     "覆盖全程": "Full span",
@@ -5120,7 +5980,7 @@ function setupLanePanel(){
     "逐位转换时间": "Conversion time per bit",
     "各位均分": "Split equally",
     "采样 (ps)": "Sample (ps)",
-    "比较与 CDAC 转换 (ps)": "Comparison & CDAC (ps)",
+    "比较与 CDAC 转换 (ps)": "Comp. + CDAC (ps)",
     "放大 (ps)": "Amp (ps)",
     "合计 (ps)": "Total (ps)",
     "放大": "Amplification",
@@ -5307,7 +6167,7 @@ function setupLanePanel(){
     "ADC 加权精度 / 量化码值": "Weighted resolution / raw code width",
     "MDAC 级数": "MDAC stages",
     "每级 MDAC 精度 (bit)": "Bits per MDAC",
-    "各级级间冗余 (bit)": "Interstage redundancy (bits)",
+    "各级级间冗余 (bit)": "Redundant bits",
     "MDAC 子 ADC 类型": "MDAC sub-ADC",
     "末级量化器": "Final quantizer",
     "无独立末级": "No separate final stage",
@@ -5343,7 +6203,7 @@ function setupLanePanel(){
     "级内时差相对于单路采样周期较大，后级残差的一阶斜率近似精度有限。": "The intrastage timing offset is large relative to the channel sample period. The first-order residue slope approximation has limited accuracy.",
     "子ADC量化精度与时序配置": "Sub-ADC resolution and timing",
     "全局参数": "Global settings",
-    "级间放大器类型": "Interstage amplifier type",
+    "级间放大器类型": "Interstage amplifier",
     "电荷翻转": "Flip-around",
     "电荷再分配": "Charge redistribution",
     "子ADC量化精度与时序配置：恢复全局参数": "Restore global sub-ADC resolution and timing",
@@ -5352,7 +6212,7 @@ function setupLanePanel(){
     "子 ADC": "Sub-ADC",
     "量化精度 (bit)": "Bits",
     "MDAC 精度 (bit)": "MDAC precision (bits)",
-    "冗余 bit": "Overlap (bits)",
+    "冗余 bit": "Overlap",
     "结构": "Topology",
     "增益误差 (%)": "Gain error (%)",
     "增益 理想 / 实际": "Gain, ideal / actual",
@@ -5363,17 +6223,17 @@ function setupLanePanel(){
     "全局 Cu": "Global Cu",
     "全局 Cu 的单位": "Global Cu unit",
     "Flash 比较器数": "Flash comparators",
-    "全局 SAR 开关策略": "Global SAR switching scheme",
+    "全局 SAR 开关策略": "Global SAR switching",
     "电容与结构：恢复全局参数": "Restore global capacitance and topology settings",
     "电容失配、采样电容与比较器的逐级参数": "Capacitor mismatch, sampling and comparators by stage",
     "逐级电容失配、采样电容与比较器": "Stage capacitance, mismatch and comparators",
-    "单位 Cu (": "Unit Cu (",
+    "单位 Cu (": "Cu (",
     "/侧)": "/side)",
-    "采样 CΣ (": "Sampling CΣ (",
-    "开关策略 / 比较器数": "Switching / comparator count",
-    "反馈 Cf (pF/侧)": "Feedback Cf (pF/side)",
+    "采样 CΣ (": "CΣ (",
+    "开关策略 / 比较器数": "Switching / count",
+    "反馈 Cf (pF/侧)": "Cf (pF/side)",
     "展开逐位电容": "Expand individual capacitors",
-    "每级的采样电容按本级比较器数或 SAR 阵列换算。展开右侧三角可设置各支路 Cu、SAR 电容权重或 Flash 比较器阈值。在 SAR 展开区点击「添加CDAC冗余位」，即可设置该位电容和判决拍次。「数字重建权重」默认按原始位的理想二进制权重拼码；选择「跟随电容比例」后，原始位和冗余位均按设定电容比例参与编码。清空阈值可恢复理想位置，清空支路电容可恢复本级 Cu。修改整级 Cu 或 CΣ 会等比例缩放支路电容。Flash 比较器数为 0 时直接设置放大级 CΣ。其他情况下，Cu 和 CΣ 可任选一项输入，另一项自动换算。修改位数或类型时保留最后编辑的一项。清空该级数值可恢复全局设置。": "Stage sampling capacitance is derived from the Flash comparator count or SAR array. Expand a stage to edit branch Cu, SAR weights or Flash thresholds. “Add CDAC redundancy bit” adds a capacitor with a selectable decision cycle. Digital reconstruction defaults to ideal binary weights for the original bits. “Follow capacitor ratios” includes the original and redundant bits using their configured capacitances. Clear a threshold to restore its ideal value, or clear a branch capacitance to inherit the stage Cu. Changing stage Cu or CΣ scales all branches proportionally. For a Flash stage with zero comparators, enter the amplifier CΣ directly. Otherwise, edit either Cu or CΣ and the other follows. Changing the bit count or quantizer type preserves the last quantity edited. Clear the stage value to inherit the global setting.",
+    "展开各级可设置支路电容、比较器参数和 SAR 位权。清空逐级输入可恢复全局值。": "Expand a stage for branch capacitors, comparator settings and SAR weights. Clear stage values to use global settings.",
     "级内 jitter 与 skew": "Intra-stage jitter and skew",
     "级内 jitter 与 skew：恢复全局参数": "Restore global jitter and skew",
     "级内 jitter RMS": "Intrastage jitter RMS",
@@ -5479,7 +6339,7 @@ function setupLanePanel(){
     "输入与理想 DAC 重建": "Input and ideal DAC reconstruction",
     "输入曲线按 FFT 使用的相干频率和初相位绘制。对同一记录中的偏移二进制输出码 D，理想 DAC 电压为 [(D + 0.5)/2ᴺ − 0.5] × Vpp，每个电平保持一个总采样周期。窗口 RMS 误差取标称采样时刻的 DAC 电压与理想输入电压之差。": "The input uses the FFT’s coherent frequency and initial phase. For offset-binary output D, the ideal DAC voltage is [(D + 0.5)/2ᴺ − 0.5] × Vpp, held for one aggregate sample period. Window RMS error compares the reconstructed voltage with the ideal input at nominal sample instants.",
     "FFT 读数": "FFT readings",
-    "单边频谱以满量程正弦的 RMS 功率为 0 dBFS。计算使用全部原始 FFT 频点，图中同一像素列按该列的频点范围保留峰值。搜索排除直流与已知基波，保留谐波、镜像、噪声峰和奈奎斯特频点。": "Full-scale sine RMS power defines 0 dBFS in the one-sided spectrum. Metrics use all original bins. The plot preserves the peak of each pixel column’s bin range. The spur search excludes DC and the known fundamental. It includes harmonics, images, noise peaks and the Nyquist bin.",
+    "单边频谱以满量程正弦的 RMS 功率为 0 dBFS。计算使用全部原始 FFT 频点，显示模式与缩放不改变计算结果。搜索排除直流与已知基波，保留谐波、镜像、噪声峰和奈奎斯特频点。": "Full-scale sine RMS power defines 0 dBFS in the one-sided spectrum. Metrics use all original bins. Zooming and changing views do not affect the metrics. The spur search excludes DC and the known fundamental. It includes harmonics, images, noise peaks and the Nyquist bin.",
     "SFDR = 10 log₁₀(P基波 / P最大非基波频点)": "SFDR = 10 log₁₀(Pfundamental / Plargest spur)",
     "SNDR = 10 log₁₀(P基波 / ΣP其他非直流频点)": "SNDR = 10 log₁₀(Pfundamental / ΣPother non-DC bins)",
     "SNR = 10 log₁₀(P基波 / ΣP噪声频点)，排除 DC、基波以及折叠后的二至六次谐波频点": "SNR = 10 log₁₀(Pfundamental / ΣPnoise bins), excluding DC, the fundamental and folded harmonics H2–H6",
@@ -5516,7 +6376,7 @@ function setupLanePanel(){
     "仅前端 · 理想 ADC": "Front end only · ideal ADC",
     "所有 MDAC 均为纯放大级。选择末级量化器，或为任一级启用比较器，即可计算输出频谱。": "All MDACs are amplifier-only stages. Select a final quantizer or enable comparators in a stage to calculate the spectrum.",
     "单路，无交织镜像": "Single channel, no interleaving image",
-    "无设定偏差": "No skew configured",
+    "无设定偏差": "No mismatch configured",
     " 个频率位置": " image frequencies",
     "本记录有 ": "In this record, ",
     " 个输入样本超出满量程，频谱包含削顶影响。": " input samples exceed full scale. The spectrum includes clipping.",
@@ -5659,9 +6519,9 @@ function setupLanePanel(){
     "自动 · ": "Auto · ",
     "可设 0–": "Range 0–",
     " 个": " ",
-    "当前全局 CΣ 用于纯放大级。": "Global CΣ applies to amplifier-only stages.",
-    "当前固定全局 Cu，改变阵列或比较器数会重算总电容。": "Global Cu is fixed. Array or comparator changes update total capacitance.",
-    "当前固定全局 CΣ，改变阵列或比较器数会重算单位电容。": "Global CΣ is fixed. Array or comparator changes update unit capacitance.",
+    "纯放大级直接设置 CΣ。": "Set CΣ directly for amplifier-only stages.",
+    "固定全局 Cu，自动换算 CΣ。": "Global Cu sets CΣ.",
+    "固定全局 CΣ，自动换算 Cu。": "Global CΣ sets Cu.",
     "；留空按本级范围取全局值。": ". Leave empty to inherit the global value within this stage’s range.",
     "末级仅采样": "Final stage samples only",
     "末级直读": "Direct final output",
@@ -5757,6 +6617,11 @@ function setupLanePanel(){
       .replace(/ {2,}/g, " ");
   }
 
+  // Short labels in fixed-width pickers. Retain full descriptions in titles and plots.
+  const phaseNames = {"采样":"S/H","放大":"Amp","读出":"Read"};
+  const navNames = {"频谱":"FFT","输入":"Input","噪声":"Noise","诊断":"Plots","总览":"Summary"};
+  const optionNames = {"传统二进制":"Binary","经典单调":"Monotonic","双向单边":"Bidirectional",
+    "MSB 分裂":"Split MSB","无独立末级":"None"};
   function renderField(node, key) {
     const isText = key === "text";
     const value = isText ? node.data : node.getAttribute(key);
@@ -5764,7 +6629,15 @@ function setupLanePanel(){
     let saved = originals.get(node);
     const previous = saved?.get(key);
     const source = previous?.display === value ? previous.source : value;
-    const display = choice.value === "en" ? translate(source) : source;
+    const tag = isText && node.parentElement?.tagName;
+    const compact = tag === "text" && node.parentElement.classList.contains("compact-phase") ? phaseNames[source] :
+      (tag === "A" || tag === "BUTTON") && node.parentElement.closest(".phone-nav") ? navNames[source] :
+      tag === "BUTTON" && node.parentElement.id==="openContact" && source==="联系作者" ? "Contact" :
+      tag === "BUTTON" && node.parentElement.id==="export" && source==="导出扫描 CSV" ? "Export CSV" :
+      tag === "TH" && source==="末级" ? "Final" :
+      tag === "TH" && source==="参数" && node.parentElement.closest("#timingOverrides") ? "Stage" :
+      tag === "OPTION" && Object.hasOwn(optionNames,source) ? optionNames[source] : null;
+    const display = choice.value === "en" ? (compact ?? translate(source)) : source;
     if (source !== display) {
       if (!saved) originals.set(node, saved = new Map());
       saved.set(key, {source, display});
@@ -5813,11 +6686,12 @@ function setupLanePanel(){
   function applyLanguage() {
     observer.disconnect();
     document.documentElement.lang = choice.value;
+    spec.lastRows=null;drawSpectrum();
     renderTree(document.documentElement);
     if (choice.value === "en") observer.observe(document.documentElement, options);
   }
   try {
-    if (localStorage.getItem("tiadc.language") === "zh-CN") choice.value = "zh-CN";
+    if (localStorage.getItem("tiadc.language") === "en") choice.value = "en";
   } catch { /* Local files may have no persistent storage. */ }
   if (choice.value === "en") applyLanguage();
   choice.addEventListener("change", () => {
