@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-TI-ADC Spectrum Analyzer v1.0.0
+TI-ADC Spectrum Analyzer
 
 MIT License
 
@@ -61,7 +61,7 @@ SOFTWARE.
 :root[data-theme="amber"] {--accent:#985b0e; --accent-strong:#794608; --accent-wash:#fcf2e2}
 
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ui);-webkit-font-smoothing:antialiased}.wrap{width:min(1384px,calc(100% - clamp(32px,7vw,120px)));margin:auto}.symbols{position:absolute;width:0;height:0;overflow:hidden}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{opacity:.48;cursor:default}header{background:var(--paper);border-bottom:1px solid var(--line)}.bar{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:10px}.brand,.actions,button,.panel-head,.brand-sub,.metric-name,.chart-legend,.chart-legend span,.readout,.budget-head,.dialoghead{display:flex;align-items:center}.brand{gap:12px;font-weight:700;font-size:17px;letter-spacing:.04em;white-space:nowrap}.logo{background:var(--accent);color:white;width:34px;height:34px;border-radius:9px;display:grid;place-items:center}.logo svg{width:25px;height:25px}.brand-sub{font:500 13px var(--mono);color:var(--muted);letter-spacing:.06em}.actions{gap:21px}button{justify-content:center;gap:7px;border:0;border-radius:7px;background:none;color:var(--ink);font-size:14px;font-weight:600;line-height:1.3}button svg,.panel-head svg,.logo svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.logo svg{width:25px;height:25px}.primary{background:var(--button-bg);color:var(--button-text);padding:10px 15px}.primary:hover{background:var(--button-hover)}.quiet{padding:8px 0}.quiet:hover,a:hover{color:var(--accent)}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,43px);line-height:1.2;letter-spacing:-.035em;font-weight:700}h2{font-size:18px;font-weight:680;line-height:1.35}h3{font-size:15px;letter-spacing:.02em}.intro{padding:30px 0 25px}.intro p,.sweep-head p{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px;margin-top:8px}.intro i,.sweep-head i{width:3px;height:3px;border-radius:50%;background:#8b929c}.workspace{display:grid;grid-template-columns:clamp(265px,23vw,330px) minmax(0,1fr);align-items:start;gap:20px;margin-bottom:40px}.parameters,.metric,.sweep,.budget{border:1px solid var(--line);border-radius:12px;background:var(--paper)}.panel-head{padding:18px 21px;gap:10px;border-bottom:1px solid var(--line)}.panel-head svg{color:var(--accent);width:21px;height:21px}.param-body{padding:0 21px 18px}.param-body section{padding-top:18px}.param-body h3{color:var(--accent);font-weight:650;margin-bottom:12px}.param-body label:not(.lock){display:flex;align-items:baseline;gap:8px;margin:13px 0 6px;font-weight:570;font-size:14px}em{font:normal 12px var(--mono);color:var(--muted)}.field{display:flex;align-items:center;background:var(--control);border:1px solid var(--line);border-radius:6px;height:38px;min-width:0;padding:0 10px}.field:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-wash)}.field:has(input:invalid){border-color:#bb6247}.field input{min-width:0;width:100%;border:0;background:transparent;font:550 17px var(--mono);color:var(--ink);outline:none}.field input:focus-visible{outline:none}.field span{color:var(--muted);font:13px var(--mono);white-space:nowrap}.assist,.lock{font-size:12px;color:var(--muted)}.assist{margin-top:5px}.assist b{font:500 12px var(--mono);color:var(--muted)}.lock{display:flex;align-items:center;gap:6px;margin-top:7px;cursor:pointer}.lock input{margin:0;width:14px;height:14px;accent-color:var(--accent)}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none;margin:0}.param-body .time{border-top:1px solid var(--line);margin-top:20px}.timing-line{display:grid;grid-template-columns:minmax(0,1fr) 77px;gap:13px;align-items:center}.tiny{padding:0 7px;height:32px}.tiny input{font-size:15px}.tiny span{font-size:12px}.ends{display:flex;justify-content:space-between;width:calc(100% - 90px);font:12px var(--mono);color:var(--muted);margin-top:2px}.time .assist{margin-top:15px}.timing-line input[type=range]{--fill:0%;width:100%;height:5px;margin:0;appearance:none;border:0;border-radius:8px;background:linear-gradient(90deg,var(--accent) var(--fill),var(--track) var(--fill));cursor:pointer}.timing-line input[type=range]::-webkit-slider-thumb{appearance:none;background:white;border:3px solid var(--accent);width:16px;height:16px;border-radius:100%;box-shadow:0 1px 3px #26313b26}.timing-line input[type=range]::-moz-range-thumb{background:white;border:3px solid var(--accent);width:10px;height:10px;border-radius:50%}.results{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;min-width:0}.results>section{min-width:0}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric{padding:15px 18px 13px;min-width:0}.metric-name{font:650 14px var(--mono);letter-spacing:.06em;gap:8px}.dash{width:17px;height:4px;border-radius:4px;background:var(--accent)}.en .dash{background:#4773a6}.sf .dash{background:#b8781c}.metric p{display:flex;align-items:baseline;gap:6px;margin:7px 0 1px;white-space:nowrap}.metric strong{font:550 clamp(24px,3.05vw,43px)/1.1 var(--mono);letter-spacing:-.065em}.metric p b{font:500 13px var(--mono);color:var(--muted)}.metric small{font-size:12px;color:var(--muted)}.sweep{overflow:hidden}.sweep-head,.budget{padding:17px 20px}.sweep-head,.budget-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.sweep-head p{font-size:13px;gap:5px;margin-top:4px}.sweep-head p i{margin:0 3px}.switch{display:flex;background:var(--subtle);border:1px solid var(--line);border-radius:7px;padding:3px;gap:2px}.switch button{font-size:13px;padding:6px 10px;color:var(--muted);border-radius:4px}.switch button svg{width:15px;height:15px}.switch button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:0 1px 3px #39234929}.chart{background:var(--paper);color:var(--ink);border:1px solid var(--line);margin:0 12px;border-radius:8px;overflow:hidden}.chart-legend{padding:13px 17px 0;gap:20px;flex-wrap:wrap}.chart-legend span{gap:7px;font:500 12px var(--mono)}.chart-legend .tracking{margin-left:auto;color:var(--muted)}.tracking b{color:var(--ink)}.key{width:18px;height:0;border-top:3px solid var(--spectrum-line);border-radius:2px}.key.gold{border-top:2px dashed var(--spur);border-radius:0}.diag-chart-holder{position:relative;height:clamp(228px,25vh,300px)}.diag-chart{display:block;width:100%;height:100%;touch-action:pan-y}.diag-chart text{font:12px var(--mono)}#tip{position:absolute;pointer-events:none;background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:0 3px 12px #23153070;padding:7px 10px;font:12px/1.65 var(--mono);white-space:nowrap}#tip strong{display:block}.readout{padding:10px 20px;gap:24px;flex-wrap:wrap}.readout span{font-size:12px;color:var(--muted)}.readout b{font:550 12px var(--mono);color:var(--ink);margin-left:4px}.gold-dot,.spot{display:inline-block;width:8px;height:8px;border-radius:2px;background:#c08b32}.gold-dot{margin-right:5px}.budget-head span{color:var(--muted);font-size:12px}.powerbar{display:flex;overflow:hidden;height:8px;border-radius:6px;background:#e5dfed;margin:14px 0 10px}.powerbar span{height:100%;display:block}.j{background:#7648ae}.s{background:#d09b41}.q{background:#6987a5}.breakdown{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}.breakdown>div{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}.breakdown b{color:var(--ink);font:550 13px var(--mono)}table{border-collapse:separate;border-spacing:0;width:100%;text-align:right;font:14px var(--mono)}th,td{padding:8px 12px;border-bottom:1px solid var(--row-line)}th{position:sticky;top:0;background:var(--subtle);color:var(--muted);font-size:12px}th:first-child,td:first-child{text-align:left}#warning{border:1px solid var(--warning-border);background:var(--warning-bg);color:var(--warning-text);padding:9px 13px;border-radius:6px;font-size:14px}
-dialog{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;width:min(630px,calc(100vw - 32px));padding:22px 25px;max-height:85vh}dialog::backdrop{background:#23142f70}.dialoghead{justify-content:space-between}.dialoghead button{padding:6px}.modelText h3{margin:17px 0 4px;color:var(--accent)}.modelText p{font-size:14px;color:var(--muted)}.equations{background:var(--subtle);border-radius:6px;padding:9px 12px;margin:8px 0;font:14px/1.8 var(--mono)}.sources{display:flex;gap:18px;margin-top:15px}.sources a{color:var(--accent)}[hidden]{display:none!important}
+dialog{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;width:min(630px,calc(100vw - 32px));padding:22px 25px;max-height:85vh}dialog::backdrop{background:#23142f70}.dialoghead{justify-content:space-between}.dialoghead button{padding:6px}.modelText h3{margin:17px 0 4px;color:var(--accent)}.modelText p{font-size:14px;color:var(--muted)}.equations{background:var(--subtle);border-radius:6px;padding:9px 12px;margin:8px 0;font:14px/1.8 var(--mono)}[hidden]{display:none!important}
 @media(min-width:1550px){.intro{padding-top:40px;padding-bottom:32px}.metric{padding:20px 23px}.results{gap:20px}.param-body{padding:0 24px 20px}.param-body section{padding-top:24px}.param-body label:not(.lock){margin-top:19px}}
 @media(max-width:1000px){.wrap{width:calc(100% - 36px)}.workspace{grid-template-columns:245px minmax(0,1fr);gap:12px}.param-body{padding-left:15px;padding-right:15px}.metric{padding:13px 10px}.metrics{gap:7px}.sweep-head,.budget{padding:14px}.breakdown{gap:6px}.readout{gap:12px}}
 @media(max-width:730px){.wrap{width:calc(100% - 24px)}.bar{min-height:54px}.actions{gap:10px}.brand{gap:7px}.brand-sub{display:none}.logo{width:29px;height:29px}.intro{padding:22px 0 17px}.intro p{font-size:12px}.workspace{grid-template-columns:1fr}.panel-head{padding:11px 15px}.param-body{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:15px}.param-body .time{border:0;margin:0}.param-body section{padding-top:12px}.param-body h3{margin-bottom:4px}.param-body label:not(.lock){margin-top:9px}.metric strong{font-size:clamp(23px,5.7vw,35px)}.results{gap:10px}.metric p{gap:4px}.metric p b{font-size:12px}.sweep-head{gap:4px}.chart-legend{gap:10px;padding:11px 11px 0}.readout{padding:9px 12px}.sweep-head p{font-size:12px}.switch button{padding:5px 7px}.breakdown{gap:8px}.breakdown>div{font-size:12px}.primary{padding:8px 10px}}
@@ -73,7 +73,7 @@ select{font:500 14px var(--mono);background:var(--control);color:var(--ink);padd
 .error-settings{margin:14px 0;padding:9px 13px 12px;border:1px solid var(--line);border-radius:8px;min-width:0}.error-settings legend{color:var(--accent);font-size:14px;font-weight:650;padding:0 5px}.error-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}.effect-toggle,.error-pair,.error-number,.skew-mode{display:flex;align-items:center;gap:7px}.effect-toggle{cursor:pointer;font-size:14px;font-weight:550;margin-bottom:4px}.effect-toggle input,.error-pair input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);margin:0;flex:none}.error-settings input[type=number],.error-number{height:31px;border:1px solid var(--line);border-radius:5px;background:var(--paper);font:550 14px var(--mono);color:var(--ink)}.error-settings input[type=number]{min-width:0;padding:3px 6px}.error-number input[type=number]{width:100%;height:100%;border:0;background:transparent}.error-settings .gain-input span,.error-number span{font:13px var(--mono);color:var(--muted)}.error-number span{padding-right:8px}.error-settings .gain-input input[type=number]{width:56px}.skew-mode{margin:12px 0 3px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.error-settings .assist{font-size:13px}.stage-scroll caption{text-align:left;color:var(--ink);font:600 13px var(--ui);padding:4px 0}.stage-scroll table{min-width:490px}.stage-scroll .error-pair input[type=checkbox]{min-width:0;max-width:none;padding:0}.error-pair input[type=number]{width:70px}.stage-scroll{overscroll-behavior-x:contain}.stage-scroll tbody th{white-space:nowrap}.front-enable{margin-top:12px}.param-body .front-enable+label{margin-top:2px}.chart svg{background:var(--paper)}#timingNote{color:var(--warning-text)}#timingNote{padding:5px 18px 8px}#specTip,#tip{background:var(--paper);border:1px solid var(--line);box-shadow:0 2px 9px #39284626}
 @media(max-width:460px){.error-settings{padding:7px 9px 10px}.error-grid{gap:10px}.effect-toggle{font-size:13px}.error-settings .gain-input{gap:3px}.error-settings .gain-input input[type=number]{width:43px}.error-pair{gap:4px}}
 .side-stack{min-width:0;display:grid;align-content:start;gap:15px}.front-head{display:flex;align-items:center;justify-content:space-between;gap:4px}.front-head>div:first-child{min-width:0}.isolated{display:grid;text-align:right;white-space:nowrap;font:11px/1.5 var(--mono);color:var(--muted);margin-top:7px}.isolated b{font-weight:600;color:var(--muted)}.freq-control{padding-top:6px}.freq-control input{width:100%;height:14px;margin:0;display:block;accent-color:var(--accent);cursor:pointer}.freq-control>div{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--muted);margin:3px 0 8px}.thermal-body{padding:13px 16px 16px}.thermal-toggle{display:flex;align-items:center;gap:7px;font-size:14px}.thermal-toggle input{accent-color:var(--accent)}.thermal-total{margin-top:13px;display:flex;align-items:baseline;gap:5px;font-size:13px;color:var(--muted)}.thermal-total strong{font:600 23px var(--mono);color:var(--accent);margin-left:auto}.thermal-limits{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:12px;gap:5px;padding:5px 0 13px}.thermal-limits b,.thermal-table{font-family:var(--mono)}.thermal-table th,.thermal-table td{padding:5px 4px;font-size:12px}.thermal-table thead th{position:static}.thermal-table tr:nth-child(odd) td{border-bottom:0;padding-bottom:1px}.thermal-table .thermal-alone{text-align:right;color:var(--muted);font:11px var(--mono);padding:1px 4px 5px}.thermal-card .assist{margin-top:10px}
-#detailsPanel{padding:11px 17px}#detailsPanel #stageDetail{margin:0;padding:0;border:0}.fold-timing{padding:8px 10px;border:1px solid var(--line);border-radius:6px;margin-top:11px}.fold-timing .error-grid{display:flex;gap:18px;flex-wrap:wrap}.fold-timing .error-grid>div{display:flex;align-items:center;gap:6px}.fold-timing .effect-toggle{font-size:12px;margin:0}.fold-timing .effect-toggle input{width:13px;height:13px}.fold-timing .error-number{height:26px;max-width:92px}.fold-timing .error-number input{font:13px var(--mono);min-width:0}.fold-timing .skew-mode{font-size:12px;margin-top:6px}.fold-timing select{font-size:12px}.thermal-shared{border-top:1px solid var(--line);margin-top:13px;padding-top:9px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.thermal-shared label{font-size:13px;color:var(--muted)}.thermal-shared input,.thermal-shared select{width:100%;margin-top:3px;min-width:0;padding:5px 7px;border:1px solid var(--line);border-radius:5px;color:var(--ink);background-color:var(--control)}.sources{flex-wrap:wrap}
+#detailsPanel{padding:11px 17px}#detailsPanel #stageDetail{margin:0;padding:0;border:0}.fold-timing{padding:8px 10px;border:1px solid var(--line);border-radius:6px;margin-top:11px}.fold-timing .error-grid{display:flex;gap:18px;flex-wrap:wrap}.fold-timing .error-grid>div{display:flex;align-items:center;gap:6px}.fold-timing .effect-toggle{font-size:12px;margin:0}.fold-timing .effect-toggle input{width:13px;height:13px}.fold-timing .error-number{height:26px;max-width:92px}.fold-timing .error-number input{font:13px var(--mono);min-width:0}.fold-timing .skew-mode{font-size:12px;margin-top:6px}.fold-timing select{font-size:12px}.thermal-shared{border-top:1px solid var(--line);margin-top:13px;padding-top:9px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.thermal-shared label{font-size:13px;color:var(--muted)}.thermal-shared input,.thermal-shared select{width:100%;margin-top:3px;min-width:0;padding:5px 7px;border:1px solid var(--line);border-radius:5px;color:var(--ink);background-color:var(--control)}
 @media(max-width:1050px) and (min-width:731px){.front-head{flex-wrap:wrap}.isolated{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 3px}.thermal-body{padding:10px}.front-head label em{font-size:11px}}
 @media(max-width:730px){.side-stack{gap:10px}.thermal-body{padding:10px 14px}.front-head{flex-wrap:wrap}.isolated{margin:0 0 3px;flex-wrap:wrap;display:flex;gap:6px}.thermal-shared{grid-template-columns:repeat(2,minmax(0,1fr))}.front-head .front-enable{margin-top:5px}.stage-scroll input[type=number]{font-size:13px}}
 
@@ -1161,6 +1161,87 @@ html:lang(en) #capsDetail :is(#commonStrategy,.stage-decision select){font:550 1
   .spec-table-wrap td::after,.spec-table-wrap td::before{color:var(--muted)}
 }
 
+/* The same stage controls remain available in the enlarged view. */
+.wave-stage .diag-tools{display:grid;container:wave-tools / inline-size;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:7px 9px 2px 15px}
+.wave-stage .chart-legend{padding:0;gap:5px 15px}
+.wave-controls{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:12px;color:var(--muted)}
+.wave-controls button{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--accent);border:1px solid var(--line);border-radius:6px;background:var(--control);font-size:12px;height:30px;padding-inline:9px}
+.wave-controls .wave-reset b{font:600 12px var(--mono)}
+.wave-controls .wave-expand{width:34px;height:34px;padding:0;background:#f1ecff;border-color:#ddd1fb;color:#65419f}
+.wave-stage .wave-expand svg{display:block;width:19px;height:19px;background:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.wave-expand[aria-expanded=false] .contract-arrows,.wave-expand[aria-expanded=true] .expand-arrows{display:none}
+.wave-controls .wave-expand:hover,.wave-controls .wave-expand:focus-visible{background:#e5d9ff;color:#4c2d87;border-color:#b29adb}
+.wave-controls .wave-reset:hover{border-color:var(--accent)}
+.wave-stage .diag-chart-holder{position:relative;min-width:0}
+.wave-stage .diag-chart{touch-action:pan-y pinch-zoom;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.wave-stage .diag-chart:focus:not(:focus-visible){outline:none}
+.wave-stage .diag-chart:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.wave-band{position:absolute;pointer-events:none;border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent)}
+html:has(#settlingView[open]){overflow:hidden}
+#settlingView{width:92vw;max-width:2000px;height:86vh;height:86dvh;max-height:94dvh;padding:0;margin:auto;overflow:auto;overscroll-behavior:contain;box-shadow:0 22px 80px #140c3438}
+#settlingView::backdrop{background:rgb(22 16 44 / 48%)}
+#settlingView .wave-stage{display:flex;flex-direction:column;height:100%;min-height:min-content;overflow:visible;margin:0;border:0;box-shadow:none}
+#settlingView .wave-stage>*{flex-shrink:0}
+#settlingView .chart{display:flex;flex-direction:column;flex:1 0 auto;min-height:252px}
+#settlingView .diag-chart-holder{flex:1 0 205px;height:0}
+#settlingView .diag-note{overflow-wrap:anywhere}
+#settlingView .wave-expand{width:36px;height:36px}
+#settlingView .diag-chart{touch-action:none}
+@container wave-tools (max-width:580px){.wave-controls .wave-reset b{display:none}}
+@media(max-width:760px){
+  .wave-stage .diag-tools{padding:6px 6px 3px 9px}
+  .wave-controls{gap:5px}
+  .wave-hint{display:none}
+  .wave-controls .wave-reset{padding:0 6px;gap:4px}
+  .wave-controls .wave-expand{width:36px;height:36px}
+  .wave-stage .chart-legend,#settlingCharts .wave-stage .chart-legend{gap:4px 9px}
+  .wave-stage .chart-legend span{gap:4px;font-size:11px}
+  #settlingView{width:96vw;height:91dvh;max-width:96vw}
+  #settlingView .sweep-head{padding:12px}
+  #settlingView .diag-domain{margin:6px 10px}
+}
+@container wave-tools (max-width:555px){
+  .wave-hint{display:none}
+}
+@container wave-tools (max-width:420px){
+  .wave-stage .chart-legend,#settlingCharts .wave-stage .chart-legend{
+    display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;
+    grid-auto-columns:max-content;justify-content:start;gap:5px 12px
+  }
+  .wave-controls .wave-reset b{display:none}
+}
+@container wave-tools (max-width:340px){
+  .wave-stage .chart-legend .diag-key{width:12px}
+  .wave-stage .chart-legend span{font-size:10px}
+}
+@container wave-tools (max-width:270px){
+  .wave-stage .chart-legend,#settlingCharts .wave-stage .chart-legend{display:flex;gap:3px 8px}
+}
+@media(max-height:520px){
+  #settlingView{height:94dvh;width:96vw}
+  #settlingView .sweep-head{padding:5px 12px}
+  #settlingView .sweep-head p{display:none}
+  #settlingView .sweep-head h2{font-size:15px}
+  #settlingView .diag-chart-holder{flex-basis:180px}
+  #settlingView .chart{min-height:220px}
+  #settlingView .probe{padding-block:5px}
+}
+
+/* Pointer values for the stage residue plots and the settling viewer. */
+.diagnostic .diag-chart{cursor:crosshair}
+.diag-tip{
+  position:absolute;z-index:2;pointer-events:none;user-select:none;
+  color:var(--ink);background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;box-shadow:0 2px 9px #39284626;
+  padding:6px 9px;font:12px/1.5 var(--mono);white-space:nowrap;
+  width:max-content;max-width:calc(100% - 6px)
+}
+.diag-tip>div{display:flex;justify-content:space-between;align-items:baseline;gap:15px}
+.diag-tip span{font-weight:550}
+.diag-tip b{font-weight:600;font-variant-numeric:tabular-nums}
+.diag-tip>div:first-child{color:var(--muted);padding-bottom:3px;border-bottom:1px solid var(--row-line);margin-bottom:3px}
+.diag-tip>div:last-child{padding-top:3px;border-top:1px solid var(--row-line);margin-top:3px}
+
 </style>
 
 
@@ -1348,7 +1429,7 @@ html:lang(en) #capsDetail :is(#commonStrategy,.stage-decision select){font:550 1
 </div>
 <fieldset id="timingOverrides" class="stage-overrides" aria-label="各级 jitter 与 skew 参数"><div class="stage-scroll"><table aria-label="级内 jitter 与 skew"><thead><tr><th scope="col">参数</th></tr></thead><tbody id="timingRows"><tr><th scope="row">Jitter RMS (fs)</th></tr><tr><th scope="row">Skew (fs)</th></tr></tbody></table></div></fieldset></details></section>
 <div id="plots" class="plot-anchor"></div><details class="later-diagnostics" id="laterDiagnostics"><summary>各级余差曲线</summary><div id="laterCharts"><section class="sweep diagnostic"><div class="sweep-head"><div><h2 id="diagTitle">MDAC1 余差传输曲线</h2><p id="diagSubtitle"></p></div></div>
-<div class="chart"><div class="diag-tools"><div class="chart-legend" id="diagLegend"></div><label id="axisOption" class="axis-option" hidden><input id="fullScaleAxis" type="checkbox">仅显示本级理想量化范围</label></div><div class="diag-chart-holder" id="chartHolder"><svg class="diag-chart" id="chart" role="img" aria-label="MDAC1 输入与余差电压"></svg></div></div>
+<div class="chart"><div class="diag-tools"><div class="chart-legend" id="diagLegend"></div><label id="axisOption" class="axis-option" hidden><input id="fullScaleAxis" type="checkbox">显示本级理想量化范围</label></div><div class="diag-chart-holder" id="chartHolder"><svg class="diag-chart" id="chart" role="img" aria-label="MDAC1 输入与余差电压"></svg></div></div>
 <div class="diag-domain" id="diagDomain" hidden><span id="domainReadout"></span><label><input id="followProbe" type="checkbox" checked>跟随前级探测点</label></div>
 <div class="probe"><label for="probeVin">探测输入 <b id="probeVolts">—</b></label><input id="probeVin" type="range" min="-1" max="1" step="0.001" value="0.33" aria-label="MDAC1 探测差分输入，占满量程峰值比例"><span class="probe-result" id="probeResult"></span></div>
 <p class="diag-note" id="diagNote"></p><details class="threshold-detail" id="thresholdDetail" hidden><summary id="thresholdSummary">比较器阈值</summary><p id="thresholdValues"></p></details>
@@ -1396,6 +1477,19 @@ html:lang(en) #capsDetail :is(#commonStrategy,.stage-decision select){font:550 1
 <details class="monitor-stages"><summary>逐级误差开关</summary><table aria-label="参数总览逐级误差开关"><thead><tr><th>级</th><th>增益</th><th>电容</th><th>Jitter</th><th>Skew</th></tr></thead><tbody id="monitorStageRows"></tbody></table></details>
 </div></details></aside></form>
 </main>
+<template id="settlingTools">
+  <div class="wave-controls">
+    <span class="wave-hint" title="框选时间与电压，平拖或竖拖单轴放大，双击复位">框选双轴放大 · 双击复位</span>
+    <button type="button" class="wave-reset" aria-label="复位波形" title="复位波形" hidden><b></b><span>复位</span></button>
+    <button type="button" class="wave-expand" aria-haspopup="dialog" aria-expanded="false" aria-controls="settlingView" aria-label="放大查看波形" title="放大查看波形">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="expand-arrows" d="M4 11V4H11 M4 4L10 10 M20 13V20H13 M20 20L14 14"/>
+        <path class="contract-arrows" d="M3 10H10V3 M10 10L3 3 M21 14H14V21 M14 14L21 21"/>
+      </svg>
+    </button>
+  </div>
+</template>
+<dialog id="settlingView"></dialog>
 <dialog id="contact" aria-labelledby="contactTitle">
 <div class="dialoghead"><h2 id="contactTitle">联系作者</h2><form method="dialog"><button type="submit" aria-label="关闭"><svg aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
 <p>欢迎交流 ADC 建模和仿真问题。你可以发邮件联系我，也可以在 GitHub 提交 Issue 或 Pull Request，分享建议和改进。</p>
@@ -1419,7 +1513,7 @@ html:lang(en) #capsDetail :is(#commonStrategy,.stage-decision select){font:550 1
 <h3>时序分配与建立波形</h3>
 <p>子路周期 T = M/Fs。Flash 的比较器与电容同时采样，采样结束时并行开始比较，两相默认各占 T/2。SAR 默认采样 T/4、转换 T/2、放大 T/4。末级用 T/2 采样，其余时间用于转换或读出。后级采样短于前级放大时，默认对齐放大末端。选择起点对齐则在前级放大开始时同步采样。采样时间更长时，假设前级放大结束后保持输出。放大相内按固定 CL 计算，忽略采样开关的电阻、接通瞬态和电荷注入。时序图中深色条跟踪同一个样本，浅色条表示相邻样本。虚线标出后级采样关断时刻，横向点线表示前级保持。选择相位条可查看起止时间和时长。</p>
 <p>比较器量化时间默认 0 ps，按单只比较器、本级、全局的顺序取值。SAR 每位从本拍起点开始比较，在起点加量化时间处翻转，余下时间留给 CDAC 建立。位周期不变，量化时间不能超过最短一拍。模型采用理想开关，未加入 CDAC 的 RC 建立误差。Flash 各支路从采样结束时并行比较，判决前保持采样电荷，判决后立即按该支路电容权重接入。相同时刻的判决一起更新。放大器从上一步的输出继续建立，后级只采到关断前已建立的输出。末级 Flash 在读出相内完成判决。</p>
-<p>波形从本级采样开始，覆盖一个子路周期。第 1 路的输入正弦按探测电压对齐上升沿，超出正弦振幅或独立探测后级时用直流。跟随前级时，采样波形取前级放大轨迹的对应区段。蓝色阴影表示后级采样与本级放大重叠的时间，圆点标出送入后级的电压。开关视为理想，VCM = Vpp/4。余差、INL/DNL 和频谱取后级采样关断时的值。</p>
+<p>波形从本级采样开始，覆盖一个子路周期。第一级余差横轴默认跟随正弦振幅。勾选「显示本级理想量化范围」可查看完整量程。第一级探测点随输入幅度等比变化，采样结束时正弦上升沿经过探测点。后级独立探测时用直流。跟随前级时，采样波形取前级放大轨迹的对应区段。蓝色阴影表示后级采样与本级放大重叠的时间，圆点标出送入后级的电压。开关视为理想，VCM = Vpp/4。余差、INL/DNL 和频谱取后级采样关断时的值。</p>
 <h3>级间放大器误差与非线性</h3>
 <p>CΣ 是每侧采样阵列电容，Cf = CΣ/G，G 为设计增益。前级负载 CL 包括下一级的 CΣ、采样时接入的运放 Cp 和所有比较器输入电容。Cp 默认 0 fF。Flash 每只比较器的 Ccmp 默认 5 fF，SAR 每侧共用一个比较器，Ccmp 默认 0 fF。单只比较器设置优先于逐级设置，再取全局值。</p>
 <p>SAR 顶板采样和逐位切换时，Ctop = CΣ + Ccmp + Cp,s。「CDAC 转换期间接入放大器」默认关闭，Cp,s = 0。开启时 Cp,s = Cp。各位模拟权重按 Cᵢ/Ctop 计算，数字重建沿用设定的位权和设计增益，不自动校正寄生误差。</p>
@@ -1445,7 +1539,7 @@ html:lang(en) #capsDetail :is(#commonStrategy,.stage-decision select){font:550 1
 <div class="equations">SFDR = 10 log₁₀(P基波 / P最大非基波频点)<br>SNDR = 10 log₁₀(P基波 / ΣP其他非直流频点)<br>SNR = 10 log₁₀(P基波 / ΣP噪声频点)，排除 DC、基波以及折叠后的二至六次谐波频点<br>ENOB = (SNDR − 1.7609) / 6.0206</div>
 <p>当噪声底主导时，最大非基波频点可能是随机峰。单次 FFT 的 SFDR 随记录长度和随机样本变化；稳定杂散主导时，改变 jitter 后 SFDR 也可能变化很小。ENOB 按当前激励的 SNDR 换算，不补偿输入幅度回退。</p>
 <h3>误差预算</h3><p>预算按未削顶单音估算，量化噪声用 1 LSB/√12 RMS，额外白噪声用输入的 RMS 电压。增益和失调按各路相对通道均值的方差估算。各项换算为功率后计算占比。MDAC 的增益、电容和级内时序误差另用输出码差 RMS（LSB）表示，对照为相同前端采样及白噪声下的理想 N bit 量化结果。顶部四项指标、Jitter 扫描和 CSV 均从量化输出的 FFT 直接计算。</p>
-<p class="sources"><a href="https://confcats-event-sessions.s3.amazonaws.com/iscas20/papers/1297.pdf" target="_blank" rel="noreferrer">ISCAS · 单边切换时序</a><a href="https://citeseerx.ist.psu.edu/document?doi=7afb0e86e78046fb59119e08c8c67a1aa7a46d97&amp;repid=rep1&amp;type=pdf" target="_blank" rel="noreferrer">Ginsburg · MSB 分裂阵列</a><a href="https://www.analog.com/media/en/training-seminars/tutorials/MT-003.pdf" target="_blank" rel="noreferrer">ADI · ADC 频谱指标</a><a href="https://www.analog.com/media/en/training-seminars/tutorials/MT-007.pdf" target="_blank" rel="noreferrer">ADI · 采样抖动</a><a href="https://www.ti.com/lit/an/slaa617/slaa617.pdf" target="_blank" rel="noreferrer">TI · 交织杂散</a><a href="https://archiv.ub.uni-heidelberg.de/volltextserver/13806/1/MDeGaspariDissertation.pdf" target="_blank" rel="noreferrer">MDAC 采样热噪声</a></p></div></dialog>
+</div></dialog>
 <script id="fft-model">
 "use strict";
 const PipelineADC = (() => {
@@ -4790,6 +4884,324 @@ function setupLinearity(){
 }
 
 ;
+// Signal amplitudes are normalized to the ADC full-scale differential peak.
+// A full-scale plot is a viewport choice, independent of the actual stimulus.
+function sineInputRange(level){
+  const amplitude=10**(level/20);
+  return [-amplitude,amplitude];
+}
+function sineAcquisition(level,freq,sample,raw){
+  const amplitude=sineInputRange(level)[1];
+  const angle=Math.asin(Math.max(-1,Math.min(1,raw/amplitude))),omega=2*Math.PI*freq*1e-6;
+  const n=Math.min(4096,Math.max(64,Math.ceil(32*freq*sample*1e-6)));
+  return Array.from({length:n+1},(_,i)=>{
+    const t=sample*i/n;
+    return i===n?[sample,raw]:[t,amplitude*Math.sin(angle+omega*(t-sample))];
+  });
+}
+function diagnosticWindow(index,domain,probe,upstream){
+  const view=probe.full?[-1,1]:domain;
+  if(!index)return {view,raw:probe.fraction*domain[1],limits:domain};
+  const raw=probe.follow?upstream:probe.manual??upstream;
+  return {view,raw,limits:[Math.min(view[0],raw),Math.max(view[1],raw)]};
+}
+function diagnosticTick(value){
+  return String(Number(value.toFixed(3)));
+}
+
+// Each stage stores its own absolute time and voltage limits.
+function settlingWindow(start,end,total,origin=0){
+  const span=Math.min(total,Math.max(Math.abs(end-start),total/10000));
+  const lo=Math.max(origin,Math.min(origin+total-span,(start+end-span)/2));
+  return span>=total ? null : [lo,lo+span];
+}
+
+// A narrow drag keeps the other axis untouched. The preview rectangle
+// and the committed viewport always use the same direction thresholds.
+function settlingSelection(a,b,frame){
+  const time=Math.abs(a.x-b.x)>=6,volts=Math.abs(a.y-b.y)>=6;
+  if(!time && !volts)return null;
+  return {time,volts,
+    x:time?Math.min(a.x,b.x):frame.left,y:volts?Math.min(a.y,b.y):frame.top,
+    width:time?Math.abs(b.x-a.x):frame.right-frame.left,
+    height:volts?Math.abs(b.y-a.y):frame.bottom-frame.top};
+}
+function settlingPoint(px,py,frame){
+  const {left,right,top,bottom,lo,hi,low,high}=frame;
+  const x=Math.max(left,Math.min(right,px)),y=Math.max(top,Math.min(bottom,py));
+  return {x,y,time:lo+(hi-lo)*(x-left)/(right-left),
+    volts:low+(high-low)*(bottom-y)/(bottom-top),
+    inside:px>=left && px<=right && py>=top && py<=bottom};
+}
+function settlingVoltLabels(low,high){
+  const step=(high-low)/4;
+  const digits=Math.max(3,Math.min(14,Math.ceil(-Math.log10(step))+2));
+  return Array.from({length:5},(_,i)=>String(Number((low+i*step).toFixed(digits))));
+}
+
+function settlingTicks(lo,hi,total,boundaries,pixels){
+  // The full cycle shows only phase/bit boundaries. Subdivide long empty
+  // intervals in a detail view, keeping the exact endpoints of the selection.
+  const ticks=new Map();
+  const add=t=>ticks.set(diagnosticTick(t),t);
+  for(const t of boundaries)if(t>lo && t<hi)add(t);
+  add(lo);add(hi);
+  const anchors=[...ticks.values()].sort((a,b)=>a-b);
+  if(lo>0 || hi<total){
+    for(let i=1;i<anchors.length;i++){
+      const a=anchors[i-1],span=anchors[i]-a;
+      const n=Math.min(8,Math.floor(pixels*span/(hi-lo)/105));
+      for(let j=1;j<n;j++)add(a+span*j/n);
+    }
+  }
+  return [...ticks].sort((a,b)=>a[1]-b[1]);
+}
+
+function setupSettlingView(parts){
+  const {root,chart,chartHolder}=parts;
+  const dialog=document.getElementById("settlingView");
+  root.classList.add("wave-stage");
+  const controls=document.getElementById("settlingTools").content.firstElementChild.cloneNode(true);
+  root.querySelector(".diag-tools").append(controls);
+  const expand=controls.querySelector(".wave-expand"),reset=controls.querySelector(".wave-reset");
+  const band=document.createElement("div");
+  band.className="wave-band";band.hidden=true;
+  chartHolder.append(band);
+  chart.setAttribute("tabindex","0");
+  chart.setAttribute("aria-description","框选时间与电压，平拖或竖拖单轴放大，双击复位");
+  let frame,range=null,voltage=null,drag=null,tap=null;
+  function cancel(){
+    drag=null;band.hidden=true;
+  }
+  function zoom(time=null,volts=null){
+    cancel();tap=null;
+    if(!time && !volts && !range && !voltage)return;
+    range=time;voltage=volts;
+    parts.refresh();
+  }
+  function layout(box){
+    if(frame && (box.type!==frame.type || Math.abs(box.total-frame.total)>box.total*1e-9)){
+      range=null;voltage=null;
+    }
+    if(frame && (frame.peak!==box.peak || frame.level!==box.level))voltage=null;
+    const [lo,hi]=range??[0,box.total];
+    const [low,high]=voltage??[box.fullLow,box.fullHigh];
+    const labels=settlingVoltLabels(low,high);
+    const left=Math.max(box.width<450?49:64,Math.max(...labels.map(v=>v.length))*7.5+10);
+    frame={...box,lo,hi,low,high,left,labels};
+    reset.hidden=!range && !voltage;
+    controls.querySelector(".wave-hint").hidden=!reset.hidden;
+    const ratios=[];
+    if(range)ratios.push("X "+Number((box.total/(hi-lo)).toPrecision(3))+"×");
+    if(voltage)ratios.push("Y "+Number(((box.fullHigh-box.fullLow)/(high-low)).toPrecision(3))+"×");
+    reset.querySelector("b").textContent=ratios.join(" · ");
+    return frame;
+  }
+  function point(e){
+    const rect=chart.getBoundingClientRect(),view=chart.viewBox.baseVal;
+    return settlingPoint((e.clientX-rect.left)*view.width/rect.width,
+      (e.clientY-rect.top)*view.height/rect.height,frame);
+  }
+  chart.addEventListener("pointerdown",e=>{
+    if(!frame || e.button!==0 || !e.isPrimary)return;
+    const start=point(e);
+    if(!start.inside)return;
+    chart.focus({preventScroll:true});
+    drag={...start,id:e.pointerId};
+    chart.setPointerCapture(e.pointerId);
+  });
+  chart.addEventListener("pointermove",e=>{
+    if(drag?.id!==e.pointerId)return;
+    const box=settlingSelection(drag,point(e),frame);
+    band.hidden=!box;
+    if(box)Object.assign(band.style,{left:box.x+"px",width:box.width+"px",
+      top:box.y+"px",height:box.height+"px"});
+  });
+  chart.addEventListener("pointerup",e=>{
+    if(drag?.id!==e.pointerId)return;
+    const start=drag,end=point(e),box=settlingSelection(start,end,frame);
+    cancel();
+    if(box){
+      const {total,fullLow,fullHigh}=frame;
+      zoom(box.time?settlingWindow(start.time,end.time,total):range,
+        box.volts?settlingWindow(start.volts,end.volts,fullHigh-fullLow,fullLow):voltage);
+    }else if(e.pointerType==="touch"){
+      if(tap && e.timeStamp-tap.at<350 && Math.hypot(tap.x-end.x,tap.y-end.y)<22)zoom(null);
+      else tap={...end,at:e.timeStamp};
+    }
+  });
+  for(const type of ["lostpointercapture","pointercancel"])chart.addEventListener(type,cancel);
+  chart.addEventListener("dblclick",()=>zoom(null));
+  chart.addEventListener("keydown",e=>{
+    if(!frame || e.ctrlKey || e.altKey || e.metaKey)return;
+    if(e.key==="0" || e.key==="Home")zoom(null);
+    else if(["+","=","-"].includes(e.key)){
+      const {lo,hi,total,low,high,fullLow,fullHigh}=frame;
+      const factor=e.key==="-"?1:.25;
+      const center=(lo+hi)/2,radius=(hi-lo)*factor;
+      const mid=(low+high)/2,span=(high-low)*factor;
+      zoom(settlingWindow(center-radius,center+radius,total),
+        settlingWindow(mid-span,mid+span,fullHigh-fullLow,fullLow));
+    }else return;
+    e.preventDefault();
+  });
+  reset.addEventListener("click",()=>{
+    zoom(null);chart.focus({preventScroll:true});
+  });
+
+  // Move the same card into the dialog so its probe and zoom remain live.
+  // The placeholder preserves scroll position and ordering during a redraw.
+  function setExpanded(on){
+    expand.setAttribute("aria-expanded",String(on));
+    expand.title=on?"收起大图":"放大查看波形";
+    expand.setAttribute("aria-label",expand.title);
+    expand.focus({preventScroll:true});
+    parts.refresh();
+  }
+  expand.addEventListener("click",()=>{
+    if(dialog.open){dialog.close();return;}
+    cancel();tap=null;
+    const slot=document.createElement("div");
+    slot.style.height=root.offsetHeight+"px";
+    parts.slot=slot;
+    root.replaceWith(slot);
+    dialog.append(root);
+    dialog.setAttribute("aria-labelledby",parts.diagTitle.id);
+    dialog.addEventListener("close",()=>{
+      cancel();tap=null;
+      slot.replaceWith(root);parts.slot=null;
+      dialog.removeAttribute("aria-labelledby");
+      setExpanded(false);
+    },{once:true});
+    dialog.showModal();
+    setExpanded(true);
+  });
+  new ResizeObserver(()=>{
+    if(!chartHolder.clientWidth || !chartHolder.clientHeight)return;
+    if(frame && (frame.width!==chartHolder.clientWidth || frame.height!==chartHolder.clientHeight)){
+      cancel();parts.refresh();
+    }
+  }).observe(chartHolder);
+  return {layout};
+}
+
+// Read the plotted segment. At a discontinuity use the sample just after
+// the transition, never a voltage interpolated across a vertical edge.
+function traceValueAt(trace,time){
+  let lo=0,hi=trace.length;
+  while(lo<hi){
+    const mid=(lo+hi)>>>1;
+    if(trace[mid][0]<=time)lo=mid+1;
+    else hi=mid;
+  }
+  if(!lo)return trace[0][1];
+  const [ta,a]=trace[lo-1];
+  if(lo===trace.length || time===ta)return a;
+  const [tb,b]=trace[lo];
+  return a+(b-a)*(time-ta)/(tb-ta);
+}
+
+function settlingReading(time,model){
+  const {sample,offset,peak,sampling,plates,decisions,output}=model;
+  const out=output && time>=offset;
+  if(!out && plates.length && time>=sample){
+    let step=0;
+    while(step<decisions.length && decisions[step].flip<=time)step++;
+    const pt=plates[step];
+    return {labels:["Vp","Vn"],values:[peak*pt.vp,peak*pt.vn]};
+  }
+  const diff=peak*(out?traceValueAt(output.trace,time-offset):traceValueAt(sampling,time));
+  const labels=out?["Vout+","Vout−"]:plates.length?["Vp","Vn"]:["Vin+","Vin−"];
+  return {labels,values:[(peak+diff)/2,(peak-diff)/2]};
+}
+
+function setupDiagnosticCursor({chart,chartHolder}){
+  const tip=document.createElement("div");
+  tip.className="diag-tip";tip.setAttribute("translate","no");
+  tip.setAttribute("aria-hidden","true");tip.hidden=true;
+  chartHolder.append(tip);
+  const rows=Array.from({length:4},()=>{
+    const row=document.createElement("div"),name=document.createElement("span"),value=document.createElement("b");
+    row.append(name,value);tip.append(row);
+    return {row,name,value};
+  });
+  function setRow(i,label,value,color){
+    const row=rows[i];
+    row.name.textContent=label;row.value.textContent=value;
+    if(color)row.name.style.color=color;
+  }
+  let plot,group,vertical,horizontal,dots;
+  function hide(){
+    tip.hidden=true;
+    if(group)group.setAttribute("visibility","hidden");
+  }
+  function layout(frame){
+    hide();plot=frame;
+    if(!frame)return;
+    const {left,right,top,bottom}=frame;
+    group=svgElement(chart,"g",{"aria-hidden":"true","pointer-events":"none",visibility:"hidden"});
+    const line={stroke:"var(--ink)","stroke-dasharray":"3 3",opacity:.5};
+    vertical=svgElement(group,"line",{...line,y1:top,y2:bottom});
+    horizontal=svgElement(group,"line",{...line,x1:left,x2:right});
+    dots=Array.from({length:frame.wave?2:1},()=>svgElement(group,"circle",
+      {r:4,stroke:"var(--paper)","stroke-width":1.5}));
+    rows[2].row.hidden=rows[3].row.hidden=!frame.wave;
+  }
+  function show(event){
+    if(!plot || !event.isPrimary)return hide();
+    const {left,right,top,bottom,lo,hi,Y,read,wave}=plot;
+    const r=chart.getBoundingClientRect(),view=chart.viewBox.baseVal;
+    const px=event.clientX-r.left,py=event.clientY-r.top;
+    const x=px*view.width/r.width,y=py*view.height/r.height;
+    if(x<left || x>right || y<top || y>bottom)return hide();
+    const u=lo+(hi-lo)*(x-left)/(right-left);
+    const en=document.documentElement.lang==="en";
+    const {labels,values,colors}=read(u,en);
+    const format=v=>String(Number(v.toFixed(6)));
+    setRow(0,wave?(en?"Time":"时间"):(en?"Input":"输入"),diagnosticTick(u)+(wave?" ps":" mV"));
+    let near=null;
+    for(let i=0;i<values.length;i++){
+      const v=values[i],cy=Y(v),dot=dots[i];
+      const visible=cy>=top-1e-6 && cy<=bottom+1e-6;
+      dot.setAttribute("display",visible?"inline":"none");
+      if(visible){
+        if(near===null || Math.abs(y-cy)<Math.abs(y-near))near=cy;
+        dot.setAttribute("cx",x);dot.setAttribute("cy",cy);dot.setAttribute("fill",colors[i]);
+      }
+      setRow(i+1,labels[i],wave?format(v)+" V":diagnosticTick(v)+" mV",colors[i]);
+    }
+    if(wave)setRow(3,en?"Diff":"差分",format(values[0]-values[1])+" V");
+    horizontal.setAttribute("display",near===null?"none":"inline");
+    if(near!==null){
+      horizontal.setAttribute("y1",near);horizontal.setAttribute("y2",near);
+    }
+    vertical.setAttribute("x1",x);vertical.setAttribute("x2",x);
+    group.setAttribute("visibility","visible");
+    tip.hidden=false;
+    const w=tip.offsetWidth,h=tip.offsetHeight;
+    const tx=px+w+16<r.width?px+12:px-w-12;
+    const ty=py>h+12?py-h-10:py+10;
+    tip.style.left=Math.max(2,Math.min(tx,r.width-w-2))+"px";
+    tip.style.top=Math.max(2,Math.min(ty,r.height-h-2))+"px";
+  }
+  chart.addEventListener("pointermove",e=>{
+    if(e.buttons || e.pointerType==="touch")hide();
+    else show(e);
+  });
+  chart.addEventListener("pointerdown",e=>{
+    hide();
+    if(e.pointerType==="touch" && e.isPrimary){
+      show(e);
+      document.addEventListener("pointerdown",hide,{capture:true,once:true});
+    }
+  });
+  chart.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")hide();});
+  chart.addEventListener("pointercancel",hide);
+  chart.addEventListener("blur",hide);
+  return {layout,hide};
+}
+
+;
 "use strict";
 document.querySelector("form.workspace").addEventListener("submit",event=>event.preventDefault());
 const el = id => document.getElementById(id);
@@ -5079,6 +5491,7 @@ function plotResidue(svg,width,height,data,peak,vin,color,hasReceiver,domain,ann
   const extent=hasReceiver && !PipelineADC.exceedsRange(extreme)?1:(extreme || data.lsb/2 || 1)*1.04;
   const X=v=>span?l+(v-xmin)/span*(r-l):(l+r)/2,Y=v=>b-(v+extent)/(2*extent)*(b-t);
   const val=norm=>String(Number((norm*peak*1000).toPrecision(5)));
+  const xLabel=norm=>diagnosticTick(norm*peak*1000);
   const text=(x,y,str,anchor="start",fill="var(--plot-label)")=>put("text",{x,y,"text-anchor":anchor,fill},str);
   const line=(x1,y1,x2,y2,stroke,more={})=>put("line",{x1,y1,x2,y2,stroke,...more});
   text(l,15,data.direct?"量化余差 (mV)":"差分余差 (mV)");
@@ -5099,7 +5512,7 @@ function plotResidue(svg,width,height,data,peak,vin,color,hasReceiver,domain,ann
   // The holder's measured height stays fixed so redraws cannot accumulate space.
   const boundarySet=new Set(visibleBorders),rowEnds=[];
   for(const v of [...new Set([...ticks,...visibleBorders])].sort((a,z)=>a-z)){
-    const isBorder=boundarySet.has(v),str=isBorder?label(v):val(v);
+    const isBorder=boundarySet.has(v),str=xLabel(v);
     const halfWidth=str.length*3.8+2,x=Math.max(l+halfWidth,Math.min(r-halfWidth,X(v)));
     let row=rowEnds.findIndex(end=>end+4<=x-halfWidth);
     if(row<0)row=rowEnds.length;
@@ -5166,18 +5579,27 @@ function plotResidue(svg,width,height,data,peak,vin,color,hasReceiver,domain,ann
   let lastLabel=-Infinity;
   for(const threshold of data.thresholds){
     if(threshold<xmin || threshold>xmax)continue;
-    const x=X(threshold),str=val(threshold),room=Math.max(32,str.length*7+7);
+    const x=X(threshold),str=xLabel(threshold),room=Math.max(32,str.length*7+7);
     if(x-lastLabel<room)continue;
     text(x,t-6,str,"middle",color);lastLabel=x;
   }
   if(vin!==null && vin>=xmin && vin<=xmax){
     put("circle",{cx:X(vin),cy:Y(data.value),r:4.5,fill:"var(--probe-point)",stroke:"var(--paper)"});
   }
+  const scale=peak*1000;
+  return {left:l,right:r,top:t,bottom:b,lo:xmin*scale,hi:xmax*scale,Y:mv=>Y(mv/scale)};
 }
 function setupDiagnostics(){
   const first=el("diagTitle").closest("section"),template=first.cloneNode(true);
   const residues=el("laterDiagnostics"),waves=el("settlingDetail");
   const cards=new Map(),probes=new Map();
+  const viewer=el("settlingView");
+  viewer.addEventListener("click",event=>{
+    if(event.target!==viewer)return;
+    const rect=viewer.getBoundingClientRect();
+    if(event.clientX<rect.left || event.clientX>rect.right ||
+       event.clientY<rect.top || event.clientY>rect.bottom)viewer.close();
+  });
   function cardFor(id,wave,index){
     const key=(wave?"Wave":"")+id;
     if(cards.has(key))return cards.get(key);
@@ -5188,18 +5610,28 @@ function setupDiagnostics(){
       if(root!==first)element.id+=key;
     }
     root.querySelector("label[for]").htmlFor=parts.probeVin.id;
-    const probe=probes.get(id)??{manual:index?null:.33,follow:!!index,full:false};
+    const probe=probes.get(id)??{fraction:.33,manual:null,follow:!!index,full:false};
     probes.set(id,probe);
     parts.probeVin.setAttribute("aria-label",(id==="Final"?"末级":"MDAC"+id)+" 探测输入");
     parts.probeVin.addEventListener("input",()=>{
-      probe.manual=parts.probeVin.valueAsNumber;probe.follow=false;draw();
+      const value=parts.probeVin.valueAsNumber;
+      // Keep the input sine phase fixed when the amplitude changes.
+      if(!index){
+        // Restore the slider grid exactly, especially at the zero decision threshold.
+        const fraction=Math.round(1000*value/Number(parts.probeVin.max))/1000;
+        probe.fraction=Math.max(-1,Math.min(1,fraction));
+      }else probe.manual=value;
+      probe.follow=false;draw();
     });
     parts.followProbe.addEventListener("change",()=>{
       probe.manual=parts.raw;probe.follow=parts.followProbe.checked;draw();
     });
     parts.fullScaleAxis.addEventListener("change",()=>{probe.full=parts.fullScaleAxis.checked;draw();});
-    parts.axisOption.hidden=wave || !index;
-    parts.diagDomain.hidden=!index;
+    parts.axisOption.hidden=wave;
+    parts.followProbe.closest("label").hidden=!index;
+    parts.diagDomain.hidden=wave && !index;
+    parts.cursor=setupDiagnosticCursor(parts);
+    if(wave)parts.wave=setupSettlingView(parts);
     cards.set(key,parts);
     return parts;
   }
@@ -5213,33 +5645,34 @@ function setupDiagnostics(){
     const showWaves=waves.open && !waves.hidden;
     if(!residues.open && !showWaves)return;
     const visible=new Set();
-    let domain=[-1,1],upstream=0,driver=null;
+    let nextDomain=state.params?sineInputRange(state.params.level):null,upstream=0,driver=null;
     for(let i=0;i<stages.length && state.params;i++){
       const stage=stages[i],terminal=i===stages.length-1;
       const id=stage===config.tailStage?"Final":String(i+1);
       const name=id==="Final"?"末级":"MDAC"+id;
       const nextName=!terminal && stages[i+1]===config.tailStage?"末级 "+config.tail.toUpperCase():"MDAC"+(i+2);
       const curve=cardFor(id,false,i),probe=probes.get(id);
-      const view=probe.full?[-1,1]:domain;
-      const raw=probe.follow?upstream:probe.manual??upstream;
+      const domain=nextDomain;
+      const {view,raw,limits}=diagnosticWindow(i,domain,probe,upstream);
       const data=PipelineADC.stageDiagnostic(stage,terminal,raw,0,i,view,residues.open);
       data.driver=probe.follow?driver:null;
       data.receiver=stages[i+1]?.phase;
       function display(parts,holder,wave){
         visible.add(parts);parts.root.hidden=false;
-        const position=i;
-        if(holder.children[position]!==parts.root)holder.insertBefore(parts.root,holder.children[position]??null);
+        const node=parts.slot||parts.root;
+        if(holder.children[i]!==node)holder.insertBefore(node,holder.children[i]??null);
         parts.raw=raw;parts.followProbe.checked=probe.follow;parts.fullScaleAxis.checked=probe.full;
         const slider=parts.probeVin;
-        slider.min=String(Math.min(view[0],raw));slider.max=String(Math.max(view[1],raw));
-        slider.step=view[1]>view[0]?String((view[1]-view[0])/2000):"any";
+        slider.min=String(limits[0]);slider.max=String(limits[1]);
+        slider.step=limits[1]>limits[0]?String((limits[1]-limits[0])/2000):"any";
         slider.value=String(raw);
-        renderDiagnostic(parts,stage,name,nextName,terminal,domain,view,raw,data,i,wave);
+        parts.refresh=()=>renderDiagnostic(parts,stage,name,nextName,terminal,domain,view,raw,data,i,wave);
+        parts.refresh();
       }
       if(residues.open)display(curve,el("laterCharts"),false);
       if(showWaves)display(cardFor(id,true,i),el("settlingCharts"),true);
       if(!terminal){
-        domain=PipelineADC.stageOutputRange(stage,domain,i);
+        nextDomain=PipelineADC.stageOutputRange(stage,domain,i);
         upstream=data.value;
         driver={amp:stage.amp,pre:data.pre,steps:data.steps,input:raw};
       }
@@ -5316,25 +5749,21 @@ function acquisitionTrace(driver,raw,sample,index){
   }
   // The probe defines the exact held value. Anchor a compatible input sine
   // at its rising crossing. An independent downstream probe is a DC stimulus.
-  const p=state.params,amplitude=10**(p.level/20),freq=state.engine?.actual??p.freq;
-  if(index || !freq || Math.abs(raw)>amplitude)return [[0,raw],[sample,raw]];
-  const angle=Math.asin(raw/amplitude),omega=2*Math.PI*freq*1e-6;
-  const n=Math.min(4096,Math.max(64,Math.ceil(32*freq*sample*1e-6)));
-  return Array.from({length:n+1},(_,i)=>{
-    const t=sample*i/n;
-    return i===n?[sample,raw]:[t,amplitude*Math.sin(angle+omega*(t-sample))];
-  });
+  const p=state.params,freq=state.engine?.actual??p.freq;
+  if(index || !freq)return [[0,raw],[sample,raw]];
+  return sineAcquisition(p.level,freq,sample,raw);
 }
 function plotSettling(parts,stage,data,peak,width,height,key,index){
   const svg=parts.chart;
   const put=(tag,attrs,text)=>svgElement(svg,tag,attrs,text);
   const number=v=>String(Number(v.toPrecision(6)));
   const text=(x,y,str,anchor="middle",fill="var(--plot-label)")=>put("text",{x,y,"text-anchor":anchor,fill},str);
-  const path=(d,stroke,dash="")=>put("path",{d,stroke,"stroke-width":2,fill:"none","stroke-dasharray":dash});
+  const clipId=svg.id+"TimeClip";
+  const path=(d,stroke,dash="")=>put("path",{d,stroke,"stroke-width":2,fill:"none",
+    "stroke-dasharray":dash,"clip-path":"url(#"+clipId+")"});
   const {amp,phase}=stage;
   const common=peak/2,offset=phase.sample+phase.convert,total=offset+phase.amplify+phase.readout;
-  const left=width<450?49:64,right=width-16,top=60,bottom=height-46;
-  const X=ps=>left+(right-left)*ps/total;
+  const right=width-16,top=60,bottom=height-46;
   const sampling=acquisitionTrace(data.driver,parts.raw,phase.sample,index);
   const plates=data.points?[...data.points,data.settled]:[];
   const values=plates.flatMap(pt=>[peak*pt.vp,peak*pt.vn]);
@@ -5343,12 +5772,20 @@ function plotSettling(parts,stage,data,peak,width,height,key,index){
   const endDiff=output?output.trace.at(-1)[1]*peak:0;
   const swing=trace=>trace.reduce((max,[,v])=>Math.max(max,Math.abs(v*peak)),0);
   const maxSwing=Math.max(swing(sampling),output?swing(output.trace):0);
-  const low=Math.min(0,common-maxSwing/2,...values),high=Math.max(peak,common+maxSwing/2,...values);
+  const fullLow=Math.min(0,common-maxSwing/2,...values),fullHigh=Math.max(peak,common+maxSwing/2,...values);
+  const {lo,hi,low,high,left,labels}=parts.wave.layout({total,width,height,right,top,bottom,
+    fullLow,fullHigh,type:stage.type,level:state.params.level,peak});
+  const X=ps=>left+(right-left)*(ps-lo)/(hi-lo);
+  const bound=ps=>X(Math.max(lo,Math.min(hi,ps)));
+  const inside=ps=>ps>=lo && ps<=hi;
+  const inVoltage=v=>v>=low && v<=high;
+  const clip=svgElement(put("defs",{}),"clipPath",{id:clipId});
+  svgElement(clip,"rect",{x:left,y:top-1,width:right-left,height:bottom-top+2});
   const Y=v=>bottom-(v-low)/(high-low)*(bottom-top);
   const line=(x1,y1,x2,y2,stroke="var(--grid)",extra={})=>put("line",{x1,y1,x2,y2,stroke,...extra});
   const sampleColor="var(--input-trace)",outputColor="var(--carrier)",accent="var(--probe-point)";
   function band(from,to,caption,color){
-    const x=X(from),w=X(to)-x;
+    const x=bound(from),w=bound(to)-x;
     if(w<=0)return;
     const box=put("rect",{x,y:5,width:w,height:21,rx:3,fill:color,opacity:.1});
     svgElement(box,"title",{},caption+" · "+number(to-from)+" ps");
@@ -5364,7 +5801,7 @@ function plotSettling(parts,stage,data,peak,width,height,key,index){
   if(phase.readout)band(offset,total,"读出",outputColor);
   for(let i=0;i<=4;i++){
     const v=low+(high-low)*i/4;
-    line(left,Y(v),right,Y(v));text(left-5,Y(v)+4,String(Number(v.toPrecision(5))),"end");
+    line(left,Y(v),right,Y(v));text(left-5,Y(v)+4,labels[i],"end");
   }
   text(6,20,"V","start");
   // Axis ticks belong to phase and bit boundaries. Switching instants
@@ -5372,12 +5809,11 @@ function plotSettling(parts,stage,data,peak,width,height,key,index){
   const boundaries=[phase.sample];
   for(const bit of phase.bits)boundaries.push(boundaries.at(-1)+bit);
   if(phase.bits.length)boundaries[boundaries.length-1]=offset;
-  const ticks=new Map();
-  for(const t of [0,total,phase.sample,offset,...boundaries])ticks.set(t.toFixed(3),t);
+  const ticks=settlingTicks(lo,hi,total,[offset,...boundaries],right-left);
   // Stagger close boundaries instead of dropping a bit time on narrow screens.
   // Extend only the axis area, leaving the waveform and its drag coordinates intact.
   const rowEnds=[],compact=width<450;
-  for(const [str,ps] of [...ticks].sort((a,b)=>a[1]-b[1])){
+  for(const [str,ps] of ticks){
     const x=X(ps),half=str.length*(compact?3.15:3.85);
     const tx=Math.max(left+half,Math.min(right-half,x));
     let row=rowEnds.findIndex(end=>end+4<=tx-half);
@@ -5394,8 +5830,9 @@ function plotSettling(parts,stage,data,peak,width,height,key,index){
   }
   text((left+right)/2,height+extra-5,"时间 (ps)");
   function markSwitch(t,label){
+    if(!inside(t))return;
     const mark=line(X(t),top,X(t),bottom,accent,{"stroke-dasharray":"3 4","stroke-opacity":.6});
-    svgElement(mark,"title",{},label+" · "+t.toFixed(3)+" ps");
+    svgElement(mark,"title",{},label+" · "+diagnosticTick(t)+" ps");
   }
   const details=["采样 "+number(phase.sample)+" ps"];
   function pair(trace,shift,colors,labels){
@@ -5414,17 +5851,17 @@ function plotSettling(parts,stage,data,peak,width,height,key,index){
     }
     details.push("读出 "+number(phase.readout)+" ps");
   }
+  const decisions=[];
   if(data.points){
-    const decisions=[];
     const delay=stage.comparatorPs.sar;
     data.points.forEach((pt,i)=>{
       const begin=boundaries[i],end=boundaries[i+1],flip=Math.min(begin+delay,end);
       const caption=(pt.label??"b"+pt.bit)+"="+pt.value;
       decisions.push({end,flip,caption});
       if(delay>0)markSwitch(flip,caption);
-      if(X(end)-X(begin)>caption.length*7+5){
-        const bitLabel=text(X((begin+end)/2),top-9,caption);
-        svgElement(bitLabel,"title",{},caption+" · "+flip.toFixed(3)+" ps");
+      if(bound(end)-bound(begin)>caption.length*7+5){
+        const bitLabel=text((bound(begin)+bound(end))/2,top-9,caption);
+        svgElement(bitLabel,"title",{},caption+" · "+diagnosticTick(flip)+" ps");
       }
     });
     for(const [i,rail] of ["vp","vn"].entries()){
@@ -5434,16 +5871,18 @@ function plotSettling(parts,stage,data,peak,width,height,key,index){
       });
       // Sharing starts only after the last trial. Keep the bit interval
       // intact and mark the new input on the same time boundary.
-      if(amp?.share<1){
+      if(amp?.share<1 && inside(offset)){
         const shared=common+(peak*data.settled[rail]-common)*amp.share;
         d+="V"+Y(shared);
-        const dot=put("circle",{cx:X(offset),cy:Y(shared),r:2.7,fill:inputColors[i]});
-        svgElement(dot,"title",{},"Cp · "+(i?"Vn":"Vp")+" "+number(shared)+" V");
+        if(inVoltage(shared)){
+          const dot=put("circle",{cx:X(offset),cy:Y(shared),r:2.7,fill:inputColors[i]});
+          svgElement(dot,"title",{},"Cp · "+(i?"Vn":"Vp")+" "+number(shared)+" V");
+        }
       }
       path(d,inputColors[i],i?"5 3":"");
     }
     details.push("CDAC "+number(phase.convert)+" ps","每位量化 "+number(delay)+" ps",
-      decisions.map(d=>d.caption+(delay?" @ "+d.flip.toFixed(3)+" ps":"")).join(" · "));
+      decisions.map(d=>d.caption+(delay?" @ "+diagnosticTick(d.flip)+" ps":"")).join(" · "));
   }else if(stage.comparators){
     const groups=new Map();
     for(const [id,delay] of Object.entries(stage.comparatorPs)){
@@ -5452,7 +5891,7 @@ function plotSettling(parts,stage,data,peak,width,height,key,index){
     }
     const times=[...groups.keys()].sort((a,b)=>a-b);
     for(const t of times)if(t>0)markSwitch(offset+t,"比较器 "+groups.get(t).join(", "));
-    const instants=times.map(t=>(offset+t).toFixed(3));
+    const instants=times.map(t=>diagnosticTick(offset+t));
     if(amp && times[0]>=amp.capture)details.push("采样关断前尚无支路翻转，后级采样值为零");
     details.push((amp?"电容翻转时刻 ":"判决完成时刻 ")+(times.length>6?instants[0]+" … "+instants.at(-1):instants.join(", "))+" ps");
   }
@@ -5460,30 +5899,35 @@ function plotSettling(parts,stage,data,peak,width,height,key,index){
     const {trace,slews}=output;
     details.push("放大 "+number(phase.amplify)+" ps");
     if(slews.length){
-      for(const [a,b] of slews)put("rect",{x:X(offset+a),y:top,width:X(offset+b)-X(offset+a),height:bottom-top,fill:accent,opacity:.1});
+      for(const [a,b] of slews)put("rect",{x:bound(offset+a),y:top,width:bound(offset+b)-bound(offset+a),height:bottom-top,fill:accent,opacity:.1});
       const slew=slews.reduce((sum,[a,b])=>sum+b-a,0);
       details.push("压摆 "+number(slew)+" ps");
     }
     const x=X(offset+amp.capture);
     if(data.receiver){
-      const start=X(offset+amp.trackStart);
-      put("rect",{x:start,y:top,width:x-start,height:bottom-top,fill:outputColor,opacity:.075});
-      line(start,top,start,bottom,outputColor,{"stroke-dasharray":"2 4"});
-      line(x,top,x,bottom,outputColor,{"stroke-dasharray":"4 3","stroke-width":1.5});
-      if(x-start>112)text((start+x)/2,top-9,"后级采样","middle",outputColor);
+      const start=bound(offset+amp.trackStart),stop=bound(offset+amp.capture);
+      put("rect",{x:start,y:top,width:stop-start,height:bottom-top,fill:outputColor,opacity:.075});
+      if(inside(offset+amp.trackStart))line(start,top,start,bottom,outputColor,{"stroke-dasharray":"2 4"});
+      if(inside(offset+amp.capture))line(x,top,x,bottom,outputColor,{"stroke-dasharray":"4 3","stroke-width":1.5});
+      if(stop-start>112)text((start+stop)/2,top-9,"后级采样","middle",outputColor);
       details.push("后级采样窗口 "+number(amp.trackStart)+"–"+number(amp.trackStart+data.receiver.sample)+" ps（相对放大起点）");
       if(data.receiver.sample>amp.duration+1e-10)details.push("放大结束后保持");
     }
     const colors=[outputColor,"var(--mirror)"];
     pair(trace,offset,colors,["Vout+","Vout−"]);
     for(const [i,sign] of [1,-1].entries()){
-      put("circle",{cx:x,cy:Y(common+sign*diff/2),r:3.7,fill:colors[i],stroke:"var(--paper)"});
+      if(inside(offset+amp.capture) && inVoltage(common+sign*diff/2))put("circle",{cx:x,cy:Y(common+sign*diff/2),r:3.7,fill:colors[i],stroke:"var(--paper)"});
       details.push((i?"Vout−":"Vout+")+" "+number(common+sign*diff/2)+" V");
     }
     if(amp.capture<amp.duration)details.push("放大末差分输出 "+number(endDiff)+" V");
     parts.probeResult.textContent+=(data.receiver?" · 后级采样值 ":" · 差分输出 ")+number(diff)+" V"+
       (data.receiver && PipelineADC.exceedsRange(data.value)?" · 后级超量程":"");
   }
+  const traces={sample:phase.sample,offset,peak,sampling,plates,decisions,output};
+  parts.cursor.layout({wave:true,left,right,top,bottom,lo,hi,Y,read(time){
+    const colors=output && time>=offset?[outputColor,"var(--mirror)"]:inputColors;
+    return {...settlingReading(time,traces),colors};
+  }});
   if(data.points)details.push(sarDacNote(stage,data,peak));
   parts.diagNote.textContent=details.join(" · ");
 }
@@ -5497,6 +5941,7 @@ function sarDacNote(stage,data,peak){
 function renderDiagnostic(parts,stage,name,nextName,terminal,domain,view,raw,data,index,wave){
   const svg=parts.chart,holder=parts.chartHolder,w=holder.clientWidth,h=holder.clientHeight;
   if(!w || !h)return;
+  parts.cursor.layout(null);
   const p=state.params,sar=stage?.type==="sar";
   if(wave || !stage)holder.style.removeProperty("--axis-extra");
   const waveTitle=sar?(stage.amp?" CDAC 与运放建立波形":" CDAC 切换波形"):stage.amp?" 运放建立波形":" 采样与读出波形";
@@ -5512,7 +5957,10 @@ function renderDiagnostic(parts,stage,name,nextName,terminal,domain,view,raw,dat
   if(!stage){label(w/2,h/2,"请检查 MDAC 配置和输入参数","middle");return;}
   const peak=p.vpp/2;
   const voltage=x=>Number(x.toPrecision(5)).toString();
-  if(index){
+  if(!index && !wave){
+    parts.domainReadout.textContent="正弦输入 ±"+diagnosticTick(domain[1]*peak*1000)+
+      " mV · 理想量程 ±"+diagnosticTick(peak*1000)+" mV";
+  }else if(index){
     const extent=terminal?domain:PipelineADC.stageOutputRange(stage,domain,index);
     const probeOver=terminal?PipelineADC.exceedsRange(raw):PipelineADC.exceedsRange(data.value);
     parts.domainReadout.textContent="前级输出范围 "+voltage(domain[0]*peak*1000)+" … "+voltage(domain[1]*peak*1000)+
@@ -5521,7 +5969,7 @@ function renderDiagnostic(parts,stage,name,nextName,terminal,domain,view,raw,dat
       (probeOver?" · 探测输入超量程":"")+
       (!wave && (raw<view[0] || raw>view[1])?" · 探测点在当前横轴范围外":"");
   }
-  parts.probeVolts.textContent=(wave?Number((raw*peak).toPrecision(6)):voltage(raw*peak))+" V";
+  parts.probeVolts.textContent=Number((raw*peak).toPrecision(6))+" V";
   parts.probeResult.textContent=data.code===null?"本级无判决码":
     "判决码 "+data.code.toString(2).padStart(data.points?.length??PipelineADC.codeWidth(stage),"0")+"₂";
   if(data.digital!==undefined && (stage.extraCaps?.length || stage.capWeights)){
@@ -5549,7 +5997,14 @@ function renderDiagnostic(parts,stage,name,nextName,terminal,domain,view,raw,dat
     const annotations=residueAnnotations(data.inputWindows,view,peak);
     if(annotations.intervals.length)
       key("本级输入超量程","var(--overrange-edge)");
-    plotResidue(svg,w,h,data,peak,raw,color,!terminal,view,annotations);
+    const frame=plotResidue(svg,w,h,data,peak,raw,color,!terminal,view,annotations);
+    parts.cursor.layout({...frame,read(inputMv,en){
+      // Evaluate the selected branch, including its actual gain, slew and cubic.
+      // Skip curve generation and leave the persistent probe untouched.
+      const input=inputMv/(peak*1000);
+      const point=PipelineADC.stageDiagnostic(stage,terminal,input,0,index,view,false);
+      return {labels:[en?"Residue":"余差"],values:[point.value*peak*1000],colors:[color]};
+    }});
     if(annotations.intervals.length){
       if(annotations.borders.length>512)parts.diagSubtitle.textContent+=" · 密集边界抽样标注";
       parts.overrangeValues.textContent=annotations.intervals.map(([lo,hi])=>
@@ -5879,6 +6334,12 @@ function setupLanePanel(){
 // Keys are the source labels used by the HTML, plots and simulation diagnostics.
 (() => {
   const english = {
+    "复位": "Reset",
+    "复位波形": "Reset waveform",
+    "框选双轴放大 · 双击复位": "Box zoom · Double-click to reset",
+    "框选时间与电压，平拖或竖拖单轴放大，双击复位": "Drag a box to zoom both axes, or drag horizontally or vertically to zoom one axis. Double-click to reset.",
+    "放大查看波形": "Expand waveform",
+    "收起大图": "Collapse waveform",
     "分区导航": "Jump to section",
     "横拖放大 · 点按定位": "Drag to zoom · Tap a bin",
     "频谱显示方式": "Spectrum view",
@@ -5958,7 +6419,7 @@ function setupLanePanel(){
     "读出 ": "Readout ",
     "时序分配与建立波形": "Phase allocation and settling",
     "子路周期 T = M/Fs。Flash 的比较器与电容同时采样，采样结束时并行开始比较，两相默认各占 T/2。SAR 默认采样 T/4、转换 T/2、放大 T/4。末级用 T/2 采样，其余时间用于转换或读出。后级采样短于前级放大时，默认对齐放大末端。选择起点对齐则在前级放大开始时同步采样。采样时间更长时，假设前级放大结束后保持输出。放大相内按固定 CL 计算，忽略采样开关的电阻、接通瞬态和电荷注入。时序图中深色条跟踪同一个样本，浅色条表示相邻样本。虚线标出后级采样关断时刻，横向点线表示前级保持。选择相位条可查看起止时间和时长。": "The channel period is T = M/Fs. Flash comparators and capacitors sample together, then begin comparison together at the end of acquisition. Both phases default to T/2. SAR defaults to T/4 for acquisition, T/2 for conversion and T/4 for amplification. The last stage spends T/2 on acquisition and the rest on conversion or readout. A short acquisition window ends with the preceding amplification by default. Start alignment opens both phases together. For a longer window, the driver holds its final output. The load CL is constant during amplification. Switch resistance, turn-on transients and charge injection are omitted. In the timing diagram solid bars track one sample and pale bars show adjacent samples. Vertical dashes mark the hold edge and a dotted horizontal line marks an extended hold. Select a phase for its timing.",
-    "波形从本级采样开始，覆盖一个子路周期。第 1 路的输入正弦按探测电压对齐上升沿，超出正弦振幅或独立探测后级时用直流。跟随前级时，采样波形取前级放大轨迹的对应区段。蓝色阴影表示后级采样与本级放大重叠的时间，圆点标出送入后级的电压。开关视为理想，VCM = Vpp/4。余差、INL/DNL 和频谱取后级采样关断时的值。": "Each trace covers a full channel cycle from the start of acquisition. The channel 1 sine reaches the probe voltage on a rising edge. Out-of-amplitude probes and independent downstream probes use DC. A linked probe tracks the preceding amplifier. Blue shading shows the overlapping acquisition window and dots mark the voltages passed downstream. Switches are ideal and VCM = Vpp/4. Residue, INL/DNL and spectra use the held sample.",
+    "波形从本级采样开始，覆盖一个子路周期。第一级余差横轴默认跟随正弦振幅。勾选「显示本级理想量化范围」可查看完整量程。第一级探测点随输入幅度等比变化，采样结束时正弦上升沿经过探测点。后级独立探测时用直流。跟随前级时，采样波形取前级放大轨迹的对应区段。蓝色阴影表示后级采样与本级放大重叠的时间，圆点标出送入后级的电压。开关视为理想，VCM = Vpp/4。余差、INL/DNL 和频谱取后级采样关断时的值。": "Each trace covers a full channel cycle from the start of acquisition. The first residue plot follows the sine amplitude by default. Select “Show ideal quantizer range” to see the full scale. The first probe scales with the signal and lies on the rising sine at the end of acquisition. Independent downstream probes use DC. A linked probe tracks the preceding amplifier. Blue shading shows the overlapping acquisition window and dots mark the voltages passed downstream. Switches are ideal and VCM = Vpp/4. Residue, INL/DNL and spectra use the held sample.",
     "级间放大器误差与非线性": "Interstage amplifier errors and nonlinearity",
     "CΣ 是每侧采样阵列电容，Cf = CΣ/G，G 为设计增益。前级负载 CL 包括下一级的 CΣ、采样时接入的运放 Cp 和所有比较器输入电容。Cp 默认 0 fF。Flash 每只比较器的 Ccmp 默认 5 fF，SAR 每侧共用一个比较器，Ccmp 默认 0 fF。单只比较器设置优先于逐级设置，再取全局值。": "CΣ is the array capacitance per side and Cf = CΣ/G for design gain G. CL includes the next array, any Cp connected during acquisition and all comparator input capacitances. Cp defaults to 0 fF. Flash defaults to 5 fF per comparator. Each SAR side uses a single comparator input with Ccmp initially 0 fF. Per-comparator settings override stage and global values.",
     "SAR 顶板采样和逐位切换时，Ctop = CΣ + Ccmp + Cp,s。「CDAC 转换期间接入放大器」默认关闭，Cp,s = 0。开启时 Cp,s = Cp。各位模拟权重按 Cᵢ/Ctop 计算，数字重建沿用设定的位权和设计增益，不自动校正寄生误差。": "During SAR sampling and bit trials Ctop = CΣ + Ccmp + Cp,s. By default the amplifier is disconnected during conversion and Cp,s = 0. When connected, Cp,s = Cp. Analog weights use Cᵢ/Ctop. Digital reconstruction uses configured weights and the design gain without compensating for parasitics.",
@@ -6045,9 +6506,11 @@ function setupLanePanel(){
     "失调（V）": " offset (V)",
     "显示后级余差曲线或CDAC切换波形": "Show downstream residue curves or CDAC switching waveforms",
     "跟随前级探测点": "Follow upstream probe",
+    "正弦输入 ±": "Sine input ±",
+    "理想量程 ±": "Ideal range ±",
     "前级输出范围 ": "Previous stage output ",
     " mV · 本级理想量化范围 ±": " mV · ideal quantizer range ±",
-    "仅显示本级理想量化范围": "Show ideal quantizer range only",
+    "显示本级理想量化范围": "Show ideal quantizer range",
     " · 前级输出含本级超量程区段": " · previous output extends beyond this quantizer’s range",
     " · 探测输入超量程": " · probe input overrange",
     " · 探测点在当前横轴范围外": " · probe outside the displayed input range",
@@ -6346,12 +6809,6 @@ function setupLanePanel(){
     "当噪声底主导时，最大非基波频点可能是随机峰。单次 FFT 的 SFDR 随记录长度和随机样本变化；稳定杂散主导时，改变 jitter 后 SFDR 也可能变化很小。ENOB 按当前激励的 SNDR 换算，不补偿输入幅度回退。": "A noise-dominated spectrum can have a random largest spur. Single-record SFDR depends on FFT length and the noise sample. A stable dominant spur can change little with jitter. ENOB uses the measured SNDR at the current input amplitude, without amplitude-backoff correction.",
     "误差预算": "Error budget",
     "预算按未削顶单音估算，量化噪声用 1 LSB/√12 RMS，额外白噪声用输入的 RMS 电压。增益和失调按各路相对通道均值的方差估算。各项换算为功率后计算占比。MDAC 的增益、电容和级内时序误差另用输出码差 RMS（LSB）表示，对照为相同前端采样及白噪声下的理想 N bit 量化结果。顶部四项指标、Jitter 扫描和 CSV 均从量化输出的 FFT 直接计算。": "The budget assumes an unclipped sine. Quantization noise is 1 LSB/√12 RMS and added white noise uses the entered RMS voltage. Gain and offset contributions use channel variance about the mean. Power fractions are computed after conversion to power. MDAC gain, capacitor and stage timing errors are also measured as RMS code differences (LSB) relative to an ideal N-bit ADC with the same front-end sampling and noise. The four headline metrics, jitter sweep and CSV come directly from the quantized output FFT.",
-    "ISCAS · 单边切换时序": "ISCAS · single-sided switching",
-    "Ginsburg · MSB 分裂阵列": "Ginsburg · split-MSB array",
-    "ADI · ADC 频谱指标": "ADI · ADC spectral metrics",
-    "ADI · 采样抖动": "ADI · sampling jitter",
-    "TI · 交织杂散": "TI · interleaving spurs",
-    "MDAC 采样热噪声": "MDAC sampling thermal noise",
     "总采样率范围为 0.000001–1000 GS/s。": "The sample rate must be between 0.000001 and 1000 GS/s.",
     "输入频率须在 0 与交织后总采样率之间。": "Input frequency must be between DC and the aggregate sample rate.",
     "分辨率须为 1–32 之间的整数。": "Resolution must be an integer from 1 to 32 bits.",
@@ -6584,7 +7041,7 @@ function setupLanePanel(){
     " 单位电容失配": " unit capacitor mismatch"
   };
   const choice = document.getElementById("languageChoice");
-  const attributes = ["aria-label", "title", "placeholder"];
+  const attributes = ["aria-description", "aria-label", "title", "placeholder"];
   const originals = new WeakMap();
   const hasChinese = /[\u3400-\u9fff]/;
   // Longer labels take precedence when a diagnostic embeds several labels and numbers.
