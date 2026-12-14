@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-TI-ADC Spectrum Analyzer
+TI-ADC Spectrum Analyzer v1.2.2
 
 MIT License
 
@@ -224,13 +224,13 @@ select{font:500 14px var(--mono);background:var(--control);color:var(--ink);padd
 .stage-overrides .error-pair input[type="checkbox"] {flex:0 0 16px}
 .stage-overrides .error-pair input[type="number"] {flex:1 1 0;min-width:0}
 
-#capsOverrides thead th:nth-child(7) {width:clamp(148px,16%,185px)}
+#capsOverrides thead th:nth-child(5) {width:23%}
 
 .stage-decision {display:flex;align-items:center;gap:8px;white-space:nowrap}
 .stage-decision input[type="number"] {flex:1 1 0;min-width:0}
 .stage-decision .count-hint {flex:none;margin:0;line-height:1}
 #errorRows .stage-decision select {width:100%;max-width:none}
-#capsOverrides table {min-width:880px}
+#capsOverrides table {min-width:0}
 #capsOverrides thead th:last-child {width:40px}
 
 
@@ -265,7 +265,7 @@ select{font:500 14px var(--mono);background:var(--control);color:var(--ink);padd
 .thermal-temperature .field{width:83px;height:32px;padding:0 6px;gap:4px}
 .thermal-temperature .field input{font-size:14px;min-width:0}
 #capsDetail .compact-globals {
-  grid-template-columns:repeat(2,1fr) 1.18fr 1.13fr 1.45fr 1.35fr 1.16fr;
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:7px;align-items:end;
 }
 .compact-globals > :is(label,.cap-setting) {
@@ -276,7 +276,7 @@ select{font:500 14px var(--mono);background:var(--control);color:var(--ink);padd
 #capsDetail .compact-globals>label>select{padding-right:21px;background-position:right 5px center}
 .stage-fold .compact-globals :is(input,select):not(.caption-unit) {height:30px;margin:0}
 .count-field{display:flex;align-items:center;padding-right:6px;min-width:0;border-radius:5px;border:1px solid var(--line);background:var(--control)}
-#capsDetail .count-field input{flex:1 1 0;width:0;height:28px;outline:none;border:0}
+#cmpDetail .count-field input{flex:1 1 0;width:0;height:28px;outline:none;border:0}
 .count-field:focus-within{outline:2px solid var(--accent);outline-offset:1px}
 #commonCountHint{margin:0;flex:none;white-space:nowrap}
 .cap-actions {text-align:right}
@@ -317,12 +317,10 @@ select{font:500 14px var(--mono);background:var(--control);color:var(--ink);padd
 #capsOverrides .stage-decision{gap:4px}
 #capsOverrides .stage-decision select{padding-inline:5px 21px}
 #cmpWarning{color:var(--warning-text)}
+#cmpDetail .span-note{margin:0 0 7px;border-left:3px solid var(--accent);padding:5px 9px;color:var(--ink);background:var(--accent-wash);border-radius:0 5px 5px 0}
+#cmpDetail .compact-globals>label:has(:disabled){opacity:.55}
 /* Keep unit captions attached to their fields. Move complete fields at narrow widths. */
 @container (width > 960px){
-  html:lang(en) #capsDetail .compact-globals{
-    grid-template-columns:repeat(2,1fr) 1.1fr 1.05fr 1.26fr 1.18fr 1.04fr;
-    column-gap:6px;
-  }
   #capsOverrides thead th{font:600 12px/1.35 var(--ui)}
 }
 @container (max-width:1080px){
@@ -330,10 +328,54 @@ select{font:500 14px var(--mono);background:var(--control);color:var(--ink);padd
   html:lang(en) #capsDetail .cap-caption{gap:2px}
   html:lang(en) #capsDetail .caption-unit{padding-left:1px;padding-right:15px}
 }
-@container (max-width:960px){
-  #capsDetail .compact-globals{grid-template-columns:repeat(12,minmax(0,1fr))}
-  #capsDetail .compact-globals > *{grid-column:span 3}
-  #capsDetail .compact-globals > :nth-child(n+5){grid-column:span 4}
+#cmpDetail .compact-globals{
+  grid-template-columns:1fr 1fr 1.14fr 1.18fr 1fr .8fr 1.24fr;align-items:end;gap:8px;
+}
+#cmpDetail .compact-globals>label{font-size:12px;line-height:1.4;white-space:normal}
+#cmpDetail .count-field{height:auto;min-height:30px;overflow:hidden}
+#cmpDetail .count-hint{font:11px var(--ui)}
+#cmpOverrides table{min-width:0}
+#cmpOverrides :is(td,th){padding-inline:5px;font-size:12px}
+#cmpOverrides thead th{white-space:normal;line-height:1.3}
+#cmpOverrides thead th:nth-child(2){width:68px}
+#cmpOverrides thead th:nth-child(3){width:15%}
+#cmpOverrides thead th:nth-child(8){width:9%}
+#cmpOverrides thead th:nth-child(9){width:14%}
+#cmpOverrides thead th:last-child{width:35px}
+#cmpOverrides tbody td{font:12px/1.35 var(--mono);white-space:normal;overflow-wrap:anywhere}
+#cmpOverrides tr:not(.cap-detail-row)>td:has(>input[hidden])::after{content:"—";color:var(--muted)}
+#cmpOverrides input[type=number]{padding-inline:6px}
+#cmpOverrides .stage-decision .count-hint{white-space:nowrap}
+.cmp-elements{
+  max-height:min(53svh,380px);overflow:auto;overscroll-behavior:contain;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(166px,100%),1fr));gap:10px;
+  background:var(--subtle);border-radius:6px;padding:9px;
+}
+.cmp-elements .cap-branch{padding:9px;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+.cmp-elements .cap-branch strong{color:var(--accent);font:600 13px var(--ui)}
+.cmp-elements .branch-edited{border-color:var(--accent)}
+.cmp-elements small{color:var(--muted);font:12px/1.4 var(--mono);padding-top:3px}
+@container (max-width:1040px){
+  #cmpDetail .compact-globals{grid-template-columns:repeat(12,minmax(0,1fr))}
+  #cmpDetail .compact-globals>label{grid-column:span 3}
+  #cmpDetail .compact-globals>label:nth-child(n+5){grid-column:span 4}
+}
+@container (max-width:880px){
+  #cmpOverrides .stage-decision .count-hint{display:none}
+  #cmpOverrides thead th:nth-child(3){width:11%}
+  #cmpOverrides input[type=number]{padding-inline:4px;font-size:13px}
+  #cmpOverrides :is(th,td){padding-inline:3px}
+  #cmpOverrides thead th:first-child{width:61px}
+  #cmpOverrides thead th:nth-child(2){width:53px}
+  #cmpOverrides thead th:nth-child(8){width:10%}
+  #cmpOverrides thead th:last-child{width:30px}
+  #cmpOverrides thead th{font:600 11.5px/1.25 var(--ui)}
+}
+@container (max-width:630px){
+  #cmpDetail .compact-globals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #cmpDetail .compact-globals>label:nth-child(n){grid-column:span 1}
+  #cmpDetail .compact-globals>label:last-child{grid-column:span 2}
+  #cmpDetail .count-hint{display:none}
 }
 @container (max-width:585px){
   #capsDetail .compact-globals{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -390,7 +432,7 @@ select{font:500 14px var(--mono);background:var(--control);color:var(--ink);padd
 @media(max-width:730px){.param-body>section:first-child{grid-column:1/-1}}
 
 :root{--monitor-width:clamp(264px,19vw,296px)}
-.live-monitor{position:fixed;right:12px;top:var(--monitor-top,8px);bottom:var(--monitor-bottom,8px);height:max-content;margin-block:auto;width:var(--monitor-width);max-width:calc(100vw - 16px);max-height:calc(100dvh - var(--monitor-top,8px) - var(--monitor-bottom,8px));overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border:1px solid var(--line);border-radius:12px;color:var(--ink);box-shadow:0 3px 14px #18263b18;z-index:4}
+.live-monitor{scroll-padding-top:62px;scrollbar-width:thin;position:fixed;right:12px;top:var(--monitor-top,8px);bottom:var(--monitor-bottom,8px);height:max-content;margin-block:auto;width:var(--monitor-width);max-width:calc(100vw - 16px);max-height:calc(100dvh - var(--monitor-top,8px) - var(--monitor-bottom,8px));overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border:1px solid var(--line);border-radius:12px;color:var(--ink);box-shadow:0 3px 14px #18263b18;z-index:4}
 .live-monitor.positioned{right:auto;bottom:auto;margin-block:0}
 .monitor-heading{position:sticky;top:0;z-index:1;background:var(--paper);display:flex;gap:8px;align-items:center;padding:10px 13px 8px;border-bottom:1px solid var(--row-line);cursor:grab;touch-action:none;user-select:none}
 .monitor-heading:active{cursor:grabbing}
@@ -403,24 +445,38 @@ select{font:500 14px var(--mono);background:var(--control);color:var(--ink);padd
 .monitor-metrics dd{display:flex;align-items:baseline;gap:4px;margin:0;font:1rem/1.2 var(--mono);white-space:nowrap}
 .monitor-metrics dd b{font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:-.045em}
 .monitor-metrics dd small{font-size:11px;color:var(--muted)}
-.monitor-status-head,.monitor-overrides>div,.monitor-temperature{display:grid;grid-template-columns:minmax(0,1fr) minmax(75px,36%);gap:6px;align-items:baseline}
-.monitor-status-head{border-top:1px solid var(--line);padding:7px 13px 3px;color:var(--muted);font-size:12px}
-.monitor-status-head span:last-child,.monitor-overrides dd,.monitor-temperature dd{text-align:right}
-.monitor-overrides{margin:0;padding:0 13px 4px;font-size:13px;line-height:1.45}
-.monitor-overrides>div{padding:4px 0}
-.monitor-overrides>div+div{border-top:1px solid var(--row-line)}
-.monitor-overrides dd,.monitor-temperature dd{margin:0;color:var(--muted);overflow-wrap:anywhere}
-.monitor-temperature{margin:0;padding:7px 13px;border-top:1px solid var(--line);font-size:13px}
-#monitorSarLoad[hidden]{display:none}
-#monitorSarLoad{grid-template-columns:max-content minmax(0,1fr);font-size:12px}
-.monitor-overrides dd.custom,.monitor-temperature dd.custom{color:var(--accent);font-weight:650}
-#monitorFold{border-top:1px solid var(--line)}
-#monitorFold>summary,.monitor-stages summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:650;padding:7px 12px}
-.monitor-body{padding:0 12px 8px;overflow-y:auto;max-height:min(520px,calc(100dvh - 210px));overscroll-behavior:contain}
-#monitorControls label{display:flex;align-items:center;gap:6px;font-size:13px;min-height:26px;cursor:pointer}
-#monitorControls label:has([data-source="thermalOn"]){border-top:1px solid var(--row-line);padding-top:5px;margin-top:4px}
+.monitor-status-head{display:flex;justify-content:space-between;gap:4px;border-top:1px solid var(--line);padding:7px 12px 3px;color:var(--muted);font-size:12px}
+.monitor-status-head span:nth-child(2){font-size:11px;align-self:center}
+#monitorControls{padding:0 11px 5px}
+.monitor-group+.monitor-group{border-top:1px solid var(--row-line)}
+.monitor-group[open]{padding-bottom:5px}
+.monitor-group>summary{display:grid;grid-template-columns:7px minmax(0,1fr) auto;gap:5px;align-items:center;list-style:none;cursor:pointer;min-height:29px;padding:5px 1px;color:var(--ink);font:600 12.5px/1.35 var(--ui)}
+.monitor-group>summary::-webkit-details-marker{display:none}
+.monitor-group>summary::before{content:"";border:solid transparent;border-width:4px 0 4px 6px;border-left-color:var(--muted);width:0;height:0}
+.monitor-group[open]>summary::before{transform:rotate(90deg);border-left-color:var(--accent)}
+.monitor-group>summary:hover,.monitor-group>summary:focus-visible{color:var(--accent);background:var(--accent-wash);border-radius:4px}
+.monitor-source{text-align:right;max-width:88px;color:var(--muted);font:12px/1.35 var(--ui);overflow-wrap:anywhere}
+.monitor-source.custom{color:var(--accent);font-weight:650}
+.monitor-stages summary{cursor:pointer;color:var(--accent);font-size:12px;font-weight:600}
+.monitor-error{display:flex;align-items:center;gap:5px;border-radius:5px}
+.monitor-error:not(:has(input))::before{content:"";margin:0 5px;flex:0 0 4px;height:4px;border-radius:50%;background:var(--grid-axis)}
+.monitor-error[data-applied=true]::before{background:var(--accent)}
+.live-monitor .monitor-link{display:flex;align-items:center;gap:4px;padding:4px 0;background:transparent;border:0;border-radius:4px;min-width:0;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.monitor-error .monitor-link{flex:1 1 0;min-height:25px;font:500 12.5px/1.3 var(--ui)}
+.monitor-error .monitor-link span{min-width:0;overflow-wrap:anywhere}
+.monitor-error:hover,.monitor-error:focus-within{background:var(--accent-wash)}
+.live-monitor .monitor-link:is(:hover,:focus-visible){color:var(--accent)}
+.live-monitor .monitor-link:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.live-monitor th .monitor-link{padding:0}
+.live-monitor .monitor-stages .monitor-link{margin:auto;text-decoration:underline dotted var(--grid-axis);text-underline-offset:3px}
+.monitor-target{position:relative;border-radius:5px;scroll-margin-top:36px;background:var(--accent-wash);box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--accent);outline:none}
+.monitor-field{box-shadow:0 0 0 2px var(--accent);outline-offset:3px}
+@media(max-width:1199px){
+  .monitor-error .monitor-link{min-height:34px;font-size:13px}
+  .live-monitor .monitor-error input{width:17px;height:17px}
+}
 .live-monitor input{width:14px;height:14px;accent-color:var(--accent);cursor:pointer;margin:0}
-#monitorControls small{margin-left:auto;color:var(--muted);font:11px var(--mono);white-space:nowrap}
+#monitorControls small{margin-left:auto;color:var(--muted);font:11px/1.3 var(--mono);text-align:right;max-width:52%;overflow-wrap:anywhere}
 #monitorControls [data-applied=true] small{color:var(--accent);font-weight:700}
 .monitor-stages{margin-top:6px;border-top:1px solid var(--line)}
 .monitor-stages summary{padding:7px 0 3px}
@@ -431,11 +487,11 @@ select{font:500 14px var(--mono);background:var(--control);color:var(--ink);padd
   .workspace{grid-template-columns:minmax(316px,20%) minmax(0,1fr) var(--monitor-width);gap:16px}
   .live-monitor{right:max(24px,calc((100% - 1700px)/2))}
 }
-@media(max-width:1399px){
-  #monitorFold>summary{padding:4px 12px}
+@media(pointer:coarse){
+  .monitor-group>summary,.monitor-stages summary{min-height:36px}
+  .live-monitor .monitor-error{gap:8px}
 }
 @media(max-width:600px){.live-monitor{right:6px;width:min(248px,72vw)}.monitor-metrics dd b{font-size:21px}}
-@media(max-height:430px){.monitor-body{max-height:38dvh}}
 .lin-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .lin-controls label{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:13px}
 .lin-controls input{width:11ch;min-height:30px;background:var(--control);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:3px 6px;font:13px var(--mono)}
@@ -459,7 +515,8 @@ select{font:500 14px var(--mono);background:var(--control);color:var(--ink);padd
 html:lang(en) .stage-overrides thead th{white-space:normal;line-height:1.25}
 html:lang(en) .stage-overrides table{min-width:780px}
 html:lang(en) .voltage-row label,html:lang(en) .sampling-row label{white-space:normal;line-height:1.25;align-items:center}
-html:lang(en) .monitor-heading{flex-wrap:wrap;row-gap:2px}
+html:lang(en) .monitor-heading{flex-wrap:nowrap;row-gap:2px}
+html:lang(en) #monitorCount{margin-left:14px}
 @media(max-width:980px){
   .bar{flex-wrap:wrap;row-gap:5px}
   .bar .actions{flex-wrap:wrap}
@@ -572,12 +629,13 @@ html:lang(en) #ampOverrides th:nth-child(2){width:162px}
   #ampOverrides table,#ampOverrides:has(#bwHeading[hidden]) table,html:lang(en) #ampOverrides table{display:block;min-width:0}
   #ampOverrides thead{display:none}
   #ampRows{display:block}
-  #ampRows tr{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));height:auto;align-items:center;gap:7px;padding:12px 0;border-bottom:1px solid var(--line)}
+  #ampRows tr{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));height:auto;align-items:center;gap:7px;padding:12px 0;border-bottom:1px solid var(--line)}
   #ampRows tr:last-child{border:0}
   #ampOverrides #ampRows :is(th,td){width:auto;grid-column:span 2;border:0;padding:0;min-width:0;align-self:stretch}
   #ampOverrides #ampRows th{align-self:center;grid-column:span 2}
-  #ampOverrides #ampRows td:nth-child(-n+4){grid-column:span 4}
+  #ampOverrides #ampRows td:nth-child(-n+4){grid-column:span 6}
   #ampOverrides #ampRows td:nth-child(2),#ampOverrides #ampRows td:nth-child(4){grid-column:span 5}
+  html:lang(en) #ampOverrides #ampRows td:nth-last-child(2)::before{content:"Offset (mV)"}
   html:lang(en) #ampOverrides #ampRows td:last-child::before{content:"k₃ (V⁻²)"}
   #ampOverrides #ampRows td::before{display:block;content:attr(data-caption);font:500 12px var(--ui);color:var(--muted);margin:0 0 4px;overflow-wrap:anywhere}
   html:lang(en) #ampOverrides #ampRows td:nth-child(2)::before{content:"Topology"}
@@ -620,7 +678,8 @@ html:lang(en) #ampOverrides th:nth-child(2){width:162px}
 .amp-toolbar{padding:7px 0 6px}
 .amp-toolbar>label:not(.model-toggle){display:grid;gap:4px;flex:1 1 90px;min-width:0;font:13px var(--ui);color:var(--muted)}
 .amp-toolbar>label:first-child:not(.model-toggle){flex:1.5 1 165px}
-.amp-toolbar>label:has(#commonK3){flex-basis:130px}
+.amp-toolbar>label:has(#commonK3){flex-basis:125px}
+.amp-toolbar>label:has(#commonAmpOffsetMv){flex-basis:100px}
 .amp-toolbar .model-toggle{height:32px;white-space:nowrap}
 .amp-toolbar :is(input[type=number],select),#phaseGlobals input{
   width:100%;min-width:0;height:32px;padding:5px 7px;color:var(--ink);background-color:var(--control);
@@ -646,7 +705,6 @@ input::-webkit-strong-password-auto-fill-button{display:none!important;visibilit
   #capsOverrides :is(th,td){padding-inline:4px}
   #capsOverrides thead th:first-child{width:61px}
   #capsOverrides tr>:first-child,#phaseRows tr>:first-child{white-space:normal;word-break:normal}
-  #capsOverrides thead th:nth-child(7){width:132px}
   #capsOverrides thead th:nth-last-child(2){width:73px}
   #capsOverrides thead th:nth-child(6){width:12.5%}
   #capsOverrides .stage-decision input{font-size:13px}
@@ -682,9 +740,9 @@ input::-webkit-strong-password-auto-fill-button{display:none!important;visibilit
 #monitorHandle h2{white-space:nowrap}
 
 @container(max-width:815px){
-  .amp-toolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(128px,1.25fr)}
-  .amp-toolbar>label:first-child{grid-column:span 4}
-  .amp-toolbar .model-toggle{grid-row:1;grid-column:5}
+  .amp-toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .amp-toolbar>label:first-child{grid-column:span 2}
+  .amp-toolbar .model-toggle{grid-row:1;grid-column:3}
 }
 @container(max-width:565px){
   .amp-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -960,7 +1018,6 @@ html:lang(en) #capsDetail :is(#commonStrategy,.stage-decision select){font:550 1
   .phone-nav button{border:1px solid var(--line)}
   .live-monitor:not(.monitor-open){display:none}
   .live-monitor.monitor-open{z-index:12;right:10px;overscroll-behavior:contain}
-  html:lang(en) .monitor-open .monitor-heading{flex-wrap:nowrap}
   .monitor-open .monitor-heading{padding:7px;gap:4px}
   .monitor-open #monitorHandle{flex:1 1 0;gap:3px 6px}
   .monitor-open #monitorCount{margin-left:14px}
@@ -1078,6 +1135,35 @@ html:lang(en) #capsDetail :is(#commonStrategy,.stage-decision select){font:550 1
 
 /* On compact panels reuse the same inputs, rows and validation as the table.
    Attribute captions follow the original headers when units or language change. */
+@container (max-width:610px){
+  #detailsPanel #cmpOverrides table{min-width:0;display:block;margin:0}
+  #cmpOverrides thead{display:none}
+  #cmpRows{display:block}
+  #cmpRows tr:not(.cap-detail-row){
+    display:grid;align-items:start;position:relative;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px 12px;height:auto;border-top:1px solid var(--line);padding:7px 1px 12px;
+  }
+  #cmpOverrides #cmpRows tr>:is(th,td){
+    width:auto;border:none;padding:0;min-width:0;line-height:1.4;white-space:normal;position:static}
+  #detailsPanel #cmpRows tr>th{
+    grid-column:1/-1;font:650 14px/36px var(--mono);color:var(--accent);background:var(--subtle);
+    border-radius:5px;padding-inline:8px;z-index:auto}
+  #cmpRows td[data-caption]::before{
+    display:block;content:attr(data-caption);margin-bottom:4px;color:var(--muted);font:500 12px/1.4 var(--ui)}
+  #detailsPanel #cmpRows tr:not(.cap-detail-row,.bit-row)>td:last-child{
+    position:absolute;top:7px;right:2px;height:36px;display:flex;align-items:center;gap:6px}
+  #detailsPanel #cmpRows tr>td:last-child::before{margin:0}
+  #cmpRows td[data-caption]>.cap-expand{
+    position:static;transform:none;width:38px;height:36px;margin:0;background:var(--accent-wash)}
+  #cmpRows tr:not(.cap-detail-row)>td:has(>input[hidden]){display:none}
+  #cmpRows .cap-detail-row{display:block;height:auto;padding-bottom:10px}
+  #cmpRows .cap-detail-row td{display:block}
+  .cmp-elements .cap-branch{grid-template-columns:1fr 1fr;column-gap:8px}
+  .cmp-elements :is(strong,small){grid-column:1/-1}
+  .cmp-elements .cap-branch>label:nth-of-type(2){grid-area:2/2}
+  .cmp-elements .cap-branch>label:nth-of-type(4){grid-area:4/2}
+  .cmp-elements{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));padding:4px}
+}
 @container (max-width:705px){
   #detailsPanel :is(#capsOverrides,#quantOverrides) table{min-width:0;display:block;margin:0}
   :is(#capsOverrides,#quantOverrides) thead{display:none}
@@ -1099,9 +1185,7 @@ html:lang(en) #capsDetail :is(#commonStrategy,.stage-decision select){font:550 1
   #detailsPanel #phaseRows tr>td:last-child{padding-right:9px}
   #detailsPanel #phaseRows .bit-toggle,#errorRows td[data-caption]>.cap-expand{
     position:static;transform:none;width:38px;height:36px;margin:0;background:var(--accent-wash)}
-  #errorRows tr:not(.cap-detail-row)>:nth-child(8){grid-row:2;grid-column:2}
-  #errorRows tr:not(.cap-detail-row)>:nth-child(7){grid-column:1/-1}
-  #errorRows td:nth-child(7) .stage-decision{gap:10px}
+  #errorRows tr:not(.cap-detail-row)>:nth-child(5){grid-column:1/-1}
   #errorRows .cap-detail-row,#phaseRows .bit-row{display:block;height:auto;padding-bottom:10px}
   #errorRows .cap-detail-row td,#phaseRows .bit-row td{display:block}
   #capsOverrides .cap-elements{display:block;max-height:min(65svh,550px);overscroll-behavior:contain}
@@ -1128,7 +1212,7 @@ html:lang(en) #capsDetail :is(#commonStrategy,.stage-decision select){font:550 1
 }
 @container (max-width:360px){
   #detailsPanel #errorRows tr:not(.cap-detail-row),#detailsPanel #phaseRows tr:not(.bit-row){column-gap:7px}
-  #detailsPanel :is(#errorRows,#phaseRows) td[data-caption]::before{font-size:11.5px}
+  #detailsPanel :is(#errorRows,#cmpRows,#phaseRows) td[data-caption]::before{font-size:11.5px}
   #timingOverrides table{grid-template-columns:54px repeat(2,minmax(0,1fr))}
   #timingOverrides .error-pair input[type=number]{font-size:12px}
   #timingOverrides table tr>th{font-size:11px}
@@ -1319,8 +1403,8 @@ html:has(#settlingView[open]){overflow:hidden}
 <div class="thermal-total"><span>总输入等效 RMS</span><strong id="thRms">—</strong><span>µV</span></div>
 <div class="thermal-limits"><span>仅 kT/C · SNDR <b id="thSndr">—</b> dB</span><span>ENOB <b id="thEnob">—</b> bit</span></div>
 <table class="thermal-table"><thead><tr><th>级</th><th>本级 RMS</th><th>折合输入 RMS</th></tr></thead><tbody id="thermalRows"></tbody></table>
-<p class="assist">差分 RMS，单位 µV。各级独立噪声按方和根合成。电容在「电容失配、采样电容与比较器」中调整。</p>
-<section class="extra-noise voltage"><div class="side-heading"><label class="noiseToggle" for="noiseOn"><input type="checkbox" id="noiseOn">加入额外白噪声</label><button class="section-reset" type="button" id="resetNoise">恢复默认</button></div>
+<p class="assist">差分 RMS，单位 µV。各级独立噪声按方和根合成。电容在「电容失配与采样电容」中调整。</p>
+<section class="extra-noise voltage"><div class="side-heading" id="noiseHeading"><label class="noiseToggle" for="noiseOn"><input type="checkbox" id="noiseOn">加入额外白噪声</label><button class="section-reset" type="button" id="resetNoise">恢复默认</button></div>
 <label for="noise" class="noiseLabel">输入等效噪声 <em>RMS</em></label>
 <div class="field" id="noiseBox"><input id="noise" type="number" min="0" max="1000000000" step="any" value="100" disabled><select id="noiseUnit" aria-label="噪声电压单位" disabled><option value="0.000001">µV</option><option value="0.001">mV</option><option value="1">V</option></select></div>
 <p class="assist">填入全奈奎斯特带宽内的差分 RMS 电压。</p></section>
@@ -1347,8 +1431,8 @@ html:has(#settlingView[open]){overflow:hidden}
 <label>末级量化器<select id="tailType"><option value="flash">Flash</option><option value="sar">SAR</option><option value="none">无独立末级</option></select></label>
 <label>末级位数 (bit)<select id="tailBits"></select></label></div>
 <fieldset class="error-settings"><legend>全局误差</legend><div class="error-grid">
-<div><div class="shared-error-head"><label class="effect-toggle"><input type="checkbox" id="gainOn" checked>级间增益误差</label><button type="button" class="section-reset" id="resetSharedError" aria-label="全局级间增益误差：恢复默认参数">恢复默认</button></div><div class="gain-input"><input id="stageErrorRange" aria-label="全局增益误差，百分比" type="range" min="-50" max="50" step="0.01" value="0"><input aria-label="全局增益误差 %" id="stageError" type="number" min="-50" max="50" step="any" value="0"><span>%</span></div></div>
-<div><div class="shared-error-head"><label class="effect-toggle"><input type="checkbox" id="capOn" checked>单位电容失配</label><button type="button" class="section-reset" id="resetSharedCap" aria-label="全局单位电容失配：恢复默认参数">恢复默认</button></div><div class="gain-input"><input id="stageCapRange" aria-label="全局单位电容失配百分比" type="range" min="0" max="50" step="0.01" value="0"><input aria-label="全局单位电容失配 σ/Cu %" id="stageCap" type="number" min="0" max="50" step="any" value="0"><span>%</span></div></div>
+<div><div class="shared-error-head" id="gainHeading"><label class="effect-toggle"><input type="checkbox" id="gainOn" checked>级间增益误差</label><button type="button" class="section-reset" id="resetSharedError" aria-label="全局级间增益误差：恢复默认参数">恢复默认</button></div><div class="gain-input"><input id="stageErrorRange" aria-label="全局增益误差，百分比" type="range" min="-50" max="50" step="0.01" value="0"><input aria-label="全局增益误差 %" id="stageError" type="number" min="-50" max="50" step="any" value="0"><span>%</span></div></div>
+<div><div class="shared-error-head" id="capHeading"><label class="effect-toggle"><input type="checkbox" id="capOn" checked>单位电容失配</label><button type="button" class="section-reset" id="resetSharedCap" aria-label="全局单位电容失配：恢复默认参数">恢复默认</button></div><div class="gain-input"><input id="stageCapRange" aria-label="全局单位电容失配百分比" type="range" min="0" max="50" step="0.01" value="0"><input aria-label="全局单位电容失配 σ/Cu %" id="stageCap" type="number" min="0" max="50" step="any" value="0"><span>%</span></div></div>
 </div>
 <p class="assist">失配为单位电容的相对标准差 σ(Cu)/Cu，范围 0–50%。关闭全局开关会暂停所有级的该项误差，已填数值保留。</p></fieldset>
 <p id="tailNote" class="assist" hidden>最后一级有量化器时直接读出其判决。若该级 Flash 比较器数为 0，则仅保留模拟放大输出。</p>
@@ -1391,22 +1475,19 @@ html:has(#settlingView[open]){overflow:hidden}
 <div class="schedule-scroll"><div id="scheduleGrid"></div></div>
 <div id="scheduleReadout"></div>
 </figure></details>
-<details id="capsDetail" class="stage-fold"><summary>电容失配、采样电容与比较器 <small id="capsStatus">全局参数</small><button type="button" class="reset-group" id="capsReset" aria-label="电容与结构：恢复全局参数">恢复全局参数</button></summary>
+<details id="capsDetail" class="stage-fold"><summary>电容失配与采样电容 <small id="capsStatus">全局参数</small><button type="button" class="reset-group" id="capsReset" aria-label="电容与结构：恢复全局参数">恢复全局参数</button></summary>
 <div class="thermal-shared compact-globals"><div class="cap-setting"><div class="cap-caption"><label for="thermalCap">全局 CΣ</label><select data-display-unit id="totalCapUnit" aria-label="全局 CΣ 的单位" class="caption-unit"><option value="-3" selected>fF</option><option value="0">pF</option></select><span>/侧</span></div><input id="thermalCap" type="number" min="0.000001" max="1000000000" step="any" value="1.5"></div>
 <div class="cap-setting"><div class="cap-caption"><label for="commonUnit">全局 Cu</label><select data-display-unit id="unitCapUnit" aria-label="全局 Cu 的单位" class="caption-unit"><option value="3">pF</option><option value="0" selected>fF</option></select><span>/侧</span></div><input id="commonUnit" type="number" value="100" min="0" step="any"></div>
-<label>全局 Flash Ccmp (fF)<input id="commonCmpFf" type="number" step="any" min="0" value="5"></label>
-<label>全局 SAR Ccmp (fF)<input id="commonSarCmpFf" type="number" step="any" min="0" value="0"></label>
-<label>全局比较器量化时间 (ps)<input id="commonCmpPs" type="number" step="any" min="0" value="0"></label>
-<label>Flash 比较器数<span class="count-field"><input id="commonComparators" type="number" step="1" aria-describedby="commonCountHint"><small class="count-hint" id="commonCountHint"></small></span></label>
 <label>全局 SAR 开关策略<select id="commonStrategy"></select></label>
 </div>
-<fieldset id="capsOverrides" class="stage-overrides" aria-label="电容失配、采样电容与比较器的逐级参数"><div class="stage-scroll cap-scroll"><table aria-label="逐级电容失配、采样电容与比较器"><thead><tr><th>级</th><th>σ(Cu)/Cu (%)</th><th>单位 Cu (<span id="stageUnitLabel">fF</span>/侧)</th><th>采样 CΣ (<span id="stageTotalLabel">fF</span>/侧)</th><th>比较器电容 (fF)</th><th>比较器量化时间 (ps)</th><th>开关策略 / 比较器数</th><th>反馈 Cf (pF/侧)</th><th aria-label="展开逐位电容"></th></tr></thead><tbody id="errorRows"></tbody></table></div></fieldset><p class="assist" id="cmpWarning" role="alert" hidden></p><p class="assist cap-note"><span id="capBasisNote"></span> 展开各级可设置支路电容、比较器参数和 SAR 位权。清空逐级输入可恢复全局值。</p></details>
+<fieldset id="capsOverrides" class="stage-overrides" aria-label="电容失配与采样电容的逐级参数"><div class="stage-scroll cap-scroll"><table aria-label="逐级电容失配与采样电容"><thead><tr><th>级</th><th>σ(Cu)/Cu (%)</th><th>单位 Cu (<span id="stageUnitLabel">fF</span>/侧)</th><th>采样 CΣ (<span id="stageTotalLabel">fF</span>/侧)</th><th>SAR 开关策略</th><th>反馈 Cf (pF/侧)</th><th aria-label="展开逐位电容"></th></tr></thead><tbody id="errorRows"></tbody></table></div></fieldset><p class="assist cap-note"><span id="capBasisNote"></span> 展开各级可设置支路电容和 SAR 位权。清空逐级输入可恢复全局值。</p></details>
 <details id="ampDetail" class="stage-fold"><summary>级间放大器误差与非线性 <small id="ampStatus"></small><button type="button" class="reset-group" id="ampReset">恢复全局参数</button></summary>
 <div class="amp-toolbar"><label>级间放大器类型<select id="thermalMode"><option value="flip">电荷翻转</option><option value="transfer">电荷再分配</option><option value="open">开环放大器</option></select></label>
 <label>Ibias (mA)<input id="commonIbias" type="number" min="0" step="any" placeholder="∞"></label>
 <label>GBW (GHz)<input id="commonGBW" type="number" min="0" step="any" placeholder="∞"></label>
 <label>Av (dB)<input id="commonAv" type="number" min="-120" max="300" step="any" placeholder="∞"></label>
 <label>Cp (fF)<input id="commonCp" type="number" min="0" step="any" value="0"></label>
+<label>输入失调 (mV)<input id="commonAmpOffsetMv" type="number" step="any" value="0"></label>
 <label>三次项系数 k₃ (V⁻²)<input id="commonK3" type="number" step="any" value="0"></label>
 <label class="model-toggle"><input type="checkbox" id="slewOn" role="switch" checked>考虑压摆</label>
 </div>
@@ -1417,10 +1498,26 @@ html:has(#settlingView[open]){overflow:hidden}
 </div>
 <fieldset id="ampOverrides" class="stage-overrides"><div class="stage-scroll"><table><thead><tr>
 <th>级</th><th>结构</th><th>增益误差 (%)</th><th>增益 理想 / 实际</th>
-<th>Ibias<br>(mA)</th><th id="bwHeading">GBW<br>(GHz)</th><th id="avHeading">Av<br>(dB)</th><th>Cp<br>(fF)</th><th>CL<br>(pF)</th><th>反馈系数 β</th><th>Gm<br>(mS)</th><th>三次项系数<br>k₃ (V⁻²)</th>
+<th>Ibias<br>(mA)</th><th id="bwHeading">GBW<br>(GHz)</th><th id="avHeading">Av<br>(dB)</th><th>Cp<br>(fF)</th><th>CL<br>(pF)</th><th>反馈系数 β</th><th>Gm<br>(mS)</th><th>输入失调<br>(mV)</th><th>三次项系数<br>k₃ (V⁻²)</th>
 </tr></thead><tbody id="ampRows"></tbody></table></div></fieldset>
 <p class="assist" id="ampHint">全局 Ibias、GBW、Av 留空取 ∞，清空逐级输入可恢复全局值。CL 按下一级采样时的每侧负载计算。实际增益取后级采样关断时的小信号值。开环 Gm 首次按设计增益反推，此后固定。 <span>Vout = V₀ + k₃·V₀³，V₀ 为原差分输出。k₃ 为负时压缩，为正时扩张。</span></p>
 <p class="assist" id="noAmp" hidden>当前仅有末级量化器，无级间放大。</p></details>
+<details id="cmpDetail" class="stage-fold"><summary>比较器、Reference Buffer 有限阻抗和量化范围失配 <small id="cmpStatus">全局参数</small><button type="button" class="reset-group" id="cmpReset" aria-label="比较器与参考源恢复全局参数">恢复全局参数</button></summary>
+<div class="thermal-shared compact-globals">
+<label>全局 Flash Ccmp (fF)<input id="commonCmpFf" type="number" step="any" min="0" value="5"></label>
+<label>全局 SAR Ccmp (fF)<input id="commonSarCmpFf" type="number" step="any" min="0" value="0"></label>
+<label>全局比较器量化时间 (ps)<input id="commonCmpPs" type="number" step="any" min="0" value="0"></label>
+<label>Flash 比较器数<span class="count-field"><input id="commonComparators" type="number" step="1" aria-describedby="commonCountHint"><small class="count-hint" id="commonCountHint"></small></span></label>
+<label>全局输入失调 (mV)<input type="number" step="any" value="0" id="commonCmpOffsetMv"></label>
+<label>全局 Rref (Ω)<input type="number" step="any" value="0" min="0" id="commonRefOhm" aria-label="全局参考输出阻抗 Rref (Ω)"></label>
+<label>全局 Flash 量程失配 (%)<input type="number" step="any" value="0" id="commonRangePct" aria-describedby="rangeNote"></label>
+</div>
+<p class="assist cap-note span-note" id="rangeNote">量程失配在模型中等效于 Flash 判决阈值缩放。失配 −10% 时，标称阈值乘以 0.9，MDAC 反馈电平和数字权重不变。</p>
+<fieldset id="cmpOverrides" class="stage-overrides"><div class="stage-scroll"><table aria-label="逐级比较器与参考源"><thead><tr><th>级</th><th>子 ADC</th><th>比较器数</th><th>Ccmp (fF)</th><th>量化时间 (ps)</th><th>输入失调 (mV)</th><th>Rref (Ω)</th><th>τref (ps)</th><th>Flash 量程失配 (%)</th><th aria-label="展开比较器"></th></tr></thead><tbody id="cmpRows"></tbody></table></div></fieldset>
+<p class="assist" id="cmpWarning" role="alert" hidden></p>
+<p class="assist cap-note">展开 Flash 可逐只设置，SAR 每级共用一只。正失调使判决阈值降低。清空输入可恢复上级值。</p>
+<p class="assist cap-note">τref = Rref × CΣ（每侧）。量程失配 = (Flash 量程 / MDAC 量程 − 1) × 100%。</p>
+</details>
 <details id="timingDetail" class="stage-fold"><summary>级内 jitter 与 skew <small id="timingStatus">全局参数</small><button type="button" class="reset-group" id="timingReset" aria-label="级内 jitter 与 skew：恢复全局参数">恢复全局参数</button></summary>
 
 <div class="fold-timing"><div class="error-grid"><div><label class="effect-toggle"><input type="checkbox" id="jitterOn" checked>级内 jitter RMS</label><div class="error-number"><input aria-label="全局 jitter RMS，飞秒" id="stageJitter" type="number" min="0" max="1000" step="any" value="0"><span>fs</span></div></div>
@@ -1454,7 +1551,7 @@ html:has(#settlingView[open]){overflow:hidden}
 <details class="lin-method"><summary>测量口径</summary><p>从负满量程扫到正满量程，复用频谱的静态量化器、通道增益和失调。INL 用累计码宽求码下边界相对理想位置的偏差，保留增益和失调。DNL 为实测码宽除以理想码宽后减 1，两端码只计量程内的宽度。选择交织平均时，对各路码密度等权平均。</p><p>静态扫描不叠加 jitter、skew、白噪声或 kT/C 随机噪声。非单调传输按累计占用宽度统计，极窄的回折区可能低于扫描分辨率。高于 14 bit 时全量程按相邻码分组，可切换逐码窗口查看单码 DNL。</p></details></section></details>
 
 </div><aside id="liveMonitor" class="live-monitor" aria-label="参数总览与误差开关">
-<div class="monitor-heading"><button id="monitorToggle" type="button" aria-expanded="false" aria-controls="monitorMetrics monitorSampling monitorFold">参数总览</button><div id="monitorHandle" tabindex="0" role="group" aria-label="移动参数总览，方向键移动，Home 键复位" title="拖动标题移动 · 方向键微调 · 双击或按 Home 复位"><span class="monitor-grip" aria-hidden="true"></span><h2>参数总览</h2><span id="monitorCount"></span></div><button type="button" id="resetAll" class="section-reset" aria-label="恢复全部仿真参数" title="恢复全部仿真参数">恢复默认</button></div>
+<div class="monitor-heading"><button id="monitorToggle" type="button" aria-expanded="false" aria-controls="monitorMetrics monitorSampling monitorOverview">参数总览</button><div id="monitorHandle" tabindex="0" role="group" aria-label="移动参数总览，方向键移动，Home 键复位" title="拖动标题移动 · 方向键微调 · 双击或按 Home 复位"><span class="monitor-grip" aria-hidden="true"></span><h2>参数总览</h2><span id="monitorCount"></span></div><button type="button" id="resetAll" class="section-reset" aria-label="恢复全部仿真参数" title="恢复全部仿真参数">恢复默认</button></div>
 <dl class="monitor-metrics" id="monitorMetrics"></dl>
 <section class="monitor-sampling" id="monitorSampling" aria-label="采样条件"><dl>
 <div><dt>交织路数</dt><dd id="monitorChannels"></dd></div><div><dt>ADC 分辨率</dt><dd id="monitorBits"></dd></div>
@@ -1462,20 +1559,13 @@ html:has(#settlingView[open]){overflow:hidden}
 </dl><dl><div class="monitor-frequency"><dt>模拟输入频率</dt><dd id="monitorFrequency"></dd></div>
 <div id="monitorRatio" class="monitor-frequency" hidden><dt>已锁定 fᵢₙ/Fₛ</dt><dd id="monitorRatioValue"></dd></div>
 </dl></section>
-<div class="monitor-status-head" aria-hidden="true"><span>参数组</span><span>设置来源</span></div>
-<dl class="monitor-overrides" aria-label="各级参数设置状态">
-<div><dt>子ADC量化精度与时序配置</dt><dd id="quantMonitorStatus">全局参数</dd></div>
-<div><dt>电容失配、采样电容与比较器</dt><dd id="capsMonitorStatus">全局参数</dd></div>
-<div><dt>级间放大器</dt><dd id="ampMonitorStatus"></dd></div>
-<div><dt>级内 jitter 与 skew</dt><dd id="timingMonitorStatus">全局参数</dd></div>
-</dl>
-<dl class="monitor-temperature" id="monitorCubic" hidden><dt>最大 |k₃|</dt><dd class="custom" id="monitorCubicValue"></dd></dl>
-<dl class="monitor-temperature" id="monitorSarLoad" hidden title="分别取各 SAR 级每侧运放 Cp 和比较器 Ccmp 的最大值。"><dt>SAR 最大寄生</dt><dd id="monitorSarLoadValue"></dd></dl>
-<dl class="monitor-temperature"><dt>kT/C 温度</dt><dd id="monitorTemperature">300 K</dd></dl>
-<details id="monitorFold"><summary>误差开关</summary><div class="monitor-body"><div id="monitorControls"></div>
+<section id="monitorOverview" aria-label="参数总览与误差开关">
+<div class="monitor-status-head"><span>参数组</span><span>点击定位</span><span>设置来源</span></div>
+<div id="monitorControls"></div>
 <details class="monitor-stages" id="monitorBandwidth"><summary>各路带宽与有效增益</summary><table><thead><tr><th>通道</th><th>带宽（GHz）</th><th>有效偏差（%）</th></tr></thead><tbody id="monitorBandwidthRows"></tbody></table></details>
 <details class="monitor-stages"><summary>逐级误差开关</summary><table aria-label="参数总览逐级误差开关"><thead><tr><th>级</th><th>增益</th><th>电容</th><th>Jitter</th><th>Skew</th></tr></thead><tbody id="monitorStageRows"></tbody></table></details>
-</div></details></aside></form>
+</section>
+</aside></form>
 </main>
 <template id="settlingTools">
   <div class="wave-controls">
@@ -1506,14 +1596,19 @@ html:has(#settlingView[open]){overflow:hidden}
 <p>εᵢ 可在 −50% 至 +50% 之间调节，默认各级共用 0%。例如理想增益 4，填 −0.5 表示实际为 3.98。数字重构按名义级间增益折算级间权重。各通道共用每级设置，电容失配实例在各通道、各级间独立。等值理想 Flash 的阈值和 DAC 电平以零为中心对称排列，冗余只参与级间增益与数字权重计算。各级子 ADC、DAC 和末级量化器都以同一归一化满量程工作。</p>
 <p>有效冗余为整数，须在 0 与本级量化精度之间，并且能被后级有效位数覆盖。选“无独立末级”时，最后一个 MDAC 的子 ADC 直接输出全部量化位数，该级无后续残差增益。独立末级可在逐级折叠区设置。Flash 可调比较器数及各阈值，SAR 可调开关策略、电容位权、冗余拍和数字重建权重。选择无独立末级时，最后一个 MDAC 仍应用其子 ADC 类型、电容失配和时序设置。</p>
 <h3>子 ADC 采样电容</h3><p>每只物理单位电容取 Cᵤ(1 + σz)，z 为独立标准正态样本。计算时将电容下限设为 10⁻⁶ Cᵤ，在大失配下，实际电容分布会受该下限影响。自定义权重含小数时，余下的小数部分按同比例缩小的一只单元计。单支路超过 65536 个单元时，其失配采用合计高斯近似。器件种子固定，改 jitter、扫描或更换噪声记录时使用同一组电容；调 σ 时按比例缩放同一失配样本。</p>
-<p>Flash 每个比较器在每侧连接一只单位采样电容，CΣ 为各支路电容之和，等值时 CΣ = M·Cu。P bit MDAC 可设 0 至 2<sup>P</sup> 个比较器，默认 2<sup>P</sup>−1 个。默认阈值间隔 Δ = Vpp/2ᴾ。M 个不同的阈值形成 M+1 个判决区间。M = 0 时本级只放大，余差为实际级间增益乘以输入电压。本级的采样总电容 CΣ 可单独设置，用于估算放大级的 kT/C 噪声。等值电容时，序号 k 从 0 起，比较阈值为 [k−(M−1)/2]Δ，码 c 的 DAC 电平为 (c−M/2)Δ。理想情况下，奇数个比较器的中央阈值为 0，偶数个比较器的中央两阈值为 ±Δ/2。上式给出等值理想阵列。每个 Flash 比较器可单独设置绝对差分阈值，手动值保持所填电压，默认值随满量程和本级配置更新。采样值达到该阈值时判为 1，判决完成后对应支路立即切换。DAC 满码跨度为 MΔ，各支路的步长由该电容占每侧总电容的比例决定，差分两侧取平均。阈值交叉时仍切换各自的支路，阈值重合的支路各自按判决完成时间切换。数字码等于已触发的比较器数。</p>
+<p>Flash 每个比较器在每侧连接一只单位采样电容，CΣ 为各支路电容之和，等值时 CΣ = M·Cu。P bit MDAC 可设 0 至 2<sup>P</sup> 个比较器，默认 2<sup>P</sup>−1 个。默认阈值间隔 Δ = Vpp/2ᴾ。M 个不同的阈值形成 M+1 个判决区间。M = 0 时本级只放大，余差为实际级间增益乘以输入电压。本级的采样总电容 CΣ 可单独设置，用于估算放大级的 kT/C 噪声。等值电容时，序号 k 从 0 起，比较阈值为 [k−(M−1)/2]Δ，码 c 的 DAC 电平为 (c−M/2)Δ。理想情况下，奇数个比较器的中央阈值为 0，偶数个比较器的中央两阈值为 ±Δ/2。上式给出等值理想阵列。每个 Flash 比较器可单独设置绝对差分阈值，手动值作为标称电压，默认值随满量程和本级配置更新。采样值达到有效阈值时判为 1，判决完成后对应支路立即切换。DAC 满码跨度为 MΔ，各支路的步长由该电容占每侧总电容的比例决定，差分两侧取平均。阈值交叉时仍切换各自的支路，阈值重合的支路各自按判决完成时间切换。数字码等于已触发的比较器数。</p>
 <p>理想满幅输入下，正负端点的余差绝对值为 (Vpp/2)·(2<sup>P</sup>−M)/2<sup>r</sup>。前后级量程相同时，M ≥ 2<sup>P</sup>−2<sup>r</sup> 可覆盖两端，等号对应端点刚好达到后级量程。可减小 M 观察后级输入超量程时的余差和谐波。</p>
 <p>SAR 的每侧单位数依开关策略而定。传统二进制和 MSB 分裂为 2ᵇ，经典单调和 VCM-based 为 2ᵇ⁻¹，双向单边代表实现为 2ᵇ⁻²。1 bit 直接比较时每侧至少一只采样单元。单位数含相应补足电容。分裂电容把首个试探电容分成可切换的子组。自定义支路电容为 Cu × 权重。在 SAR 展开区点击「添加CDAC冗余位」可为每级添加最多三个冗余支路，每支路占一拍，自选第 1 至 B+R 拍。若所选拍次已有冗余位，两者交换。其余原始位按高位至低位填入空拍，补足电容只参与分母。双向单边的整阵列总权重按比例调整各支路。逐拍判决与余差使用实际电容比，默认数字拼码按原始 b 位的理想二进制权重重构，R1–R3 仅参与模拟判决。选择「跟随电容比例」后，数字端按实际判决顺序，在由手动 Cu × 电容权重确定的标称阵列上重建反馈电平，包括各冗余位按自身权重产生的贡献。随机失配仅作用于模拟阵列，两种模式都保留该误差。冗余拍不增加标称位数。</p>
 <p>每级、每路、差分两侧各抽取一次固定电容实例。逐位 Cu 是该组每只单元的标称值，组内独立抽样后求和。SAR 的逐次判决和余差使用同一实例的电容比。Flash 的采样电容决定余差跳变高度，其比较器阈值独立设置。SAR 各位均在判决后切换。传统二进制模式从采样顶板电压开始比较，判决后将本拍支路向对应参考方向切换。差分两侧反向动作，每侧步长为 (Vref/2) × Cᵢ/Ctop，使用该侧实际电容比。原始位和冗余位遵循相同规则，末拍切换后的电平用于余差放大。对无寄生的理想二进制阵列，若级间冗余为 r bit，级间增益为 2⁽ᴾ⁻ʳ⁾，差分余差输出峰值为后级满量程峰值的 1/2ʳ。补足电容参与总电容归一化。双向单边的首拍使用整阵列，该行设置其余未单设支路的 Cu，不重复计入总量。电容失配开关控制随机失配，手工指定的标称电容比例始终生效。Cf 按各支路标称电容之和估算。独立末级使用所设的量化器和电容阵列直接判码。</p>
+<h3>比较器与运放失调、参考建立和量程失配</h3>
+<p>量程失配在模型中等效于 Flash 判决阈值缩放。输入失调按差分 mV 设置，默认 0。Flash 对每只比较器按 Vin + Vos ≥ Vth·(1 + δ) 判决。δ = Flash 量程 / MDAC 量程 − 1，填 −10% 即 δ = −0.1。标称阈值可手动设置，量程失配只缩放阈值，MDAC 反馈电平与数字权重保持不变。虚线给出其他参数相同、δ = 0 的余差。末级 Flash 相对理想量程设置。</p>
+<p>SAR 每拍起点用同一只比较器判决 Vp − Vn + Vos ≥ 0。比较器失调只改变判决。运放失调从放大相起点接入，闭环充分建立时对差分输出的贡献为 Vos / (β + 1/Av)，Av 取线性值。开环时将 Vos 加到共享后的输入端。失调参与带宽、压摆和三次项计算。</p>
+<p>每级用单极点近似参考驱动。τref (ps) = Rref (Ω) × 每侧 CΣ (pF)。切换后电压按 V(t) = V目标 + (V初始 − V目标)·exp(−t/τref) 建立，Rref = 0 时瞬时切换。SAR 比较期间仍向上一目标建立，判决完成时更新目标，末拍结束时的实际余差用于放大。</p>
+<p>Flash 每个支路判决完成后，底板由采样电压向对应参考电平过渡。Vcap± 为按电容加权的等效底板电压。放大器响应与参考建立串联，后级在采样关断时取值。末级 Flash 直接读码，无反馈切换。各级参考彼此独立，忽略跨周期记忆、共用参考压降和缓冲器限流。</p>
 <h3>时序分配与建立波形</h3>
 <p>子路周期 T = M/Fs。Flash 的比较器与电容同时采样，采样结束时并行开始比较，两相默认各占 T/2。SAR 默认采样 T/4、转换 T/2、放大 T/4。末级用 T/2 采样，其余时间用于转换或读出。后级采样短于前级放大时，默认对齐放大末端。选择起点对齐则在前级放大开始时同步采样。采样时间更长时，假设前级放大结束后保持输出。放大相内按固定 CL 计算，忽略采样开关的电阻、接通瞬态和电荷注入。时序图中深色条跟踪同一个样本，浅色条表示相邻样本。虚线标出后级采样关断时刻，横向点线表示前级保持。选择相位条可查看起止时间和时长。</p>
-<p>比较器量化时间默认 0 ps，按单只比较器、本级、全局的顺序取值。SAR 每位从本拍起点开始比较，在起点加量化时间处翻转，余下时间留给 CDAC 建立。位周期不变，量化时间不能超过最短一拍。模型采用理想开关，未加入 CDAC 的 RC 建立误差。Flash 各支路从采样结束时并行比较，判决前保持采样电荷，判决后立即按该支路电容权重接入。相同时刻的判决一起更新。放大器从上一步的输出继续建立，后级只采到关断前已建立的输出。末级 Flash 在读出相内完成判决。</p>
-<p>波形从本级采样开始，覆盖一个子路周期。第一级余差横轴默认跟随正弦振幅。勾选「显示本级理想量化范围」可查看完整量程。第一级探测点随输入幅度等比变化，采样结束时正弦上升沿经过探测点。后级独立探测时用直流。跟随前级时，采样波形取前级放大轨迹的对应区段。蓝色阴影表示后级采样与本级放大重叠的时间，圆点标出送入后级的电压。开关视为理想，VCM = Vpp/4。余差、INL/DNL 和频谱取后级采样关断时的值。</p>
+<p>比较器量化时间默认 0 ps，按单只比较器、本级、全局的顺序取值。SAR 每位从本拍起点开始比较，在起点加量化时间处翻转，余下时间留给 CDAC 建立。位周期不变，量化时间不能超过最短一拍。Flash 各支路从采样结束时并行比较，判决前保持采样电荷，判决后立即按该支路电容权重接入。相同时刻的判决一起更新。放大器从上一步的输出继续建立，后级只采到关断前已建立的输出。末级 Flash 在读出相内完成判决。</p>
+<p>波形从本级采样开始，覆盖一个子路周期。第一级余差横轴默认跟随正弦振幅。勾选「显示本级理想量化范围」可查看完整量程。第一级探测点随输入幅度等比变化，采样结束时正弦上升沿经过探测点。后级独立探测时用直流。跟随前级时，采样波形取前级放大轨迹的对应区段。蓝色阴影表示后级采样与本级放大重叠的时间，圆点标出送入后级的电压。VCM = Vpp/4。余差、INL/DNL 和频谱取后级采样关断时的值。</p>
 <h3>级间放大器误差与非线性</h3>
 <p>CΣ 是每侧采样阵列电容，Cf = CΣ/G，G 为设计增益。前级负载 CL 包括下一级的 CΣ、采样时接入的运放 Cp 和所有比较器输入电容。Cp 默认 0 fF。Flash 每只比较器的 Ccmp 默认 5 fF，SAR 每侧共用一个比较器，Ccmp 默认 0 fF。单只比较器设置优先于逐级设置，再取全局值。</p>
 <p>SAR 顶板采样和逐位切换时，Ctop = CΣ + Ccmp + Cp,s。「CDAC 转换期间接入放大器」默认关闭，Cp,s = 0。开启时 Cp,s = Cp。各位模拟权重按 Cᵢ/Ctop 计算，数字重建沿用设定的位权和设计增益，不自动校正寄生误差。</p>
@@ -1595,8 +1690,15 @@ const PipelineADC = (() => {
   }
   function flashCount(stage){return stage.comparators??2**precision(stage)-1;}
   // Flash thresholds are comparator references, expressed relative to Vpp/2.
-  function flashThreshold(stage,index){
+  function nominalThreshold(stage,index){
     return stage.thresholdsNorm?.[index]??(2*index+1-flashCount(stage))/2**precision(stage);
+  }
+  function flashThreshold(stage,index){
+    return nominalThreshold(stage,index)*(1+(stage.rangePct??0)/100)-(stage.comparatorOffsetNorm?.[index]??0);
+  }
+  // One effective reference pole per side. Ohms times pF give ps.
+  function referenceTau(stage){
+    return (stage.refOhm??0)*(stage.samplePf??0);
   }
   function amplifierOnly(stage){return (stage.type??"flash")==="flash" && flashCount(stage)===0;}
   function codeWidth(stage){
@@ -1646,6 +1748,12 @@ const PipelineADC = (() => {
       }
       if(Object.values(s.comparatorFf??{}).some(c=>!Number.isFinite(c) || c<0))
         return {error:stageName+" 的比较器电容须为非负数。"};
+      if(Object.values(s.comparatorOffsetNorm??{}).some(v=>!Number.isFinite(v)) || !Number.isFinite(s.amp?.offset??0))
+        return {error:stageName+" 的输入失调须为有限数值。"};
+      if(!Number.isFinite(referenceTau(s)) || (s.refOhm??0)<0)
+        return {error:stageName+" 的参考输出阻抗须为有限非负数。"};
+      if(type==="flash" && (!Number.isFinite(s.rangePct??0) || (s.rangePct??0)<=-100))
+        return {error:stageName+" 的 Flash 量程失配须大于 −100%。"};
       const timingIssue=comparisonIssue(s,stageName);
       if(timingIssue)return {error:timingIssue};
       if(s.thresholdsNorm && Object.values(s.thresholdsNorm).some(x=>!Number.isFinite(x)))
@@ -1773,6 +1881,54 @@ const PipelineADC = (() => {
     return bankFf/(bankFf+load);
   }
 
+  // At each decision the comparator sees the actual rails, not their targets.
+  // The previous target persists during regeneration. A new switch changes the
+  // target at t_cmp. Its remaining error carries into all subsequent trials.
+  function sarDynamics(stage){
+    const tau=referenceTau(stage);
+    if(!(tau>0))return null;
+    const delay=stage.comparatorPs?.sar??0;
+    return stage.phase.bits.map(width=>({
+      width,delay:Math.min(width,delay),tau,
+      previous:Math.exp(-width/tau),
+      change:-Math.expm1(-Math.max(0,width-delay)/tau)
+    }));
+  }
+  function railAtEnd(d,actual,target,next){
+    return d?target+(actual-target)*d.previous+(next-target)*d.change:next;
+  }
+  // Probe-only samples, including exact comparison and switching instants.
+  function railTrace(points,settled,dynamics){
+    const traces={vp:[],vn:[]};
+    let t=0;
+    for(const [i,pt] of points.entries()){
+      const {width,delay,tau}=dynamics[i];
+      for(const key of ["vp","vn"]){
+        const samples=traces[key];
+        let v=pt[key];
+        function part(start,dt,target){
+          if(dt<=0)return;
+          const span=Math.min(18*tau,dt);
+          if(target!==v)for(let k=1;k<=96;k++){
+            const u=span*(k/96)**2;
+            if(u<dt)samples.push([start+u,v+(target-v)*(-Math.expm1(-u/tau))]);
+          }
+          v+=(target-v)*(-Math.expm1(-dt/tau));
+          samples.push([start+dt,v]);
+        }
+        if(!i)samples.push([0,v]);
+        part(t,delay,pt.before[key]);
+        part(t+delay,width-delay,pt.after[key]);
+        samples[samples.length-1]=[t+width,(points[i+1]??settled)[key]];
+      }
+      t+=width;
+    }
+    return traces;
+  }
+  function recordTargets(pt,input,p,n,pNext,nNext){
+    pt.before={vp:.5+input/2+p,vn:.5-input/2+n};
+    pt.after={vp:.5+input/2+pNext,vn:.5-input/2+nNext};
+  }
   // Final feedback moves each top plate from its own last trial voltage.
   function settledPlates(trial,shift,pStep,nStep){
     return {vp:trial.vp-shift*pStep,vn:trial.vn+shift*nStep};
@@ -1803,6 +1959,7 @@ const PipelineADC = (() => {
         msb:(total-lowerSum)/total};
     }
     const cp=side(),cn=side();
+    const dynamics=nominal?null:sarDynamics(stage),offset=nominal?0:stage.comparatorOffsetNorm?.sar??0;
     let initialP=0,initialN=0;
     if(kind==="binary" || kind==="split"){
       initialP=.5-(kind==="binary"?cp.lower[bits-1]:cp.msb);
@@ -1815,12 +1972,13 @@ const PipelineADC = (() => {
       const edges=probing?null:new Float64Array(levels-1);
       const points=probing?[]:null,dac=probing?null:new Float64Array(levels);
       let code=0,probeDac=0,settled;
-      function visit(bit,prefix,p,n,positiveFirst,low,high){
-        const trial=prefix+2**bit,threshold=n-p;
+      function visit(bit,prefix,p,n,positiveFirst,low,high,ap=p,an=n){
+        const d=dynamics?.[bits-1-bit];
+        const trial=prefix+2**bit,threshold=an-ap-offset;
         const edge=clamp(threshold,low,high);
         const decision=input>=threshold;
         if(probing){
-          points.push({vp:.5+input/2+p,vn:.5-input/2+n,bit,value:Number(decision)});
+          points.push({vp:.5+input/2+ap,vn:.5-input/2+an,bit,value:Number(decision)});
           if(decision)code=trial;
         }else edges[trial-1]=edge;
         if(bit===0){
@@ -1834,6 +1992,17 @@ const PipelineADC = (() => {
           else if(positiveFirst)nStep=cn.pad*(bits===1?1:.5);
           else pStep=cp.pad*(bits===1?1:.5);
           pStep*=cp.scale;nStep*=cn.scale;
+          if(d){
+            function finish(keep){
+              const sign=keep ? .5 : -.5,pp=p-sign*pStep,nn=n+sign*nStep;
+              const a=railAtEnd(d,ap,p,pp),b=railAtEnd(d,an,n,nn);
+              if(!probing){dac[keep?trial:prefix]=b-a;return;}
+              recordTargets(points.at(-1),input,p,n,pp,nn);
+              probeDac=b-a;settled={vp:.5+input/2+a,vn:.5-input/2+b};
+            }
+            if(probing)finish(decision);else{finish(false);finish(true);}
+            return;
+          }
           const step=pStep+nStep;
           const odd=n-p+step/2;
           if(probing){
@@ -1866,14 +2035,17 @@ const PipelineADC = (() => {
           }else{
             dp=-sign*.5*cp.lower[bit-1];
           }
-          visit(bit-1,keep?trial:prefix,p+dp*cp.scale,n+dn*cn.scale,bit===bits-1?keep:positiveFirst,
-            keep?edge:low,keep?high:edge);
+          const pp=p+dp*cp.scale,nn=n+dn*cn.scale;
+          if(probing && d)recordTargets(points.at(-1),input,p,n,pp,nn);
+          visit(bit-1,keep?trial:prefix,pp,nn,bit===bits-1?keep:positiveFirst,
+            keep?edge:low,keep?high:edge,railAtEnd(d,ap,p,pp),railAtEnd(d,an,n,nn));
         }
         if(probing)branch(decision);
         else {branch(false);branch(true);}
       }
       visit(bits-1,0,initialP*cp.scale,initialN*cn.scale,false,-Infinity,Infinity);
-      return probing?{points,settled,code,dac:probeDac}:{edges,dac};
+      if(!probing)return {edges,dac};
+      return {points,settled,code,dac:probeDac,rails:dynamics?railTrace(points,settled,dynamics):null};
     }
     return walk;
   }
@@ -1946,15 +2118,18 @@ const PipelineADC = (() => {
     const digitalP=nominal?rail(nominal,true):null,digitalN=nominal?rail(nominal,false):null;
     const wholeIndex=steps.findIndex(g=>g.key==="whole");
     const moveIndex=(i,firstHigh,keep)=>(i<wholeIndex?4:firstHigh?2:0)+Number(keep);
+    const dynamics=sarDynamics(stage),offset=stage.comparatorOffsetNorm?.sar??0;
     const result={dac:0,digital:0,code:0};
     function walk(input,trace=false){
       let vp=p.initial,vn=n.initial,dp=digitalP?.initial??0,dn=digitalN?.initial??0;
+      let ap=vp,an=vn;
       let word=0,binaryCode=0,firstHigh=false,keep=false;
       const points=trace?[]:null;
       for(let i=0;i<=last;i++){
-        keep=input>=vn-vp;word=2*word+Number(keep);
+        const d=dynamics?.[i],oldP=vp,oldN=vn;
+        keep=input>=an-ap-offset;word=2*word+Number(keep);
         if(!steps[i].extra)binaryCode=2*binaryCode+Number(keep);
-        if(points)points.push({label:steps[i].label.replace("（整阵列）",""),value:Number(keep),vp:.5+input/2+vp,vn:.5-input/2+vn});
+        if(points)points.push({label:steps[i].label.replace("（整阵列）",""),value:Number(keep),vp:.5+input/2+ap,vn:.5-input/2+an});
         const move=moveIndex(i,firstHigh,keep);
         if(i===wholeIndex){
           // A whole-array switch only moves the remaining charge to the rail.
@@ -1965,25 +2140,30 @@ const PipelineADC = (() => {
           vp+=p.moves[i][move];vn+=n.moves[i][move];
           if(nominal){dp+=digitalP.moves[i][move];dn+=digitalN.moves[i][move];}
         }
+        if(points && d)recordTargets(points.at(-1),input,oldP,oldN,vp,vn);
+        ap=railAtEnd(d,ap,oldP,vp);an=railAtEnd(d,an,oldN,vn);
       }
-      result.dac=vn-vp;
+      result.dac=an-ap;
       result.digital=(binaryCode-center)/half;
       if(stage.followCapWeights){
-        result.digital=nominal?dn-dp:result.dac;
+        result.digital=nominal?dn-dp:vn-vp;
       }
       result.code=word;
-      return trace?{...result,points,settled:{vp:.5+input/2+vp,vn:.5-input/2+vn}}:result;
+      if(!trace)return result;
+      const settled={vp:.5+input/2+ap,vn:.5-input/2+an};
+      return {...result,points,settled,rails:dynamics?railTrace(points,settled,dynamics):null};
     }
     // Only reachable decision branches can contribute an extremum. Within
     // each such interval the feedback DAC is constant and the residue linear.
     walk.visitRegions=(lo,hi,visit)=>{
-      function branch(i,left,right,vp,vn,firstHigh){
-        if(i>last){visit(left,right,vn-vp);return;}
-        const threshold=vn-vp;
+      function branch(i,left,right,vp,vn,firstHigh,ap=vp,an=vn){
+        if(i>last){visit(left,right,an-ap);return;}
+        const threshold=an-ap-offset,d=dynamics?.[i];
         function descend(keep,a,b){
           const move=moveIndex(i,firstHigh,keep);
-          if(i===wholeIndex)branch(i+1,a,b,keep?p.whole:vp,keep?vn:n.whole,keep);
-          else branch(i+1,a,b,vp+p.moves[i][move],vn+n.moves[i][move],firstHigh);
+          const pp=i===wholeIndex?(keep?p.whole:vp):vp+p.moves[i][move];
+          const nn=i===wholeIndex?(keep?vn:n.whole):vn+n.moves[i][move];
+          branch(i+1,a,b,pp,nn,i===wholeIndex?keep:firstHigh,railAtEnd(d,ap,vp,pp),railAtEnd(d,an,vn,nn));
         }
         if(left<threshold)descend(false,left,Math.min(right,threshold));
         if(right>threshold)descend(true,Math.max(left,threshold),right);
@@ -2021,14 +2201,29 @@ const PipelineADC = (() => {
   }
   const delayedFlash=s=>s.type==="flash" && Object.values(s.comparatorPs??{}).some(t=>t>0);
 
+  // A Flash branch starts at the sampled voltage. Its input-to-reference
+  // charge step passes through the buffer pole and then the amplifier.
+  function responseFraction(amp,dt,r=0){
+    if(!(dt>0))return 0;
+    if(!r)return amp.open?dt/amp.duration:amp.tau?-Math.expm1(-dt/amp.tau):1;
+    const x=dt/r;
+    if(amp.open)return (x<1e-4?dt*x*(.5-x/6+x*x/24):dt+r*Math.expm1(-x))/amp.duration;
+    const a=amp.tau;
+    if(!a)return -Math.expm1(-x);
+    const y=dt/a;
+    if(Math.max(x,y)<1e-3)return x*y*(.5-(x+y)/6+(x*x+x*y+y*y)/24);
+    // Stable divided difference, including identical time constants.
+    const slow=Math.min(x,y),gap=Math.abs(x-y);
+    if(slow>50)return 1;
+    const cross=gap===0?slow:slow*(-Math.expm1(-gap))/gap;
+    return Math.max(0,-Math.expm1(-slow)-Math.exp(-slow)*cross);
+  }
   // With no slew limiting we can superpose the remaining step responses at
   // latch time. Retain a code-indexed effective DAC for the FFT and DC scans.
   function flashResponse(amp,array){
     const {events,reference}=array;
     function response(time){
-      const dt=Math.max(0,amp.capture-time);
-      if(amp.open)return dt/amp.duration;
-      return !dt?0:amp.tau?-Math.expm1(-dt/amp.tau):1;
+      return responseFraction(amp,amp.capture-time,amp.refTau);
     }
     // Equal response fractions preserve the original DAC exactly.
     const first=response(events[0].time);
@@ -2095,7 +2290,13 @@ const PipelineADC = (() => {
       // The simulator uses differential voltages normalized to Vpp/2.
       // Keep k3 in V^-2 for export, and precompute its normalized value.
       amp.cubic=(settings.k3??0)*peak*peak;
-      if(delayedFlash(stage) && integerIn(flashCount(stage),1,256))
+      // Input-referred op-amp offset is amplified by the noise gain, not
+      // necessarily by Csample/Cf. Refer it back to the signal drive once.
+      const vos=(settings.offsetMv??0)/(1000*peak);
+      amp.offset=vos===0?0:open?vos/share:vos/(beta*amp.signalGain*(1+stage.errorPct/100));
+      amp.refTau=stage.type==="flash" && flashCount(stage)>0?referenceTau(stage):0;
+      amp.bias=amp.offset*amp.gain;
+      if((delayedFlash(stage) || amp.refTau) && integerIn(flashCount(stage),1,256))
         amp.gain=flashResponse(amp,flashArray(stage,index,0)).gain;
       return amp;
     }
@@ -2140,20 +2341,81 @@ const PipelineADC = (() => {
     return amp?.cubic?v*(1+amp.cubic*v*v):v;
   }
   function settledOutput(amp,input,time=amp.capture){
-    return outputVoltage(amp,advance(amp,0,input,Math.min(time,amp.duration)));
+    return outputVoltage(amp,advance(amp,0,input+(amp.offset??0),Math.min(time,amp.duration)));
   }
-  function flashOutput(amp,steps,input,time=amp.capture){
-    const stop=Math.min(time,amp.duration);
-    let value=0;
-    for(let i=0;i<steps.length && steps[i].time<stop;i++){
+  // Precompute reference intervals for simultaneous slew and buffer limiting.
+  // Each unconstrained update is the exact exponential convolution. Substeps
+  // bound the output slope only when the current limit actually intervenes.
+  const slewSchedules=new WeakMap();
+  function slewSchedule(amp,steps){
+    let schedule=slewSchedules.get(steps);
+    if(schedule)return schedule;
+    schedule=[];
+    let w=0,d=0;
+    for(let i=0;i<steps.length;i++){
+      const {time,weight,dac}=steps[i];
+      const end=steps[i+1]?.time??amp.duration;
+      const span=Math.min(end-time,18*amp.refTau);
+      let t=time;
+      for(let j=1;j<=97 && t<end;j++){
+        const stop=j===97?end:Math.min(end,time+span*(j/96)**2);
+        if(stop<=t)continue;
+        const dt=stop-t,q=-Math.expm1(-dt/amp.refTau);
+        schedule.push({t,stop,w,d,weight,dac,tail:j===97,f:responseFraction(amp,dt,amp.refTau),
+          a:responseFraction(amp,dt)});
+        w+=(weight-w)*q;d+=(dac-d)*q;t=stop;
+      }
+    }
+    slewSchedules.set(steps,schedule);
+    return schedule;
+  }
+  function flashOutput(amp,steps,input,time=amp.capture,slewWindows=null){
+    const stop=Math.min(time,amp.duration),offset=amp.offset??0;
+    if(!amp.limited){
+      let v=offset*responseFraction(amp,stop),prior=0;
+      for(const step of steps){
+        if(step.time>=stop)break;
+        const target=step.weight*input-step.dac;
+        v+=(target-prior)*responseFraction(amp,stop-step.time,amp.refTau);
+        prior=target;
+      }
+      return outputVoltage(amp,amp.dcGain*v);
+    }
+    let value=advance(amp,0,offset,Math.min(stop,steps[0].time));
+    if(amp.refTau){
+      for(const seg of slewSchedule(amp,steps)){
+        if(seg.t>=stop)break;
+        const dt=Math.min(seg.stop,stop)-seg.t,full=stop>=seg.stop;
+        if(seg.tail){
+          // Beyond 18 tau the residual drive error is below 16 ppb. Use the
+          // exact constant-drive slew junction for a potentially long tail.
+          const drive=seg.weight*input-seg.dac+offset;
+          const delta=Math.abs(amp.dcGain*drive-(amp.open?0:value));
+          const slew=amp.open?(delta>amp.rate*amp.duration?dt:0):Math.min(dt,delta/amp.rate-amp.tau);
+          if(slewWindows && slew>0)slewWindows.push([seg.t,seg.t+slew]);
+          value=advance(amp,value,drive,dt);
+          continue;
+        }
+        const f=full?seg.f:responseFraction(amp,dt,amp.refTau);
+        const a=full?seg.a:responseFraction(amp,dt);
+        const present=seg.w*input-seg.d,goal=seg.weight*input-seg.dac;
+        const delta=(amp.dcGain*(present+offset)-(amp.open?0:value))*a+amp.dcGain*(goal-present)*f;
+        const limit=amp.rate*dt;
+        if(Math.abs(delta)>limit && slewWindows){
+          if(slewWindows.at(-1)?.[1]===seg.t)slewWindows.at(-1)[1]=seg.t+dt;
+          else slewWindows.push([seg.t,seg.t+dt]);
+        }
+        value+=clamp(delta,-limit,limit);
+      }
+    }else for(let i=0;i<steps.length && steps[i].time<stop;i++){
       const {time,weight,dac}=steps[i];
       const end=Math.min(steps[i+1]?.time??stop,stop);
-      value=advance(amp,value,weight*input-dac,end-time);
+      value=advance(amp,value,weight*input-dac+offset,end-time);
     }
     return outputVoltage(amp,value);
   }
   function amplify(g,input){
-    return g.amp?.limited?settledOutput(g.amp,input):outputVoltage(g.amp,input*g.gain);
+    return g.amp?.limited?settledOutput(g.amp,input):outputVoltage(g.amp,(input+(g.amp?.offset??0))*g.gain);
   }
   function compileStage(s,terminal,index,lane){
     const direct=terminal && !amplifierOnly(s);
@@ -2164,13 +2426,14 @@ const PipelineADC = (() => {
     const radix=2**(precision(s)-overlap);
     const customRatios=s.capRatios && Object.values(s.capRatios).some(v=>v!==1);
     const loaded=sarLoadFf(s)>0;
-    const nonideal=s.capPct>0 || customRatios || loaded;
+    const shifted=Object.values(s.comparatorOffsetNorm??{}).some(v=>v!==0);
+    const nonideal=s.capPct>0 || customRatios || loaded || shifted || (sar?referenceTau(s)>0:!!s.rangePct);
     const weighted=customSar(s) || (signedBinarySar(s) && nonideal)?weightedSar(s,index,lane):null;
-    const timed=!direct && !!s.amp && delayedFlash(s);
+    const timed=!direct && !!s.amp && (delayedFlash(s) || !!s.amp.refTau);
     const array=!weighted && (timed || nonideal || (!sar && s.thresholdsNorm)) && maxCode ? (sar?sarArray(s,index,lane)():flashArray(s,index,lane)):null;
     let digitalDac=null;
     if(!weighted && sar && s.followCapWeights && customRatios){
-      digitalDac=s.capPct>0 || loaded?sarArray({...s,capPct:0},index,lane,true)().dac:array.dac;
+      digitalDac=s.capPct>0 || loaded || referenceTau(s)>0?sarArray({...s,capPct:0},index,lane,true)().dac:array.dac;
     }
     const response=timed?flashResponse(s.amp,array):null;
     return {half,center,maxCode,terminal,radix,weighted,digitalDac,
@@ -2179,9 +2442,8 @@ const PipelineADC = (() => {
   }
   function residue(g,v,code){
     if(g.program){
-      if(g.gain===0)return 0;
       if(g.amp.limited)return flashOutput(g.amp,g.program(code),v);
-      return outputVoltage(g.amp,g.gain*(v-g.sampledDac[code]));
+      return outputVoltage(g.amp,g.gain*(v-g.sampledDac[code])+(g.amp.bias??0));
     }
     const analogDac=g.dac?g.dac[code]:(code-g.center)/g.half;
     return amplify(g,v-analogDac);
@@ -2278,6 +2540,7 @@ const PipelineADC = (() => {
   }
   function headroom(g,span){
     const small=1/g.gain;
+    if(g.amp?.offset)g={...g,amp:{...g.amp,offset:0}};
     if(!g.amp?.limited)return small;
     if(g.amp.rate*g.amp.capture<=1)return Infinity;
     if(g.amp.open || amplify(g,small)>=1)return small;
@@ -2294,7 +2557,8 @@ const PipelineADC = (() => {
     const key=lo+"/"+hi;
     if(g.curveKey===key)return g.curve;
     const pieces=g.amp?.cubic?cubicPieces(g):null;
-    const limit=g.program || pieces?0:headroom(g,Math.max(Math.abs(lo),Math.abs(hi))+2);
+    const bias=g.amp?.offset??0;
+    const limit=g.program || pieces?0:headroom(g,Math.max(Math.abs(lo),Math.abs(hi))+2+Math.abs(bias));
     const windows=[],segments=[],thresholds=[];
     function addWindow(low,high){
       const prev=windows.at(-1);
@@ -2327,7 +2591,7 @@ const PipelineADC = (() => {
         return;
       }
       const start=amplify(g,left-dac),end=amplify(g,right-dac);
-      const low=Math.max(a,dac-limit),high=Math.min(b,dac+limit);
+      const low=Math.max(a,dac-bias-limit),high=Math.min(b,dac-bias+limit);
       if(low<=high && low<b)addWindow(low,high);
       if(b===lo)return;
       segments.push({left,right,start,end,dac});
@@ -2448,7 +2712,7 @@ const PipelineADC = (() => {
     }
     return {quantize,convertLane};
   }
-  return {outputVoltage,acquisitionWindow,inputLoadPf,sarLoadFf,sarStepScale,feedbackPf,comparisonIssue,advance,flashOutput,exceedsRange,capacitorGroups,sarSequence,unitRatio,amplifier,settledOutput,maxBits,inspect,configuredStages,converter,gaussian,thermalBudget,arrayUnits,strategies,stageDiagnostic,stageOutputRange,flashThreshold,precision,amplifierOnly,codeWidth,coverageMinimum};
+  return {referenceTau,nominalThreshold,outputVoltage,acquisitionWindow,inputLoadPf,sarLoadFf,sarStepScale,feedbackPf,comparisonIssue,advance,flashOutput,exceedsRange,capacitorGroups,sarSequence,unitRatio,amplifier,settledOutput,maxBits,inspect,configuredStages,converter,gaussian,thermalBudget,arrayUnits,strategies,stageDiagnostic,stageOutputRange,flashThreshold,precision,amplifierOnly,codeWidth,coverageMinimum};
 })();
 
 ;
@@ -2902,7 +3166,7 @@ const DisplayUnits=(()=>{
 // Ratios keep the shape of a custom array when its stage Cu or CΣ is rescaled.
 function stageCapEditor(stageNumber,stageLabel,mainRow,baseField,totalField,onEdit,isTotalBasis){
   const detail=mainRow.parentElement.insertRow(),panel=detail.insertCell();
-  detail.className="cap-detail-row";detail.hidden=true;panel.colSpan=9;
+  detail.className="cap-detail-row";detail.hidden=true;panel.colSpan=7;
   const button=document.createElement("button");
   button.type="button";button.className="cap-expand";button.textContent="▸";
   button.setAttribute("aria-label",stageLabel+" 逐位电容");
@@ -2922,24 +3186,7 @@ function stageCapEditor(stageNumber,stageLabel,mainRow,baseField,totalField,onEd
   decode.id="sarDecode"+stageNumber;decode.setAttribute("aria-label",stageLabel+" 数字重建权重");
   decode.add(new Option("理想二进制","binary"));decode.add(new Option("跟随电容比例","capacitors"));
   modeLabel.append(decode);tools.append(add,modeLabel);area.append(grid,tools);panel.append(area);
-  const settings=new Map(),thresholdsMv=new Map(),comparatorCaps=new Map(),comparatorTimes=new Map();
-  function comparatorInput(parent,id,prefix,delay=false){
-    const overrides=delay?comparatorTimes:comparatorCaps;
-    const label=delay?"比较器量化时间":"比较器电容";
-    const units=delay?[[0,"ps"],[3,"ns"]]:[[0,"fF"],[3,"pF"]];
-    const field=quantity(parent,(delay?"cmpTime":"cmpCap")+stageNumber+"_"+id,label,prefix+" "+label,units);
-    field.min="0";
-    field.addEventListener("input",()=>{
-      if(!field.value && !field.validity.badInput)overrides.delete(id);
-      else overrides.set(id,DisplayUnits.read(field));
-    });
-    field.addEventListener("blur",()=>{
-      if(!field.value && !field.validity.badInput)onEdit();
-    });
-    return field;
-  }
-  const sarCmp=comparatorInput(tools,"sar",stageLabel+" SAR");
-  const sarTime=comparatorInput(tools,"sar",stageLabel+" SAR",true);
+  const settings=new Map();
   let opened=false,lastLayout="",entries=[],ratios,weights,extras,slots,baseFf=0,currentBits=0;
   const picker=id=>document.getElementById(id);
   const fmt=n=>Number.isFinite(n)?Number(n.toPrecision(14)):"";
@@ -2968,7 +3215,7 @@ function stageCapEditor(stageNumber,stageLabel,mainRow,baseField,totalField,onEd
     for(const other of extras)if(slots[other]>position)slots[other]--;
     onEdit();
   }
-  function config(stage,peakMv,cmpFf,cmpPs){
+  function config(stage){
     const name=stage.type==="flash"?"flash":"sar/"+stage.strategy;
     if(!settings.has(name))settings.set(name,{ratios:{},weights:{},extras:[],slots:{}});
     ({ratios,weights,extras,slots}=settings.get(name));
@@ -2993,52 +3240,18 @@ function stageCapEditor(stageNumber,stageLabel,mainRow,baseField,totalField,onEd
     const active={};
     for(const group of groups)if(Object.hasOwn(ratios,group.key))active[group.key]=ratios[group.key];
     if(Object.keys(active).length)stage.capRatios=active;
-    if(name==="flash"){
-      for(const [id,mv] of thresholdsMv){
-        if(id>=groups.length)continue;
-        stage.thresholdsNorm??={};
-        stage.thresholdsNorm[id]=mv/peakMv;
-      }
-    }
-    const ids=name==="flash"?groups.map((_,i)=>i):["sar"];
-    const customComparator=ids.some(id=>comparatorCaps.has(id) || comparatorTimes.has(id));
-    stage.comparatorPs=Object.fromEntries(ids.map(id=>[id,comparatorTimes.get(id)??cmpPs]));
-    stage.comparatorFf=Object.fromEntries(ids.map(id=>[id,comparatorCaps.get(id)??cmpFf]));
     const units=groups.reduce((n,g)=>n+g.count*PipelineADC.unitRatio(stage,g.key),0);
-    return {groups,units,name,peakMv,customComparator};
-  }
-  // Model units are fF and mV; a unit change updates the display only.
-  function quantity(card,id,title,aria,units){
-    const label=document.createElement("label"),box=document.createElement("div");
-    const input=document.createElement("input"),select=document.createElement("select");
-    label.htmlFor=input.id=id;label.textContent=title;
-    input.type="number";input.step="any";
-    box.className="branch-quantity";
-    select.id=id+"Unit";select.dataset.displayUnit="";
-    select.setAttribute("aria-label",aria+"单位");
-    for(const [power,unit] of units)select.add(new Option(unit,String(power)));
-    const updateLabel=()=>input.setAttribute("aria-label",aria+"，"+select.selectedOptions[0].text);
-    DisplayUnits.bind(select,[input],()=>{updateLabel();onEdit();});
-    updateLabel();box.append(input,select);card.append(label,box);
-    return input;
+    return {groups,units,name};
   }
   function build(group,id,flash){
     const card=document.createElement("div"),caption=document.createElement("strong");
     const size=document.createElement("small"),prefix=stageLabel+" "+group.label;
     card.className="cap-branch";caption.textContent=group.label;card.append(caption);grid.append(card);
-    const input=quantity(card,"cap"+stageNumber+"_"+group.key,flash?"采样电容":"单位电容 Cu",
+    const input=branchQuantity(onEdit,card,"cap"+stageNumber+"_"+group.key,flash?"采样电容":"单位电容 Cu",
       prefix+(flash?" 采样电容":" 单位电容"),[[0,"fF"],[3,"pF"]]);
     input.min="0";
-    let threshold=null,weight=null,slot=null,cmp=null,time=null;
-    if(flash){
-      threshold=quantity(card,"threshold"+stageNumber+"_"+id,"判决阈值",prefix+" 判决阈值",[[0,"mV"],[3,"V"]]);
-      cmp=comparatorInput(card,id,prefix);
-      time=comparatorInput(card,id,prefix,true);
-      threshold.addEventListener("input",()=>{
-        if(threshold.value==="" && !threshold.validity.badInput)thresholdsMv.delete(id);
-        else thresholdsMv.set(id,DisplayUnits.read(threshold));
-      });
-    }else{
+    let weight=null,slot=null;
+    if(!flash){
       const weightLabel=document.createElement("label");
       weight=document.createElement("input");weight.type="number";weight.min="0";weight.step="any";
       weight.id="weight"+stageNumber+"_"+group.key;weightLabel.htmlFor=weight.id;
@@ -3081,7 +3294,7 @@ function stageCapEditor(stageNumber,stageLabel,mainRow,baseField,totalField,onEd
       if(input.value==="" && !input.validity.badInput)delete ratios[group.key];
       else ratios[group.key]=DisplayUnits.read(input)/baseFf;
     });
-    return {group,input,size,threshold,weight,slot,id,cmp,time};
+    return {group,input,size,weight,slot,id};
   }
   function render(stage,layout,base){
     if(Number.isFinite(base) && base>0)baseFf=base;
@@ -3090,8 +3303,6 @@ function stageCapEditor(stageNumber,stageLabel,mainRow,baseField,totalField,onEd
     button.disabled=layout.groups.length===0;
     detail.hidden=mainRow.hidden || !opened || button.disabled;
     if(detail.hidden)return;
-    if(document.activeElement!==sarCmp)DisplayUnits.write(sarCmp,stage.comparatorFf.sar??"");
-    if(document.activeElement!==sarTime)DisplayUnits.write(sarTime,stage.comparatorPs.sar??"");
     const signature=layout.name+"/"+stage.bits+"/"+layout.groups.length+"/"+extras.join(",");
     if(lastLayout!==signature){
       grid.replaceChildren();
@@ -3100,18 +3311,14 @@ function stageCapEditor(stageNumber,stageLabel,mainRow,baseField,totalField,onEd
     }
     const totalWeight=layout.groups.reduce((sum,g)=>sum+g.count,0);
     for(const entry of entries){
-      const {input,size,threshold,weight,slot,id}=entry;
+      const {input,size,weight,slot,id}=entry;
       const group=entry.group=layout.groups[id];
       if(weight && document.activeElement!==weight)weight.value=fmt(group.key==="whole"?totalWeight:group.count);
       if(slot)slot.value=String(slots[group.key]);
       const cu=baseFf*PipelineADC.unitRatio(stage,group.key);
       if(document.activeElement!==input)DisplayUnits.write(input,fmt(cu));
-      if(threshold){
-        if(document.activeElement!==entry.cmp)DisplayUnits.write(entry.cmp,stage.comparatorFf[id]);
-        if(document.activeElement!==entry.time)DisplayUnits.write(entry.time,stage.comparatorPs[id]);
-        const mv=thresholdsMv.has(id)?thresholdsMv.get(id):PipelineADC.flashThreshold(stage,id)*layout.peakMv;
-        if(document.activeElement!==threshold)DisplayUnits.write(threshold,fmt(mv));
-      }else if(group.count===0)size.textContent="整阵列共用 Cu";
+      if(stage.type==="flash")continue;
+      if(group.count===0)size.textContent="整阵列共用 Cu";
       else {
         const total=picker("totalCapUnit").selectedOptions[0].text;
         const value=fmt(cu*group.count/(total==="pF"?1000:1));
@@ -3130,7 +3337,117 @@ function stageCapEditor(stageNumber,stageLabel,mainRow,baseField,totalField,onEd
         "顶板电容占比 "+Number((100*branch/total).toPrecision(6))+"%");
     }
   }
-  return {config,render,showRatios,hide:()=>{detail.hidden=true;},reset:()=>{settings.clear();thresholdsMv.clear();comparatorCaps.clear();comparatorTimes.clear();decode.value="binary";}};
+  return {config,render,showRatios,hide:()=>{detail.hidden=true;},reset:()=>{settings.clear();decode.value="binary";}};
+}
+
+// Model units are fF and mV; a unit change updates the display only.
+function branchQuantity(onEdit,card,id,title,aria,units){
+  const label=document.createElement("label"),box=document.createElement("div");
+  const input=document.createElement("input"),select=document.createElement("select");
+  label.htmlFor=input.id=id;label.textContent=title;
+  input.type="number";input.step="any";
+  box.className="branch-quantity";
+  select.id=id+"Unit";select.dataset.displayUnit="";
+  select.setAttribute("aria-label",aria+"单位");
+  for(const [power,unit] of units)select.add(new Option(unit,String(power)));
+  const updateLabel=()=>input.setAttribute("aria-label",aria+"，"+select.selectedOptions[0].text);
+  DisplayUnits.bind(select,[input],()=>{updateLabel();onEdit();});
+  updateLabel();box.append(input,select);card.append(label,box);
+  return input;
+}
+
+// Apply switches after inheritance and branch overrides but before solving the
+// receiver load, SAR charge sharing, reference pole or comparator decisions.
+// Preserve the branch keys, including "sar", even for a zero effective value.
+function applyComparatorEffects(stage,gates){
+  const zero=map=>Object.fromEntries(Object.keys(map).map(id=>[id,0]));
+  if(!gates.ref)stage.refOhm=0;
+  if(!gates.span && stage.rangePct!==undefined)stage.rangePct=0;
+  if(!gates.threshold)delete stage.thresholdsNorm;
+  if(!gates.vos){
+    stage.comparatorOffsetMv=zero(stage.comparatorOffsetMv);
+    stage.comparatorOffsetNorm=zero(stage.comparatorOffsetNorm);
+  }
+  if(!gates.time)stage.comparatorPs=zero(stage.comparatorPs);
+  if(!(stage.type==="sar"?gates.sarC:gates.flashC))stage.comparatorFf=zero(stage.comparatorFf);
+}
+
+// Per-comparator overrides follow physical branch IDs, even when threshold
+// offsets reorder the decisions. The single SAR comparator lives in the row.
+function stageComparatorEditor(id,label,row,onEdit){
+  const detail=row.parentElement.insertRow(),cell=detail.insertCell();
+  detail.className="cap-detail-row";detail.hidden=true;cell.colSpan=10;
+  const grid=document.createElement("div");
+  grid.className="cmp-elements";grid.id="cmpElements"+id;cell.append(grid);
+  const expand=document.createElement("button");
+  expand.type="button";expand.textContent="▸";expand.className="cap-expand";
+  expand.setAttribute("aria-label",label+" 逐只设置比较器");
+  expand.setAttribute("aria-controls",grid.id);
+  expand.setAttribute("aria-expanded","false");
+  row.insertCell().append(expand);
+  let open=false,entries=[];
+  expand.addEventListener("click",()=>{
+    open=!open;expand.textContent=open?"▾":"▸";
+    expand.setAttribute("aria-expanded",String(open));onEdit();
+  });
+  const fields=[
+    ["threshold","标称阈值",[[0,"mV"],[3,"V"]]],
+    ["cmpOffset","输入失调",[[0,"mV"],[-3,"µV"]]],
+    ["cmpCap","比较器电容",[[0,"fF"],[3,"pF"]]],
+    ["cmpTime","比较器量化时间",[[0,"ps"],[3,"ns"]]]
+  ];
+  const overrides=fields.map(()=>new Map());
+  function build(i){
+    const card=document.createElement("div"),title=document.createElement("strong"),actual=document.createElement("small");
+    card.className="cap-branch";
+    title.textContent="比较器 "+(i+1);card.append(title);
+    const controls=fields.map(([key,name,units],k)=>{
+      const field=branchQuantity(onEdit,card,key+id+"_"+i,name,label+" "+title.textContent+" "+name,units);
+      if(k>=2)field.min="0";
+      field.addEventListener("input",()=>{
+        if(!field.value && !field.validity.badInput)overrides[k].delete(i);
+        else overrides[k].set(i,DisplayUnits.read(field));
+      });
+      field.addEventListener("blur",()=>{if(!field.value && !field.validity.badInput)onEdit();});
+      return field;
+    });
+    card.append(actual);grid.append(card);
+    return {controls,actual};
+  }
+  function update(stage,peakMv,ff,ps,offsetMv,gates){
+    const sar=stage.type==="sar",n=sar?1:stage.comparators;
+    const valid=Number.isInteger(n) && n>0 && n<=2**stage.bits;
+    expand.hidden=sar || !valid;
+    detail.hidden=expand.hidden || !open;
+    const ids=valid?(sar?["sar"]:Array.from({length:n},(_,i)=>i)):[];
+    const values=(k,fallback)=>Object.fromEntries(ids.map(i=>[i,overrides[k].get(i)??fallback]));
+    stage.comparatorFf=values(2,ff);
+    stage.comparatorPs=values(3,ps);
+    stage.comparatorOffsetMv=values(1,offsetMv);
+    stage.comparatorOffsetNorm=Object.fromEntries(ids.map(i=>[i,stage.comparatorOffsetMv[i]/peakMv]));
+    for(const i of ids)if(overrides[0].has(i)){
+      stage.thresholdsNorm??={};
+      stage.thresholdsNorm[i]=overrides[0].get(i)/peakMv;
+    }
+    const raw={...stage};
+    applyComparatorEffects(stage,gates);
+    if(!detail.hidden){
+      const switches=[gates.threshold,gates.vos,gates.flashC,gates.time];
+      if(entries.length!==n){grid.replaceChildren();entries=ids.map(build);}
+      const fmt=v=>Number.isFinite(v)?Number(v.toPrecision(12)):"";
+      entries.forEach(({controls,actual},i)=>{
+        const v=[PipelineADC.nominalThreshold(raw,i)*peakMv,raw.comparatorOffsetMv[i],raw.comparatorFf[i],raw.comparatorPs[i]];
+        controls.forEach((el,k)=>{
+          el.disabled=!switches[k];
+          if(el!==document.activeElement)DisplayUnits.write(el,fmt(v[k]));
+          el.parentElement.classList.toggle("branch-edited",overrides[k].has(i));
+        });
+        actual.textContent="有效阈值 "+fmt(PipelineADC.flashThreshold(stage,i)*peakMv)+" mV";
+      });
+    }
+    return ids.some(i=>overrides.some(map=>map.has(i)));
+  }
+  return {update,hide(){detail.hidden=true;},reset(){overrides.forEach(m=>m.clear());}};
 }
 
 ;
@@ -3240,12 +3557,15 @@ function createStageSettings(id,label,ampRow,phaseRow,control,onEdit,showGlobal,
   const beta=ampRow.insertCell(),gm=ampRow.insertCell();
   const openGm=numeric("Gm","Gm (mS)",gm);
   const derived=document.createElement("span");gm.append(derived);
+  const offset=numeric("AmpOffsetMv","运放输入失调 (mV)",ampRow.insertCell(),"0");
+  offset.removeAttribute("min");
   const k3=numeric("K3","三次项系数 k₃ (V⁻²)",ampRow.insertCell(),"0");
   k3.removeAttribute("min");
-  const analog=[ibias,bandwidth,av,cp,openGm,k3];
-  const defaults=[ibias,bandwidth,av,cp,k3].map((field,i)=>({
-    field,shared:document.getElementById(["commonIbias","commonGBW","commonAv","commonCp","commonK3"][i])
-  }));
+  const analog=[ibias,bandwidth,av,cp,openGm,k3,offset];
+  const defaults=[
+    [ibias,"ibias","commonIbias"],[bandwidth,"gbw","commonGBW"],[av,"av","commonAv"],
+    [cp,"cp","commonCp"],[k3,"cubic","commonK3"],[offset,"ampVos","commonAmpOffsetMv"]
+  ].map(([field,key,id])=>({field,key,shared:document.getElementById(id)}));
   let initialGm="";
   openGm.addEventListener("change",()=>{
     if(!openGm.value && !openGm.validity.badInput){
@@ -3253,7 +3573,7 @@ function createStageSettings(id,label,ampRow,phaseRow,control,onEdit,showGlobal,
       onEdit();
     }
   });
-  const captions=["","结构","增益误差 (%)","增益 理想 / 实际","Ibias (mA)","GBW (GHz)","Av (dB)","Cp (fF)","CL (pF)","β","Gm (mS)","三次项 (V⁻²)"];
+  const captions=["","结构","增益误差 (%)","增益 理想 / 实际","Ibias (mA)","GBW (GHz)","Av (dB)","Cp (fF)","CL (pF)","β","Gm (mS)","输入失调 (mV)","三次项 (V⁻²)"];
   Array.from(ampRow.cells).forEach((cell,i)=>cell.dataset.caption=captions[i]);
   const sample=numeric("SamplePs","采样 (ps)",phaseRow.insertCell());
   const convert=numeric("ConvertPs","比较与 CDAC 转换 (ps)",phaseRow.insertCell());
@@ -3399,40 +3719,48 @@ function createStageSettings(id,label,ampRow,phaseRow,control,onEdit,showGlobal,
     const customPhase=early || custom || (sar && fractions.some(f=>Math.abs(f-1/fractions.length)>1e-12));
     return {customPhase,problem:invalid?label+" 的时间超出可分配范围。":""};
   }
-  function readAmp(stage,next,peak,slew,actual,customStages){
+  function readAmp(stage,next,peak,slew,actual,customStages,gates){
     const open=stage.thermalMode==="open";
     const nominal=2**(stage.bits-stage.overlap);
     const loadPf=next?PipelineADC.inputLoadPf(next):0;
     load.textContent=loadPf?String(Number(loadPf.toPrecision(6))):"—";
     ampRow.classList.toggle("is-open",open);
     bandwidth.parentElement.hidden=av.parentElement.hidden=document.getElementById("bwHeading").hidden;
-    bandwidth.hidden=av.hidden=bandwidth.disabled=av.disabled=open;
+    bandwidth.hidden=av.hidden=open;
     openGm.hidden=openGm.disabled=!open;
     derived.hidden=open;
     if(open && !openGm.value && document.activeElement!==openGm && loadPf>0 && stage.phase.amplify>0){
       initialGm=String(Number((nominal*1000*loadPf/stage.phase.amplify).toPrecision(15)));
       openGm.value=initialGm;
     }
-    for(const {field,shared} of defaults)showGlobal(field,shared.value);
-    const customized=defaults.some(({field})=>!field.disabled && edited.has(field)) ||
+    for(const {field,shared,key} of defaults){
+      showGlobal(field,shared.value);
+      shared.disabled=!gates[key];
+      field.disabled=shared.disabled || field.hidden;
+    }
+    const customized=defaults.some(({field})=>!field.hidden && edited.has(field)) ||
       (open && openGm.value!==initialGm);
     if(customized && !customStages.amp.includes(id))customStages.amp.push(id);
-    const read=f=>f.value===""?null:f.valueAsNumber;
-    if(!k3.validity.valid || (!edited.has(k3) && !document.getElementById("commonK3").validity.valid)
-        || !Number.isFinite((read(k3)??0)*peak*peak))
+    // A bypassed finite limit is ideal (null = infinity). The other
+    // parameters use zero at the amplifier boundary. Never erase the edit.
+    const read=f=>f.disabled || f.value===""?null:f.valueAsNumber;
+    if(!offset.disabled && (!offset.validity.valid || (!edited.has(offset) && !document.getElementById("commonAmpOffsetMv").validity.valid)))
+      return label+" 的输入失调须为有限数值。";
+    if(!k3.disabled && (!k3.validity.valid || (!edited.has(k3) && !document.getElementById("commonK3").validity.valid)
+        || !Number.isFinite((read(k3)??0)*peak*peak)))
       return label+" 的三次项系数须为有限数值。";
     const invalidShared=defaults.some(({field,shared})=>!field.disabled && !edited.has(field) && !shared.validity.valid);
-    if(invalidShared || analog.some(f=>!f.disabled && (!f.validity.valid || (f.value!=="" && f!==cp && f!==av && f!==k3 && !(read(f)>0)))) ||
+    if(invalidShared || analog.some(f=>!f.disabled && (!f.validity.valid || (f.value!=="" && f!==cp && f!==av && f!==k3 && f!==offset && !(read(f)>0)))) ||
       open && !openGm.value){
       beta.title="";
       actual.textContent=beta.textContent=derived.textContent="—";
       return label+" 的 Ibias、GBW 和 Gm 须为正数，Cp 须非负，Av 范围为 −120 至 300 dB。";
     }
-    if(!next && (open || (slew && ibias.value))){
+    if(!next && (open || (slew && read(ibias)!==null))){
       return label+" 缺少后级负载，请设置后级量化器。";
     }
     const amp=PipelineADC.amplifier(stage,{ibias:read(ibias),bandwidth:open?null:read(bandwidth),
-      avDb:open?null:read(av),gm:open?read(openGm):null,cpFf:read(cp)??0,k3:read(k3)??0,loadPf,slew},peak,next,id-1);
+      avDb:open?null:read(av),gm:open?read(openGm):null,cpFf:read(cp)??0,k3:read(k3)??0,offsetMv:read(offset)??0,loadPf,slew},peak,next,id-1);
     stage.amp=amp;
     beta.textContent=open?"0":String(Number(amp.beta.toPrecision(6)));
     beta.title=open?"":"噪声增益 1/β = "+fmt(1/amp.beta);
@@ -3723,6 +4051,7 @@ const PipelinePanel=(()=>{
   function resetGroup(group,onEdit){
     if(group==="amp")stageRows.forEach(row=>row.settings.resetAmp());
     if(group==="quant")stageRows.forEach(row=>row.settings.resetPhase());
+    if(group==="cmp")stageRows.forEach(row=>row.comparatorEditor.reset());
     if(group==="caps")stageRows.forEach(row=>row.editor.reset());
     const table=node(group+"Overrides");
     table.querySelectorAll("input, select").forEach(field=>{
@@ -3735,7 +4064,7 @@ const PipelinePanel=(()=>{
   let pipelineTiming;
   function setup(onEdit){
     // Keep labels on narrow stage cards in sync with the shared table units and language.
-    for(const id of ["errorRows","phaseRows"]){
+    for(const id of ["errorRows","phaseRows","cmpRows"]){
       const body=node(id),head=body.closest("table").tHead;
       const syncLabels=()=>{
         const captions=Array.from(head.rows[0].cells,cell=>cell.textContent.trim());
@@ -3757,6 +4086,7 @@ const PipelinePanel=(()=>{
       const final=i==="Final",label=final?"末级":"MDAC "+i;
       const timing=stageColumn("timingRows",label);
       const errorRow=stageRow("errorRows",label);
+      const cmpRow=stageRow("cmpRows",label),cmpKind=cmpRow.insertCell();
       const ampRow=stageRow("ampRows",label),phaseRow=stageRow("phaseRows",label);
       function control(tag,name,description){
         const field=document.createElement(tag);field.id="stage"+i+name;
@@ -3779,7 +4109,9 @@ const PipelinePanel=(()=>{
       const countHint=document.createElement("small");countHint.className="count-hint";
       const decision=document.createElement("div");decision.className="stage-decision";
       countHint.id="stage"+i+"CountHint";comparators.setAttribute("aria-describedby",countHint.id);
-      decision.append(strategy,comparators,countHint);
+      const single=document.createElement("span");single.textContent="1";
+      decision.append(comparators,countHint,single);
+      cmpRow.insertCell().append(decision);
       const gainCell=ampRow.insertCell(),actual=ampRow.insertCell();
       const settings=createStageSettings(i,label,ampRow,phaseRow,control,onEdit,showGlobal,edited);
       const controls=effects.map(e=>{
@@ -3808,14 +4140,24 @@ const PipelinePanel=(()=>{
       structureCell.append(mode,fixed);
       const cmp=control("input","CmpFf","比较器电容 (fF)");
       cmp.type="number";cmp.min="0";cmp.step="any";
-      errorRow.insertCell().append(cmp);
+      cmpRow.insertCell().append(cmp);
       const cmpTime=control("input","CmpPs","比较器量化时间 (ps)");
       cmpTime.type="number";cmpTime.min="0";cmpTime.step="any";
-      errorRow.insertCell().append(cmpTime);
-      errorRow.insertCell().append(decision);
+      cmpRow.insertCell().append(cmpTime);
+      function numeric(name,description){
+        const field=control("input",name,description);
+        field.type="number";field.step="any";cmpRow.insertCell().append(field);return field;
+      }
+      const offset=numeric("CmpOffsetMv","比较器输入失调 (mV)");
+      const ref=numeric("RefOhm","参考输出阻抗 (Ω)");ref.min="0";
+      const tau=cmpRow.insertCell(),mismatch=numeric("RangePct","Flash 量程失配 (%)");
+      mismatch.setAttribute("aria-describedby","rangeNote");
+      const comparatorEditor=stageComparatorEditor(i,label,cmpRow,onEdit);
+      const strategyCell=errorRow.insertCell(),dash=document.createElement("span");dash.textContent="—";
+      strategyCell.append(strategy,dash);
       const cf=errorRow.insertCell();
       const editor=stageCapEditor(i,label,errorRow,unit,total,onEdit,()=>commonBasis==="total");
-      stageRows.push({id:i,label,settings,final,editor,errorRow,timing,cmp,cmpTime,type,bits,overlap,strategy,comparators,countHint,actual,controls,readCaps,mode,fixed,cf});
+      stageRows.push({id:i,label,settings,final,editor,errorRow,cmpRow,cmpKind,single,dash,comparatorEditor,offset,ref,tau,mismatch,timing,cmp,cmpTime,type,bits,overlap,strategy,comparators,countHint,actual,controls,readCaps,mode,fixed,cf});
     }
     for(const [select,global,suffix,header,label] of [
       ["totalCapUnit","thermalCap","SamplePf","stageTotalLabel","每侧采样总电容 CΣ"],
@@ -3835,7 +4177,7 @@ const PipelinePanel=(()=>{
       stageRows.forEach(row=>row.settings.resetPhase());
       onEdit();
     });
-    for(const group of ["quant","caps","amp","timing"]){
+    for(const group of ["quant","caps","amp","cmp","timing"]){
       node(group+"Reset").addEventListener("click",()=>resetGroup(group,onEdit));
     }
     for(const [field,check] of [["Error","gainOn"],["Cap","capOn"]]){
@@ -3882,7 +4224,7 @@ const PipelinePanel=(()=>{
       else if(!(bits.valueAsNumber>=1 && bits.valueAsNumber<=32))bits.value="14";
     });
   }
-  function read(){
+  function read(gates){
     const count=Number(node("stageCount").value),sharedType=node("stageType").value;
     const sharedBits=bitMenu(node("stageBits"),1,PipelineADC.maxBits(sharedType),3);
     const tail=node("tailType").value;
@@ -3893,7 +4235,7 @@ const PipelinePanel=(()=>{
     const skewMode=node("skewMode").value;
     const singleDiff=node("channels").value==="1" && skewMode==="interleave";
     node("skewMode").disabled=!node("skewOn").checked;
-    const enabled={},shared={};
+    const enabled={...gates},shared={};
     for(const e of effects){
       const input=node("stage"+e.field),toggle=node(e.check);
 
@@ -3922,17 +4264,26 @@ const PipelinePanel=(()=>{
     let tailStage=null;
     const peakMv=node("vpp").valueAsNumber*500;
     const temperatureK=node("thermalTemp").valueAsNumber;
-    const customStages={quant:[],caps:[],amp:[],timing:[]};
+    const customStages={quant:[],caps:[],amp:[],cmp:[],timing:[]};
     const period=1000*Number(node("channels").value)/DisplayUnits.read(node("rate"));
     node("periodLabel").textContent="子路周期 T = "+Number(period.toPrecision(10))+" ps";
     phaseDefaults.setPeriod(period);
     let phaseError="",ampError="";
     const flashCmp=node("commonCmpFf"),sarCmp=node("commonSarCmpFf"),sharedTime=node("commonCmpPs");
+    const globalOffset=node("commonCmpOffsetMv"),globalOhm=node("commonRefOhm"),globalRange=node("commonRangePct");
+    for(const [field,key] of [[flashCmp,"flashC"],[sarCmp,"sarC"],[sharedTime,"time"],[globalOffset,"vos"],[globalOhm,"ref"]]){
+      field.disabled=!gates[key];
+    }
+    function inherit(field,shared){
+      const value=shared.value==="" && !shared.validity.badInput?0:shared.valueAsNumber;
+      showGlobal(field,value);
+      return field.hidden?0:field.value==="" && !field.validity.badInput?value:field.valueAsNumber;
+    }
     let cmpError="";
-    stageRows.forEach(({final,editor,settings,errorRow,type,bits,overlap,strategy,comparators,countHint,actual,controls,timing,cmp,cmpTime,readCaps,mode,fixed,cf},i)=>{
-      errorRow.hidden=final?tail==="none":i>=count;
+    stageRows.forEach(({final,editor,settings,errorRow,cmpRow,cmpKind,single,dash,comparatorEditor,offset,ref,tau,mismatch,type,bits,overlap,strategy,comparators,countHint,actual,controls,timing,cmp,cmpTime,readCaps,mode,fixed,cf},i)=>{
+      cmpRow.hidden=errorRow.hidden=final?tail==="none":i>=count;
       for(const cell of timing)cell.hidden=errorRow.hidden;
-      if(errorRow.hidden){settings.hide();editor.hide();return;}
+      if(errorRow.hidden){settings.hide();editor.hide();comparatorEditor.hide();return;}
       if(final)type.value=tail;
       else showGlobal(type,sharedType);
       const limit=PipelineADC.maxBits(type.value);
@@ -3942,6 +4293,8 @@ const PipelinePanel=(()=>{
       const b=Number(bits.value),stage={type:type.value,bits:b,enabled:{}};
       const sar=stage.type==="sar",max=2**b;
       if(!sar)setCountBounds(comparators,0,max);
+      cmpKind.textContent=sar?"SAR":"Flash";
+      single.hidden=!sar;dash.hidden=sar;
       strategy.hidden=strategy.disabled=!sar;
       comparators.hidden=comparators.disabled=countHint.hidden=sar;
       showGlobal(strategy,sharedStrategy);
@@ -3966,14 +4319,25 @@ const PipelinePanel=(()=>{
       mode.value=override && !(sar && override==="flip")?override:inheritedMode;
       const sharedCmp=sar?sarCmp:flashCmp;
       showGlobal(cmp,sharedCmp.valueAsNumber);
-      cmp.disabled=!sar && stage.comparators===0;
+      const noCmp=!sar && stage.comparators===0;
+      cmp.disabled=noCmp || !(sar?gates.sarC:gates.flashC);
       const cmpFf=cmp.value==="" && !cmp.validity.badInput?sharedCmp.valueAsNumber:cmp.valueAsNumber;
       showGlobal(cmpTime,sharedTime.valueAsNumber);
-      cmpTime.disabled=cmp.disabled;
       const cmpPs=cmpTime.value==="" && !cmpTime.validity.badInput?sharedTime.valueAsNumber:cmpTime.valueAsNumber;
-      const layout=editor.config(stage,peakMv,cmpFf,cmpPs),units=layout.units;
+      cmpTime.disabled=noCmp || !gates.time;
+      offset.disabled=noCmp || !gates.vos;
+      ref.hidden=!sar && (terminal || noCmp);
+      ref.disabled=ref.hidden || !gates.ref;
+      mismatch.hidden=sar || noCmp;
+      mismatch.disabled=mismatch.hidden || !gates.span;
+      stage.refOhm=inherit(ref,globalOhm);
+      if(!mismatch.hidden)stage.rangePct=inherit(mismatch,globalRange);
+      const vos=inherit(offset,globalOffset);
+      const customBranch=comparatorEditor.update(stage,peakMv,cmpFf,cmpPs,vos,gates);
+      const layout=editor.config(stage),units=layout.units;
       const caps=readCaps(units,units===0 || commonBasis==="total"?sharedCaps.pf:sharedCaps.unit*units/1000);
       stage.samplePf=caps.samplePf;
+      tau.textContent=ref.hidden?"—":String(Number(PipelineADC.referenceTau(stage).toPrecision(6)));
       stage.baseUnitFf=units>0?1000*stage.samplePf/units:0;
       editor.render(stage,layout,stage.baseUnitFf);
       stage.thermalMode=terminal?"sample":mode.value;
@@ -3983,7 +4347,9 @@ const PipelinePanel=(()=>{
       }
       const customQuant=edited.has(type) || edited.has(bits) || (!overlap.disabled && edited.has(overlap));
       let customAmp=!terminal && !!override && mode.value===override;
-      let customCaps=caps.custom || !!stage.followCapWeights || !!stage.capRatios || !!stage.capWeights || !!stage.extraCaps || layout.customComparator || (!cmp.disabled && (edited.has(cmp) || edited.has(cmpTime))) || !!stage.thresholdsNorm || edited.has(sar?strategy:comparators),customTiming=false;
+      let customCaps=caps.custom || !!stage.followCapWeights || !!stage.capRatios || !!stage.capWeights || !!stage.extraCaps || (sar && edited.has(strategy)),customTiming=false;
+      const customCmp=customBranch || (!sar && edited.has(comparators)) ||
+        (!noCmp && [cmp,cmpTime,offset,ref,mismatch].some(f=>!f.hidden && edited.has(f)));
       controls.forEach(({on,value},k)=>{
         const e=effects[k],absent=(terminal && e.key==="errorPct") || (units===0 && e.key==="capPct");
         on.disabled=absent || !enabled[e.key] || (e.key==="skewFs" && singleDiff);
@@ -4008,6 +4374,7 @@ const PipelinePanel=(()=>{
       if(customAmp)customStages.amp.push(id);
       if(customQuant || customPhase)customStages.quant.push(id);
       if(customCaps)customStages.caps.push(id);
+      if(customCmp)customStages.cmp.push(id);
       if(customTiming)customStages.timing.push(id);
       if(final)tailStage=stage;
       else stages.push(stage);
@@ -4016,6 +4383,9 @@ const PipelinePanel=(()=>{
 
     });
     const all=tailStage?[...stages,tailStage]:stages;
+    const hasFlash=all.some(s=>s.type==="flash" && s.comparators>0);
+    globalRange.disabled=!hasFlash || !gates.span;
+    node("rangeNote").hidden=!hasFlash;
     node("detailsPanel").style.setProperty("--stages",all.length);
     phaseError=phaseDefaults.show(all) || phaseError;
     const allOpen=stages.every(s=>s.thermalMode==="open" || s.thermalMode==="sample");
@@ -4029,7 +4399,7 @@ const PipelinePanel=(()=>{
       if(stage.thermalMode==="sample")continue;
       ampCount++;
       const row=stageRows[i];
-      const issue=row.settings.readAmp(stage,all[i+1],peakMv/1000,node("slewOn").checked,row.actual,customStages);
+      const issue=row.settings.readAmp(stage,all[i+1],peakMv/1000,node("slewOn").checked,row.actual,customStages,gates);
       if(issue)ampError=issue;
     }
     customStages.amp.sort((a,b)=>a-b);
@@ -4072,8 +4442,12 @@ const PipelinePanel=(()=>{
         check.error="全局"+e.label+"须在 "+e.min+" 到 "+e.max+" 之间。";break;
       }
     }
-    if([flashCmp,sarCmp].some(input=>!input.validity.valid || !Number.isFinite(input.valueAsNumber)))check.error="全局比较器电容须为非负数。";
-    if(!sharedTime.validity.valid || !Number.isFinite(sharedTime.valueAsNumber))cmpError="全局比较器量化时间须为非负数。";
+    if([flashCmp,sarCmp].some(input=>!input.disabled && (!input.validity.valid || !Number.isFinite(input.valueAsNumber))))check.error="全局比较器电容须为非负数。";
+    if(gates.time && (!sharedTime.validity.valid || !Number.isFinite(sharedTime.valueAsNumber)))cmpError="全局比较器量化时间须为非负数。";
+    if(gates.vos && !globalOffset.validity.valid)cmpError="比较器输入失调须为有限数值。";
+    if(gates.ref && !globalOhm.validity.valid)cmpError="参考输出阻抗须为有限非负数。";
+    if(hasFlash && gates.span && (!globalRange.validity.valid || globalRange.valueAsNumber<=-100))cmpError="Flash 量程失配须大于 −100%。";
+    if(!cmpError && check.error && /输入失调|参考输出阻抗|量程失配/.test(check.error))cmpError=check.error;
     node("cmpWarning").hidden=!cmpError;
     node("cmpWarning").textContent=cmpError;
     if(cmpError)check.error=cmpError;
@@ -4598,7 +4972,7 @@ function enableMonitorDrag(panel,handle){
   for(const target of [panel,signature,signature.parentElement,document.querySelector("header")])observer.observe(target);
   fit();
 }
-function setupMonitor(){
+function setupMonitor(onChange){
   const panel=el("liveMonitor"),toggle=el("monitorToggle");
   const phoneButton=el("phoneMonitor");
   enableMonitorDrag(panel,el("monitorHandle"));
@@ -4633,6 +5007,45 @@ function setupMonitor(){
     value.append(amount,unit);box.append(term,value);el("monitorMetrics").append(box);
     return {key,amount};
   });
+  // Opening a destination does not change switches or simulation inputs.
+  // Point the user at the heading and outline the corresponding field as well.
+  let highlightTimer,highlighted=[];
+  function clearTarget(){
+    clearTimeout(highlightTimer);
+    for(const n of highlighted)n.classList.remove("monitor-target","monitor-field");
+    highlighted=[];
+  }
+  function navigate(target,fieldId){
+    clearTarget();
+    const section=el(target);
+    const heading=section.matches("details")?section.querySelector(":scope > summary"):
+      section.querySelector(":scope > .panel-head h2")??section;
+    for(let n=heading;n;n=n.parentElement)if(n.matches("details"))n.open=true;
+    if(toggle.offsetWidth)setExpanded(false);
+    const field=fieldId && el(fieldId);
+    heading.classList.add("monitor-target");
+    highlighted.push(heading);
+    if(field && field.getClientRects().length && !heading.contains(field)){
+      field.classList.add("monitor-field");highlighted.push(field);
+    }
+    if(!heading.matches("summary"))heading.setAttribute("tabindex","-1");
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+    highlightTimer=setTimeout(clearTarget,3200);
+  }
+  function link(button,target,field){
+    button.type="button";button.classList.add("monitor-link");
+    button.setAttribute("aria-controls",target);
+    button.addEventListener("click",()=>navigate(target,field));
+  }
+  const destinations={
+    frontJitterOn:["frontTimingSection","jitter"],frontSkewOn:["frontTimingSection","skew"],
+    frontGainOn:["amplitudeSection","frontGainOn"],frontOffsetOn:["amplitudeSection","frontOffsetOn"],
+    frontBandwidthOn:["bandwidthSection","frontBandwidthOn"],noiseOn:["noiseHeading","noise"],
+    thermalOn:["thermalCard","thermalOn"],gainOn:["gainHeading","stageError"],
+    capOn:["capHeading","stageCap"],slewOn:["ampDetail","slewOn"],
+    jitterOn:["timingDetail","stageJitter"],skewOn:["timingDetail","stageSkew"]
+  };
   const sources=[
     ["frontJitterOn","前端 Jitter"],["frontSkewOn","通道 Skew"],["frontGainOn","通道增益"],
     ["frontOffsetOn","通道失调"],["frontBandwidthOn","通道带宽失配"],["noiseOn","额外白噪声"],["thermalOn","kT/C 噪声"],
@@ -4650,12 +5063,80 @@ function setupMonitor(){
     input.disabled=blocked || source.matches(":disabled");
     input.checked=!input.disabled && source.checked;
   }
-  const monitors=sources.map(([id,label])=>{
-    const row=document.createElement("label"),input=mirror(id,label),reading=document.createElement("small");
-    row.append(input,document.createTextNode(label),reading);
-    el("monitorControls").append(row);
-    return {id,row,input,reading};
-  });
+  // Section summaries are persistent DOM nodes. Refreshing values must not
+  // toggle a section or replace a switch while it has keyboard focus.
+  const sections=[
+    ["quant","子ADC量化精度与时序配置",[
+      ["resolution","加权精度 / 码宽","quantDetail","quantOverrides"],
+      ["period","子路周期 T","quantDetail","phaseGlobals"]
+    ]],
+    ["caps","电容失配与采样电容",[
+      "capOn",["sampleCap","各级采样电容","capsDetail","capsOverrides"]
+    ]],
+    ["amp","级间放大器",[
+      ["ampVos","运放失调","ampDetail","commonAmpOffsetMv"],
+      "gainOn",["cubic","三次项 k₃","ampDetail","commonK3"],
+      ["cp","运放寄生 Cp","ampDetail","commonCp"],
+      ["av","开环增益 Av","ampDetail","commonAv"],
+      ["gbw","带宽 GBW","ampDetail","commonGBW"],
+      ["ibias","偏置电流 Ibias","ampDetail","commonIbias"],"slewOn"
+    ]],
+    ["cmp","比较器与参考源",[
+      ["vos","比较器失调","cmpDetail","commonCmpOffsetMv"],
+      ["ref","参考输出阻抗","cmpDetail","commonRefOhm"],
+      ["span","Flash 量程失配","cmpDetail","commonRangePct"],
+      ["time","比较器量化时间","cmpDetail","commonCmpPs"],
+      ["threshold","手动阈值偏移","cmpDetail"],
+      ["flashC","Flash Ccmp","cmpDetail","commonCmpFf"],
+      ["sarC","SAR Ccmp","cmpDetail","commonSarCmpFf"]
+    ]],
+    ["timing","级内 jitter 与 skew",["jitterOn","skewOn"]],
+    ["front","前端与通道",["frontJitterOn","frontSkewOn","frontGainOn","frontOffsetOn","frontBandwidthOn"]],
+    ["noise","噪声与 kT/C 温度",["noiseOn","thermalOn",["quantNoise","量化噪声 RMS","budgetTitle"]]]
+  ];
+  const controls=new Map(),labels=new Map(sources),switches=new Map();
+  function effectSwitch(id,label){
+    const input=document.createElement("input");
+    input.type="checkbox";input.defaultChecked=input.checked=true;
+    input.id="effect-"+id;
+    input.setAttribute("aria-label","参数总览 · "+label);
+    input.addEventListener("change",onChange);
+    switches.set(id,input);
+    return input;
+  }
+  function effects(){
+    return Object.fromEntries(Array.from(switches,([id,input])=>[id,input.checked]));
+  }
+  for(const [key,category,items] of sections){
+    const group=document.createElement("details"),title=document.createElement("summary");
+    const name=document.createElement("span"),status=document.createElement("span");
+    group.className="monitor-group";
+    name.textContent=category;status.className="monitor-source";
+    status.id=key==="noise"?"monitorTemperature":key+"MonitorStatus";
+    // Leave groups collapsed on creation. Only user activation navigates.
+    // The native summary handles expansion by mouse and keyboard.
+    const destination=key==="front"?"frontTimingSection":key==="noise"?"thermalCard":key+"Detail";
+    title.setAttribute("aria-controls",destination);
+    title.setAttribute("aria-description","展开或折叠本组，并跳转到对应设置。");
+    title.addEventListener("click",()=>navigate(destination,key==="noise"?"thermalTemp":null));
+    title.append(name,status);group.append(title);el("monitorControls").append(group);
+    for(const item of items){
+      const mirrored=typeof item==="string";
+      const [id,label,target,field]=mirrored?[item,labels.get(item),...destinations[item]]:item;
+      const row=document.createElement("div"),reading=document.createElement("small");
+      const button=document.createElement("button"),text=document.createElement("span");
+      row.className="monitor-error";text.textContent=label;
+      const gated=key==="amp" || key==="cmp";
+      const input=mirrored?mirror(id,label):gated?effectSwitch(id,label):null;
+      if(input)row.append(input);
+      link(button,target,field);
+      button.append(text,reading);row.append(button);group.append(row);
+      controls.set(id,{id,row,input,reading,button});
+    }
+    if(key==="timing")group.append(el("monitorStageRows").closest("details"));
+    if(key==="front")group.append(el("monitorBandwidth"));
+  }
+  const monitors=sources.map(([id])=>controls.get(id));
   const stageRows=new Map();
   function stageControls(ids){
     for(const index of ids){
@@ -4671,9 +5152,11 @@ function setupMonitor(){
     }
     stageRows.forEach(({tr},id)=>tr.hidden=!ids.includes(id));
   }
-  const wide=matchMedia("(min-width: 1400px)");
-  function fit(){el("monitorFold").open=wide.matches;}
-  wide.addEventListener("change",fit);fit();
+  const stageHead=el("monitorStageRows").closest("table").tHead.rows[0];
+  ["ampDetail","capsDetail","timingDetail","timingDetail"].forEach((target,i)=>{
+    const th=stageHead.cells[i+1],button=document.createElement("button");
+    button.textContent=th.textContent;link(button,target);th.replaceChildren(button);
+  });
   function syncSampling(){
     function reading(id,unit){
       const field=el(id);
@@ -4697,6 +5180,14 @@ function setupMonitor(){
     temperature.textContent=valid?input.valueAsNumber+" K"+(modified?" · 已修改":""):"待校验";
     temperature.classList.toggle("custom",modified);
     const stages=PipelineADC.configuredStages(p.pipeline);
+    el("frontMonitorStatus").textContent=channels+" 路";
+    controls.get("resolution").reading.textContent=el("bitStatus").textContent;
+    const period=1000*channels/DisplayUnits.read(el("rate"));
+    controls.get("period").reading.textContent=active && Number.isFinite(period)?Number(period.toFixed(3))+" ps":"—";
+    const caps=stages.map(s=>s.samplePf*1000);
+    const ff=v=>Number(v.toPrecision(5));
+    controls.get("sampleCap").reading.textContent=caps.length
+      ?[...new Set([ff(Math.min(...caps)),ff(Math.max(...caps))])].join("–")+" fF":"—";
     const magnitude=values=>Math.max(0,...values.map(v=>Math.abs(v)));
     const peak=key=>magnitude(stages.map(s=>s[key]));
     const skews=(p.laneSkew??[]).map((v,i)=>v??i*(p.skew||0)/Math.max(1,channels-1));
@@ -4711,16 +5202,40 @@ function setupMonitor(){
       [p.noiseV*1e6,"µV"],[(thermal?.totalV??0)*1e6,"µV"],
       [peak("errorPct"),"%"],[stages.filter(s=>s.amp?.limited).length,"级"],[peak("capPct"),"%"],[peak("jitterFs"),"fs"],[peak("skewFs"),"fs"]
     ];
-    const sar=active?stages.filter(s=>s.type==="sar"):[];
-    const cp=magnitude(sar.map(s=>s.amp?.cpFf??0)),cmp=magnitude(sar.map(s=>s.comparatorFf?.sar??0));
-    el("monitorSarLoad").hidden=!sar.length;
-    const summary=el("monitorSarLoadValue");
-    summary.textContent=p.error?"待校验":"Cp "+Number(cp.toPrecision(5))+" · Ccmp "+Number(cmp.toPrecision(5))+" fF";
-    summary.classList.toggle("custom",!p.error && cp+cmp>0);
-    const cubic=active?magnitude(stages.map(s=>s.amp?.k3??0)):0;
-    el("monitorCubic").hidden=!cubic;
-    el("monitorCubicValue").textContent=Number(cubic.toPrecision(5))+" V⁻²";
-    let nonzero=Number(cp>0)+Number(cmp>0)+Number(cubic>0);
+    const sar=stages.filter(s=>s.type==="sar");
+    const flash=stages.filter(s=>s.type==="flash" && s.comparators>0);
+    const amps=stages.map(s=>s.amp).filter(Boolean);
+    const closed=amps.filter(a=>!a.open);
+    const signedPeak=values=>values.reduce((a,b)=>Math.abs(b)>Math.abs(a)?b:a,0);
+    const minimum=(list,key)=>list.reduce((a,s)=>Math.min(a,s[key]??Infinity),Infinity);
+    const thresholdErrors=flash.flatMap(s=>Object.entries(s.thresholdsNorm??{}).map(([i,v])=>
+      (v-PipelineADC.nominalThreshold({...s,thresholdsNorm:null},Number(i)))*p.vpp*500));
+    let nonzero=0;
+    function display(id,value,unit,applicable,counts=true){
+      const {row,reading,input}=controls.get(id);
+      const on=!input || input.checked;
+      const applied=on && applicable && !p.error && counts && Number.isFinite(value) && (value!==0 || id==="av");
+      if(applied)nonzero++;
+      const numeric=value===Infinity?"∞":Number(value.toPrecision(5))+" "+unit;
+      reading.textContent=!on?"关":p.error?"待校验":applicable?numeric:"不适用";
+      row.dataset.applied=String(!!applied);
+      row.title=id==="quantNoise"?"理想量化噪声估算值，1 LSB / √12。":
+        ["av","gbw","ibias"].includes(id)?"显示各适用级的最小值。":"显示绝对值最大的设置，保留正负号。";
+    }
+    display("vos",signedPeak(stages.flatMap(s=>Object.values(s.comparatorOffsetMv??{}))),"mV",flash.length+sar.length);
+    display("ref",peak("refOhm"),"Ω",sar.length || flash.some(s=>s.amp));
+    display("span",signedPeak(flash.map(s=>s.rangePct??0)),"%",flash.length);
+    display("time",magnitude(stages.flatMap(s=>Object.values(s.comparatorPs??{}))),"ps",flash.length+sar.length);
+    display("threshold",signedPeak(thresholdErrors),"mV",flash.length);
+    display("flashC",magnitude(flash.flatMap(s=>Object.values(s.comparatorFf??{}))),"fF",flash.length,false);
+    display("sarC",magnitude(sar.map(s=>s.comparatorFf.sar)),"fF",sar.length);
+    display("ampVos",signedPeak(amps.map(a=>a.offsetMv??0)),"mV",amps.length);
+    display("cubic",signedPeak(amps.map(a=>a.k3??0)),"V⁻²",amps.length);
+    display("cp",magnitude(amps.map(a=>a.cpFf)),"fF",amps.length);
+    display("av",minimum(closed,"avDb"),"dB",closed.length);
+    display("gbw",minimum(closed,"bandwidth"),"GHz",closed.length);
+    display("ibias",minimum(amps,"ibias"),"mA",amps.length,false);
+    display("quantNoise",(p.vpp??0)*1e6/(2**(p.bits??0)*Math.sqrt(12)),"µV",!!engine,false);
     monitors.forEach(({id,row,input,reading},i)=>{
       const blocked=(["thermalOn","gainOn","slewOn","capOn","jitterOn","skewOn"].includes(id) && !active) ||
         (["frontSkewOn","frontGainOn","frontOffsetOn","frontBandwidthOn"].includes(id) && channels===1) ||
@@ -4757,7 +5272,7 @@ function setupMonitor(){
       input.title=input.checked && Number.isFinite(value)?value+" "+["%","%","fs","fs"][j]:input.disabled?"不适用":"关";
     }));
   }
-  return {sync};
+  return {sync,effects};
 }
 
 ;
@@ -5105,6 +5620,7 @@ function settlingReading(time,model){
   const {sample,offset,peak,sampling,plates,decisions,output}=model;
   const out=output && time>=offset;
   if(!out && plates.length && time>=sample){
+    if(model.rails)return {labels:["Vp","Vn"],values:["vp","vn"].map(key=>peak*traceValueAt(model.rails[key],time-sample))};
     let step=0;
     while(step<decisions.length && decisions[step].flip<=time)step++;
     const pt=plates[step];
@@ -5120,7 +5636,7 @@ function setupDiagnosticCursor({chart,chartHolder}){
   tip.className="diag-tip";tip.setAttribute("translate","no");
   tip.setAttribute("aria-hidden","true");tip.hidden=true;
   chartHolder.append(tip);
-  const rows=Array.from({length:4},()=>{
+  const rows=Array.from({length:6},()=>{
     const row=document.createElement("div"),name=document.createElement("span"),value=document.createElement("b");
     row.append(name,value);tip.append(row);
     return {row,name,value};
@@ -5143,7 +5659,7 @@ function setupDiagnosticCursor({chart,chartHolder}){
     const line={stroke:"var(--ink)","stroke-dasharray":"3 3",opacity:.5};
     vertical=svgElement(group,"line",{...line,y1:top,y2:bottom});
     horizontal=svgElement(group,"line",{...line,x1:left,x2:right});
-    dots=Array.from({length:frame.wave?2:1},()=>svgElement(group,"circle",
+    dots=Array.from({length:frame.wave?4:1},()=>svgElement(group,"circle",
       {r:4,stroke:"var(--paper)","stroke-width":1.5}));
     rows[2].row.hidden=rows[3].row.hidden=!frame.wave;
   }
@@ -5159,6 +5675,8 @@ function setupDiagnosticCursor({chart,chartHolder}){
     const {labels,values,colors}=read(u,en);
     const format=v=>String(Number(v.toFixed(6)));
     setRow(0,wave?(en?"Time":"时间"):(en?"Input":"输入"),diagnosticTick(u)+(wave?" ps":" mV"));
+    rows[4].row.hidden=rows[5].row.hidden=values.length<=2;
+    for(let j=values.length;j<dots.length;j++)dots[j].setAttribute("display","none");
     let near=null;
     for(let i=0;i<values.length;i++){
       const v=values[i],cy=Y(v),dot=dots[i];
@@ -5168,7 +5686,7 @@ function setupDiagnosticCursor({chart,chartHolder}){
         if(near===null || Math.abs(y-cy)<Math.abs(y-near))near=cy;
         dot.setAttribute("cx",x);dot.setAttribute("cy",cy);dot.setAttribute("fill",colors[i]);
       }
-      setRow(i+1,labels[i],wave?format(v)+" V":diagnosticTick(v)+" mV",colors[i]);
+      setRow(i<2?i+1:i+2,labels[i],wave?format(v)+" V":diagnosticTick(v)+" mV",colors[i]);
     }
     if(wave)setRow(3,en?"Diff":"差分",format(values[0]-values[1])+" V");
     horizontal.setAttribute("display",near===null?"none":"inline");
@@ -5372,7 +5890,7 @@ function update(source) {
     fftSelect.value=String(lengths.has(current)?current:TimingModel.recordLength(current,channels));
     fftSelect.dataset.channels=String(channels);
   }
-  const active=el("usePipeline").checked, arch=PipelinePanel.read();
+  const active=el("usePipeline").checked, arch=PipelinePanel.read(liveMonitor.effects());
   lanePanel.syncOffsetScale();
   state.noDigital=!!(active && arch.pipeline && PipelineADC.configuredStages(arch.pipeline).every(PipelineADC.amplifierOnly));
   const p=getParams(arch,active);
@@ -5487,7 +6005,8 @@ function plotResidue(svg,width,height,data,peak,vin,color,hasReceiver,domain,ann
   const dense=borders.length>512;
   const visibleBorders=dense?borders.filter((_,i)=>i%Math.ceil(borders.length/24)===0 || i===borders.length-1):borders;
   const l=width<440?47:58,r=width-17,t=38,b=height-42;
-  const extreme=data.segments.reduce((v,s)=>Math.max(v,Math.abs(s.start),Math.abs(s.end)),hasReceiver?1:0);
+  const extentOf=(v,s)=>Math.max(v,Math.abs(s.start),Math.abs(s.end));
+  const extreme=data.segments.reduce(extentOf,data.matched?.reduce(extentOf,0)??(hasReceiver?1:0));
   const extent=hasReceiver && !PipelineADC.exceedsRange(extreme)?1:(extreme || data.lsb/2 || 1)*1.04;
   const X=v=>span?l+(v-xmin)/span*(r-l):(l+r)/2,Y=v=>b-(v+extent)/(2*extent)*(b-t);
   const val=norm=>String(Number((norm*peak*1000).toPrecision(5)));
@@ -5541,6 +6060,21 @@ function plotResidue(svg,width,height,data,peak,vin,color,hasReceiver,domain,ann
     const mark=line(X(v),t,X(v),b+5,warning,{"stroke-width":1.6});
     svgElement(mark,"title",{},label(v)+" mV");
   }
+  function branchPath(s){
+    let d="M"+X(s.left)+" "+Y(s.start);
+    if(data.amp?.limited || data.amp?.cubic){
+      const count=Math.ceil(X(s.right)-X(s.left));
+      for(let j=1;j<count;j++){
+        const input=s.left+(s.right-s.left)*j/count;
+        const y=s.steps?PipelineADC.flashOutput(data.amp,s.steps,input):PipelineADC.settledOutput(data.amp,input-s.dac);
+        d+="L"+X(input)+" "+Y(y);
+      }
+    }
+    d+="L"+X(s.right)+" "+Y(s.end);
+    return d;
+  }
+  if(data.matched)put("path",{d:data.matched.map(branchPath).join(""),fill:"none",stroke:"var(--muted)",
+    "stroke-width":1.6,"stroke-dasharray":"5 4",opacity:.72});
   let branches="",jumps="";
   // Sub-pixel SAR branches can number in the hundreds of thousands.
   // Preserve their output envelope without creating a path per decision.
@@ -5553,16 +6087,7 @@ function plotResidue(svg,width,height,data,peak,vin,color,hasReceiver,domain,ann
       bin[0]=Math.min(bin[0],s.start,s.end);bin[1]=Math.max(bin[1],s.start,s.end);
       envelope.set(x,bin);return;
     }
-    branches+="M"+X(s.left)+" "+Y(s.start);
-    if(data.amp?.limited || data.amp?.cubic){
-      const count=Math.ceil(X(s.right)-X(s.left));
-      for(let j=1;j<count;j++){
-        const input=s.left+(s.right-s.left)*j/count;
-        const y=s.steps?PipelineADC.flashOutput(data.amp,s.steps,input):PipelineADC.settledOutput(data.amp,input-s.dac);
-        branches+="L"+X(input)+" "+Y(y);
-      }
-    }
-    branches+="L"+X(s.right)+" "+Y(s.end);
+    branches+=branchPath(s);
     if(i)jumps+="M"+X(s.left)+" "+Y(data.segments[i-1].end)+"V"+Y(s.start);
   });
   for(const [x,[min,max]] of envelope)branches+="M"+x+" "+Y(min)+"V"+Y(max);
@@ -5655,6 +6180,11 @@ function setupDiagnostics(){
       const domain=nextDomain;
       const {view,raw,limits}=diagnosticWindow(i,domain,probe,upstream);
       const data=PipelineADC.stageDiagnostic(stage,terminal,raw,0,i,view,residues.open);
+      if(residues.open && stage.type==="flash" && stage.rangePct){
+        // The comparison trace changes only the Flash span, retaining offsets,
+        // branch identities, timing, capacitor realization and amplifier.
+        data.matched=PipelineADC.stageDiagnostic({...stage,rangePct:0},terminal,raw,0,i,view).segments;
+      }
       data.driver=probe.follow?driver:null;
       data.receiver=stages[i+1]?.phase;
       function display(parts,holder,wave){
@@ -5703,6 +6233,37 @@ function setupDiagnostics(){
 function amplificationTrace(amp,pre,start,stop,steps,input){
   const {duration,rate,tau,open,limited}=amp;
   const trace=[],slews=[];
+  const bias=amp.offset??0;
+  if(steps && amp.refTau){
+    // Evaluate exactly the same timed switch program as the FFT, including
+    // early capture. Vcap is the capacitance-weighted bottom-plate pair.
+    const caps=[],times=new Set([start,stop,amp.capture,duration]);
+    for(let j=0;j<=160;j++)times.add(start+(stop-start)*j/160);
+    const dense=steps.length>24?12:72;
+    for(const step of steps){
+      times.add(step.time);
+      for(const pole of [tau,amp.refTau])if(pole>0){
+        const span=Math.min(duration-step.time,16*pole);
+        for(let j=1;j<=dense;j++)times.add(step.time+span*(j/dense)**2);
+      }
+    }
+    if(limited)PipelineADC.flashOutput(amp,steps,input,duration,slews);
+    for(const t of [...times].filter(t=>t>=start && t<=stop).sort((a,b)=>a-b)){
+      let v=input,prior=0;
+      for(const step of steps){
+        const dt=Math.min(t,duration)-step.time;
+        if(dt<=0)break;
+        const target=step.weight*input-step.dac;
+        v+=(target-prior)*Math.expm1(-dt/amp.refTau);
+        prior=target;
+      }
+      caps.push([t-start,v]);
+      trace.push([t-start,PipelineADC.flashOutput(amp,steps,input,t)]);
+      if(!t && !limited && !tau && !open && bias)
+        trace.push([0,PipelineADC.outputVoltage(amp,bias*amp.dcGain)]);
+    }
+    return {trace,slews,caps};
+  }
   // Retain the driver state before a late acquisition window opens.
   let previous=0;
   function point(t,v){
@@ -5734,9 +6295,9 @@ function amplificationTrace(amp,pre,start,stop,steps,input){
     previous=PipelineADC.advance(amp,previous,drive,to-from);
   }
   if(steps){
-    segment(0,steps[0].time,0);
-    steps.forEach(({time,weight,dac},i)=>segment(time,steps[i+1]?.time??duration,weight*input-dac));
-  }else segment(0,duration,pre);
+    segment(0,steps[0].time,bias);
+    steps.forEach(({time,weight,dac},i)=>segment(time,steps[i+1]?.time??duration,weight*input-dac+bias));
+  }else segment(0,duration,pre+bias);
   if(stop>duration)point(stop,previous);
   return {trace,slews};
 }
@@ -5767,11 +6328,12 @@ function plotSettling(parts,stage,data,peak,width,height,key,index){
   const sampling=acquisitionTrace(data.driver,parts.raw,phase.sample,index);
   const plates=data.points?[...data.points,data.settled]:[];
   const values=plates.flatMap(pt=>[peak*pt.vp,peak*pt.vn]);
+  if(data.rails)for(const trace of Object.values(data.rails))for(const [,v] of trace)values.push(peak*v);
   const diff=data.value*peak;
   const output=amp?amplificationTrace(amp,data.pre,0,amp.duration,data.steps,parts.raw):null;
   const endDiff=output?output.trace.at(-1)[1]*peak:0;
   const swing=trace=>trace.reduce((max,[,v])=>Math.max(max,Math.abs(v*peak)),0);
-  const maxSwing=Math.max(swing(sampling),output?swing(output.trace):0);
+  const maxSwing=Math.max(swing(sampling),output?swing(output.trace):0,output?.caps?swing(output.caps):0);
   const fullLow=Math.min(0,common-maxSwing/2,...values),fullHigh=Math.max(peak,common+maxSwing/2,...values);
   const {lo,hi,low,high,left,labels}=parts.wave.layout({total,width,height,right,top,bottom,
     fullLow,fullHigh,type:stage.type,level:state.params.level,peak});
@@ -5835,6 +6397,7 @@ function plotSettling(parts,stage,data,peak,width,height,key,index){
     svgElement(mark,"title",{},label+" · "+diagnosticTick(t)+" ps");
   }
   const details=["采样 "+number(phase.sample)+" ps"];
+  if(stage.refOhm)details.push("τref "+number(PipelineADC.referenceTau(stage))+" ps");
   function pair(trace,shift,colors,labels){
     for(const [i,sign] of [1,-1].entries()){
       key(labels[i],colors[i],!!i);
@@ -5866,7 +6429,9 @@ function plotSettling(parts,stage,data,peak,width,height,key,index){
     });
     for(const [i,rail] of ["vp","vn"].entries()){
       let d="M"+X(phase.sample)+" "+Y(common+(i?-1:1)*peak*parts.raw/2)+"V"+Y(peak*plates[0][rail]);
-      decisions.forEach(({flip,end},j)=>{
+      if(data.rails){
+        for(const [t,v] of data.rails[rail])d+="L"+X(phase.sample+t)+" "+Y(peak*v);
+      }else decisions.forEach(({flip,end},j)=>{
         d+="H"+X(flip)+"V"+Y(peak*plates[j+1][rail])+"H"+X(end);
       });
       // Sharing starts only after the last trial. Keep the bit interval
@@ -5914,6 +6479,7 @@ function plotSettling(parts,stage,data,peak,width,height,key,index){
       if(data.receiver.sample>amp.duration+1e-10)details.push("放大结束后保持");
     }
     const colors=[outputColor,"var(--mirror)"];
+    if(output.caps)pair(output.caps,offset,inputColors,["Vcap+","Vcap−"]);
     pair(trace,offset,colors,["Vout+","Vout−"]);
     for(const [i,sign] of [1,-1].entries()){
       if(inside(offset+amp.capture) && inVoltage(common+sign*diff/2))put("circle",{cx:x,cy:Y(common+sign*diff/2),r:3.7,fill:colors[i],stroke:"var(--paper)"});
@@ -5923,10 +6489,16 @@ function plotSettling(parts,stage,data,peak,width,height,key,index){
     parts.probeResult.textContent+=(data.receiver?" · 后级采样值 ":" · 差分输出 ")+number(diff)+" V"+
       (data.receiver && PipelineADC.exceedsRange(data.value)?" · 后级超量程":"");
   }
-  const traces={sample:phase.sample,offset,peak,sampling,plates,decisions,output};
+  const traces={sample:phase.sample,offset,peak,sampling,plates,rails:data.rails,decisions,output};
   parts.cursor.layout({wave:true,left,right,top,bottom,lo,hi,Y,read(time){
     const colors=output && time>=offset?[outputColor,"var(--mirror)"]:inputColors;
-    return {...settlingReading(time,traces),colors};
+    const reading=settlingReading(time,traces);
+    if(output?.caps && time>=offset){
+      const diff=peak*traceValueAt(output.caps,time-offset);
+      reading.labels.push("Vcap+","Vcap−");reading.values.push((peak+diff)/2,(peak-diff)/2);
+      colors.push(...inputColors);
+    }
+    return {...reading,colors};
   }});
   if(data.points)details.push(sarDacNote(stage,data,peak));
   parts.diagNote.textContent=details.join(" · ");
@@ -5988,11 +6560,15 @@ function renderDiagnostic(parts,stage,name,nextName,terminal,domain,view,raw,dat
     if(!terminal && stage.overlap>0)parts.diagSubtitle.textContent+=" · 全位切换";
     parts.diagSubtitle.textContent+=" · "+data.points.length+" 拍 · 数字权重"+(stage.followCapWeights?"跟随电容比例":"为理想二进制");
   }
+  if(stage.rangePct)parts.diagSubtitle.textContent+=" · Flash ΔFS "+stage.rangePct+"%";
+  if(stage.amp?.offsetMv)parts.diagSubtitle.textContent+=" · Vos,amp "+stage.amp.offsetMv+" mV";
+  if(sar && stage.comparatorOffsetMv?.sar)parts.diagSubtitle.textContent+=" · Vos,cmp "+stage.comparatorOffsetMv.sar+" mV";
   if(wave){
     plotSettling(parts,stage,data,peak,w,h,key,index);
   }else{
     const color="var(--residue-line)";
     key(data.direct?"量化余差":"余差输出",color);if(!terminal)key("后级理想输入量程","var(--range-edge)",true);key("探测点",orange);
+    if(data.matched)key("量程匹配时","var(--muted)",true);
     data.amp=stage.amp;
     const annotations=residueAnnotations(data.inputWindows,view,peak);
     if(annotations.intervals.length)
@@ -6135,7 +6711,7 @@ function exportCsv(){
     stages.map(s=>Object.entries(s.thresholdsNorm??{}).map(([i,v])=>(Number(i)+1)+"="+short(v*p.vpp*500)).join(";")).join("|"),
     ...["capWeights","extraSlots"].map(key=>stages.map(s=>Object.entries(s[key]??{}).map(([k,v])=>k+"="+v).join(";")).join("|")),
     stages.map(s=>s.type==="sar" && s.overlap>0?"all":"").join("|")];
-  const stageSettings=PipelineADC.configuredStages(arch).map(({phase,amp,comparatorFf,comparatorPs,sampleCp,keepComparator})=>({phase,amp,comparatorFf,comparatorPs,sampleCp,keepComparator}));
+  const stageSettings=PipelineADC.configuredStages(arch).map(({phase,amp,comparatorFf,comparatorPs,comparatorOffsetMv,refOhm,rangePct,sampleCp,keepComparator})=>({phase,amp,comparatorFf,comparatorPs,comparatorOffsetMv,refOhm,rangePct,sampleCp,keepComparator}));
   const settlingColumn='"'+JSON.stringify(stageSettings).replaceAll('"','""')+'"';
   const rows=[head];
   for(let j=0;j<=1000;j++){
@@ -6176,7 +6752,7 @@ themeChoice.addEventListener("change",()=>{
   try { localStorage.setItem("tiadc.theme",themeChoice.value); } catch { /* Use this tab's selection. */ }
 });
 const lanePanel=setupLanePanel();
-const liveMonitor=setupMonitor();
+const liveMonitor=setupMonitor(()=>update("pipeline"));
 const linearity=setupLinearity();
 PipelinePanel.setup(()=>update("pipeline"));
 update();
@@ -6334,6 +6910,65 @@ function setupLanePanel(){
 // Keys are the source labels used by the HTML, plots and simulation diagnostics.
 (() => {
   const english = {
+    "加权精度 / 码宽": "Weighted / raw bits",
+    "各级采样电容": "Sampling capacitance",
+    "噪声与 kT/C 温度": "Noise and kT/C temp.",
+    "噪声": "Noise",
+    "点击定位": "Go to settings",
+    "展开或折叠本组，并跳转到对应设置。": "Expand or collapse this group and jump to its settings.",
+    "比较器失调": "Comparator offset",
+    "参考输出阻抗": "Reference R",
+    "Flash 量程失配": "Flash span error",
+    "手动阈值偏移": "Threshold trim",
+    "运放失调": "Amplifier offset",
+    "三次项 k₃": "Cubic k₃",
+    "运放寄生 Cp": "Amplifier Cp",
+    "开环增益 Av": "Open-loop Av",
+    "带宽 GBW": "GBW",
+    "偏置电流 Ibias": "Bias current",
+    "电容与级内时序": "Capacitors and stage timing",
+    "前端与通道": "Front end and channels",
+    "量化噪声 RMS": "Quantization RMS",
+    "理想量化噪声估算值，1 LSB / √12。": "Ideal RMS estimate of 1 LSB / √12.",
+    "显示各适用级的最小值。": "Minimum value across applicable stages.",
+    "显示绝对值最大的设置，保留正负号。": "Largest setting by magnitude, with its sign.",
+    "量程失配在模型中等效于 Flash 判决阈值缩放。失配 −10% 时，标称阈值乘以 0.9，MDAC 反馈电平和数字权重不变。": "The model represents range mismatch by scaling Flash decision thresholds. At −10%, nominal thresholds are multiplied by 0.9. MDAC feedback levels and digital weights stay unchanged.",
+    "全局参考输出阻抗 Rref (Ω)": "Global reference resistance Rref (Ω)",
+    "比较器与运放失调、参考建立和量程失配": "Comparator and amplifier offset, reference settling and range mismatch",
+    "量程失配在模型中等效于 Flash 判决阈值缩放。输入失调按差分 mV 设置，默认 0。Flash 对每只比较器按 Vin + Vos ≥ Vth·(1 + δ) 判决。δ = Flash 量程 / MDAC 量程 − 1，填 −10% 即 δ = −0.1。标称阈值可手动设置，量程失配只缩放阈值，MDAC 反馈电平与数字权重保持不变。虚线给出其他参数相同、δ = 0 的余差。末级 Flash 相对理想量程设置。": "The model represents span mismatch by scaling Flash decision thresholds. Offsets are differential input voltages in mV and default to zero. Each Flash comparator tests Vin + Vos ≥ Vth·(1 + δ), where δ = Flash span / MDAC span − 1. Enter −10% for δ = −0.1. Scaling applies to nominal thresholds, including manual values, and leaves MDAC feedback and digital weights unchanged. The dashed trace shows the same stage with δ = 0. The final Flash stage uses the ideal full scale as its reference.",
+    "SAR 每拍起点用同一只比较器判决 Vp − Vn + Vos ≥ 0。比较器失调只改变判决。运放失调从放大相起点接入，闭环充分建立时对差分输出的贡献为 Vos / (β + 1/Av)，Av 取线性值。开环时将 Vos 加到共享后的输入端。失调参与带宽、压摆和三次项计算。": "The same SAR comparator tests Vp − Vn + Vos ≥ 0 at the start of every slot. Comparator offset affects decisions only. Amplifier offset is applied from the start of amplification. Its settled closed-loop contribution is Vos / (β + 1/Av), with linear Av. In open loop Vos is added after charge sharing. Bandwidth, slew and cubic distortion act on the combined signal.",
+    "每级用单极点近似参考驱动。τref (ps) = Rref (Ω) × 每侧 CΣ (pF)。切换后电压按 V(t) = V目标 + (V初始 − V目标)·exp(−t/τref) 建立，Rref = 0 时瞬时切换。SAR 比较期间仍向上一目标建立，判决完成时更新目标，末拍结束时的实际余差用于放大。": "Each stage has a single reference pole. τref (ps) = Rref (Ω) × CΣ per side (pF). After each switch, V(t) = Vtarget + (Vinitial − Vtarget)·exp(−t/τref). Rref = 0 gives an instantaneous transition. The SAR continues settling toward the previous target until the decision completes. Amplification uses the actual residue at the end of the last slot.",
+    "Flash 每个支路判决完成后，底板由采样电压向对应参考电平过渡。Vcap± 为按电容加权的等效底板电压。放大器响应与参考建立串联，后级在采样关断时取值。末级 Flash 直接读码，无反馈切换。各级参考彼此独立，忽略跨周期记忆、共用参考压降和缓冲器限流。": "Each Flash bottom plate moves from its sampled voltage toward its selected reference after that branch decides. Vcap± show capacitance-weighted bottom-plate voltages. The amplifier responds to the settling reference and the next stage captures its output at the hold edge. A final Flash stage reads codes directly. Reference poles are independent across stages. The model omits intersample memory, shared-rail droop and buffer current limiting.",
+    "比较器、Reference Buffer 有限阻抗和量化范围失配": "Comparators, reference impedance and span mismatch",
+    "逐级比较器与参考源": "Comparator and reference settings by stage",
+    "比较器与参考源恢复全局参数": "Restore global comparator and reference settings",
+    "全局输入失调 (mV)": "Global offset (mV)",
+    "全局 Flash 量程失配 (%)": "Global Flash ΔFS (%)",
+    "全局 Rref (Ω)": "Global Rref (Ω)",
+    "Flash 量程失配 (%)": "Flash span error (%)",
+    "量化时间 (ps)": "Decision time (ps)",
+    "逐只设置比较器": "Individual comparators",
+    "展开比较器": "Show comparators",
+    "比较器数": "Count",
+    "运放输入失调 (mV)": "Amplifier offset (mV)",
+    "比较器输入失调 (mV)": "Comparator offset (mV)",
+    "输入失调 (mV)": "Offset (mV)",
+    "参考输出阻抗 (Ω)": "Reference resistance (Ω)",
+    "量程匹配时": "Matched span",
+    "比较器与参考源": "Comparators and reference",
+    "最大失调": "Peak |offset|",
+    "参考源": "Reference",
+    "有效阈值": "Effective threshold",
+    "标称阈值": "Nominal threshold",
+    "输入失调": "Input offset",
+    "展开 Flash 可逐只设置，SAR 每级共用一只。正失调使判决阈值降低。清空输入可恢复上级值。": "Expand Flash rows for individual settings. SAR uses one comparator per stage. Positive offset lowers the threshold. Clear a field to inherit its parent value.",
+    "τref = Rref × CΣ（每侧）。量程失配 = (Flash 量程 / MDAC 量程 − 1) × 100%。": "τref = Rref × CΣ per side. Span error = (Flash span / MDAC span − 1) × 100%.",
+    " 的输入失调须为有限数值。": " requires a finite input offset.",
+    "比较器输入失调须为有限数值。": "Comparator offset must be finite.",
+    " 的参考输出阻抗须为有限非负数。": " requires a finite, nonnegative reference resistance.",
+    "参考输出阻抗须为有限非负数。": "Reference resistance must be finite and nonnegative.",
+    " 的 Flash 量程失配须大于 −100%。": " requires a Flash span error above −100%.",
+    "Flash 量程失配须大于 −100%。": "Flash span error must exceed −100%.",
     "复位": "Reset",
     "复位波形": "Reset waveform",
     "框选双轴放大 · 双击复位": "Box zoom · Double-click to reset",
@@ -6374,7 +7009,7 @@ function setupLanePanel(){
     " 的三次项系数须为有限数值。": " needs a finite cubic coefficient.",
     "全局 Flash Ccmp (fF)": "Global Flash Ccmp (fF)",
     "全局 SAR Ccmp (fF)": "Global SAR Ccmp (fF)",
-    "全局比较器量化时间 (ps)": "Global decision time (ps)",
+    "全局比较器量化时间 (ps)": "Global delay (ps)",
     "CDAC 转换期间接入放大器": "Connect amplifier during CDAC conversion",
     "SAR 比较结束后断开 Ccmp": "Disconnect Ccmp after the last SAR decision",
     "Cp 参与采样、逐位切换和放大。": "Cp participates in sampling, bit trials and amplification.",
@@ -6384,7 +7019,7 @@ function setupLanePanel(){
     "有效建立 ": "Settling time ",
     "保持 ": "Hold ",
     "子路周期 T = ": "T = ",
-    "比较器量化时间默认 0 ps，按单只比较器、本级、全局的顺序取值。SAR 每位从本拍起点开始比较，在起点加量化时间处翻转，余下时间留给 CDAC 建立。位周期不变，量化时间不能超过最短一拍。模型采用理想开关，未加入 CDAC 的 RC 建立误差。Flash 各支路从采样结束时并行比较，判决前保持采样电荷，判决后立即按该支路电容权重接入。相同时刻的判决一起更新。放大器从上一步的输出继续建立，后级只采到关断前已建立的输出。末级 Flash 在读出相内完成判决。": "Comparator decision time defaults to 0 ps. Individual settings take priority over stage and global values. Each SAR bit begins comparison at the start of its slot and switches after the specified delay. The rest of the slot is available for CDAC settling. The delay must fit the shortest slot. Switches are ideal and CDAC RC errors are omitted. Flash comparators start in parallel at the end of sampling. Each branch holds its charge until its decision, then contributes immediately in proportion to its capacitance. Simultaneous events are grouped. The amplifier continues from its previous output. Only the value at the following hold edge is captured. The terminal Flash stage completes decisions during readout.",
+    "比较器量化时间默认 0 ps，按单只比较器、本级、全局的顺序取值。SAR 每位从本拍起点开始比较，在起点加量化时间处翻转，余下时间留给 CDAC 建立。位周期不变，量化时间不能超过最短一拍。Flash 各支路从采样结束时并行比较，判决前保持采样电荷，判决后立即按该支路电容权重接入。相同时刻的判决一起更新。放大器从上一步的输出继续建立，后级只采到关断前已建立的输出。末级 Flash 在读出相内完成判决。": "Comparator decision time defaults to 0 ps. Individual settings take priority over stage and global values. Each SAR bit begins comparison at the start of its slot and switches after the specified delay. The rest of the slot is available for CDAC settling. The delay must fit the shortest slot. Flash comparators start in parallel at the end of sampling. Each branch holds its charge until its decision, then contributes immediately in proportion to its capacitance. Simultaneous events are grouped. The amplifier continues from its previous output. Only the value at the following hold edge is captured. The terminal Flash stage completes decisions during readout.",
 
     "比较器量化时间 (ps)": "Decision time (ps)",
     "比较器量化时间": "Decision time",
@@ -6419,7 +7054,7 @@ function setupLanePanel(){
     "读出 ": "Readout ",
     "时序分配与建立波形": "Phase allocation and settling",
     "子路周期 T = M/Fs。Flash 的比较器与电容同时采样，采样结束时并行开始比较，两相默认各占 T/2。SAR 默认采样 T/4、转换 T/2、放大 T/4。末级用 T/2 采样，其余时间用于转换或读出。后级采样短于前级放大时，默认对齐放大末端。选择起点对齐则在前级放大开始时同步采样。采样时间更长时，假设前级放大结束后保持输出。放大相内按固定 CL 计算，忽略采样开关的电阻、接通瞬态和电荷注入。时序图中深色条跟踪同一个样本，浅色条表示相邻样本。虚线标出后级采样关断时刻，横向点线表示前级保持。选择相位条可查看起止时间和时长。": "The channel period is T = M/Fs. Flash comparators and capacitors sample together, then begin comparison together at the end of acquisition. Both phases default to T/2. SAR defaults to T/4 for acquisition, T/2 for conversion and T/4 for amplification. The last stage spends T/2 on acquisition and the rest on conversion or readout. A short acquisition window ends with the preceding amplification by default. Start alignment opens both phases together. For a longer window, the driver holds its final output. The load CL is constant during amplification. Switch resistance, turn-on transients and charge injection are omitted. In the timing diagram solid bars track one sample and pale bars show adjacent samples. Vertical dashes mark the hold edge and a dotted horizontal line marks an extended hold. Select a phase for its timing.",
-    "波形从本级采样开始，覆盖一个子路周期。第一级余差横轴默认跟随正弦振幅。勾选「显示本级理想量化范围」可查看完整量程。第一级探测点随输入幅度等比变化，采样结束时正弦上升沿经过探测点。后级独立探测时用直流。跟随前级时，采样波形取前级放大轨迹的对应区段。蓝色阴影表示后级采样与本级放大重叠的时间，圆点标出送入后级的电压。开关视为理想，VCM = Vpp/4。余差、INL/DNL 和频谱取后级采样关断时的值。": "Each trace covers a full channel cycle from the start of acquisition. The first residue plot follows the sine amplitude by default. Select “Show ideal quantizer range” to see the full scale. The first probe scales with the signal and lies on the rising sine at the end of acquisition. Independent downstream probes use DC. A linked probe tracks the preceding amplifier. Blue shading shows the overlapping acquisition window and dots mark the voltages passed downstream. Switches are ideal and VCM = Vpp/4. Residue, INL/DNL and spectra use the held sample.",
+    "波形从本级采样开始，覆盖一个子路周期。第一级余差横轴默认跟随正弦振幅。勾选「显示本级理想量化范围」可查看完整量程。第一级探测点随输入幅度等比变化，采样结束时正弦上升沿经过探测点。后级独立探测时用直流。跟随前级时，采样波形取前级放大轨迹的对应区段。蓝色阴影表示后级采样与本级放大重叠的时间，圆点标出送入后级的电压。VCM = Vpp/4。余差、INL/DNL 和频谱取后级采样关断时的值。": "Each trace covers a full channel cycle from the start of acquisition. The first residue plot follows the sine amplitude by default. Select “Show ideal quantizer range” to see the full scale. The first probe scales with the signal and lies on the rising sine at the end of acquisition. Independent downstream probes use DC. A linked probe tracks the preceding amplifier. Blue shading shows the overlapping acquisition window and dots mark the voltages passed downstream. VCM = Vpp/4. Residue, INL/DNL and spectra use the held sample.",
     "级间放大器误差与非线性": "Interstage amplifier errors and nonlinearity",
     "CΣ 是每侧采样阵列电容，Cf = CΣ/G，G 为设计增益。前级负载 CL 包括下一级的 CΣ、采样时接入的运放 Cp 和所有比较器输入电容。Cp 默认 0 fF。Flash 每只比较器的 Ccmp 默认 5 fF，SAR 每侧共用一个比较器，Ccmp 默认 0 fF。单只比较器设置优先于逐级设置，再取全局值。": "CΣ is the array capacitance per side and Cf = CΣ/G for design gain G. CL includes the next array, any Cp connected during acquisition and all comparator input capacitances. Cp defaults to 0 fF. Flash defaults to 5 fF per comparator. Each SAR side uses a single comparator input with Ccmp initially 0 fF. Per-comparator settings override stage and global values.",
     "SAR 顶板采样和逐位切换时，Ctop = CΣ + Ccmp + Cp,s。「CDAC 转换期间接入放大器」默认关闭，Cp,s = 0。开启时 Cp,s = Cp。各位模拟权重按 Cᵢ/Ctop 计算，数字重建沿用设定的位权和设计增益，不自动校正寄生误差。": "During SAR sampling and bit trials Ctop = CΣ + Ccmp + Cp,s. By default the amplifier is disconnected during conversion and Cp,s = 0. When connected, Cp,s = Cp. Analog weights use Cᵢ/Ctop. Digital reconstruction uses configured weights and the design gain without compensating for parasitics.",
@@ -6611,7 +7246,7 @@ function setupLanePanel(){
     "级": "Stage",
     "本级 RMS": "Stage RMS",
     "折合输入 RMS": "Input-referred RMS",
-    "差分 RMS，单位 µV。各级独立噪声按方和根合成。电容在「电容失配、采样电容与比较器」中调整。": "Differential RMS in µV. Independent stage contributions combine in quadrature. Adjust capacitance under “Capacitor mismatch, sampling and comparators”.",
+    "差分 RMS，单位 µV。各级独立噪声按方和根合成。电容在「电容失配与采样电容」中调整。": "Differential RMS in µV. Independent stage contributions combine in quadrature. Adjust capacitance under “Capacitor mismatch and sampling capacitance”.",
     "时序与噪声功率预算": "Timing and noise power budget",
     "各项误差的功率占比 · 未削顶估算": "Fraction of error power · estimate before clipping",
     "前端噪声功率占比": "Front-end noise power fractions",
@@ -6679,7 +7314,7 @@ function setupLanePanel(){
     "结构": "Topology",
     "增益误差 (%)": "Gain error (%)",
     "增益 理想 / 实际": "Gain, ideal / actual",
-    "电容失配、采样电容与比较器": "Capacitor mismatch, sampling and comparators",
+    "电容失配与采样电容": "Capacitor mismatch and sampling capacitance",
     "全局 CΣ": "Global CΣ",
     "全局 CΣ 的单位": "Global CΣ unit",
     "/侧": "/side",
@@ -6688,15 +7323,15 @@ function setupLanePanel(){
     "Flash 比较器数": "Flash comparators",
     "全局 SAR 开关策略": "Global SAR switching",
     "电容与结构：恢复全局参数": "Restore global capacitance and topology settings",
-    "电容失配、采样电容与比较器的逐级参数": "Capacitor mismatch, sampling and comparators by stage",
-    "逐级电容失配、采样电容与比较器": "Stage capacitance, mismatch and comparators",
+    "电容失配与采样电容的逐级参数": "Capacitor mismatch and sampling capacitance by stage",
+    "逐级电容失配与采样电容": "Stage capacitance and mismatch",
     "单位 Cu (": "Cu (",
     "/侧)": "/side)",
     "采样 CΣ (": "CΣ (",
     "开关策略 / 比较器数": "Switching / count",
     "反馈 Cf (pF/侧)": "Cf (pF/side)",
     "展开逐位电容": "Expand individual capacitors",
-    "展开各级可设置支路电容、比较器参数和 SAR 位权。清空逐级输入可恢复全局值。": "Expand a stage for branch capacitors, comparator settings and SAR weights. Clear stage values to use global settings.",
+    "展开各级可设置支路电容和 SAR 位权。清空逐级输入可恢复全局值。": "Expand a stage for branch capacitors and SAR weights. Clear stage values to use global settings.",
     "级内 jitter 与 skew": "Intra-stage jitter and skew",
     "级内 jitter 与 skew：恢复全局参数": "Restore global jitter and skew",
     "级内 jitter RMS": "Intrastage jitter RMS",
@@ -6744,8 +7379,8 @@ function setupLanePanel(){
     "移动参数总览，方向键移动，Home 键复位": "Move the parameter overview with the arrow keys. Press Home to reset its position.",
     "拖动标题移动 · 方向键微调 · 双击或按 Home 复位": "Drag to move · arrow keys to adjust · double-click or press Home to reset",
     "参数总览": "Parameter overview",
-    "参数组": "Parameter group",
-    "设置来源": "Setting source",
+    "参数组": "Group",
+    "设置来源": "Source",
     "各级参数设置状态": "Stage parameter settings",
     "kT/C 温度": "kT/C temperature",
     "误差开关": "Error switches",
@@ -6779,7 +7414,7 @@ function setupLanePanel(){
     "每只物理单位电容取 Cᵤ(1 + σz)，z 为独立标准正态样本。计算时将电容下限设为 10⁻⁶ Cᵤ，在大失配下，实际电容分布会受该下限影响。自定义权重含小数时，余下的小数部分按同比例缩小的一只单元计。单支路超过 65536 个单元时，其失配采用合计高斯近似。器件种子固定，改 jitter、扫描或更换噪声记录时使用同一组电容；调 σ 时按比例缩放同一失配样本。": "Each physical unit capacitor is Cᵤ(1 + σz), with independent standard-normal z and a floor of 10⁻⁶ Cᵤ. This floor affects the distribution at large mismatch. A fractional custom weight adds one proportionally scaled unit. Branches above 65536 units use a Gaussian approximation for the sum. The device seed stays fixed across jitter changes, sweeps and new noise records. Changing σ scales the same mismatch samples.",
     "Flash 每个比较器在每侧连接一只单位采样电容，CΣ 为各支路电容之和，等值时 CΣ = M·Cu。P bit MDAC 可设 0 至 2": "Each Flash comparator has one sampling capacitor per side. CΣ is the sum of branch capacitances and equals M·Cu for equal capacitors. A P-bit MDAC accepts 0 to 2",
     "个比较器，默认 2": "comparators, with a default of 2",
-    "−1 个。默认阈值间隔 Δ = Vpp/2ᴾ。M 个不同的阈值形成 M+1 个判决区间。M = 0 时本级只放大，余差为实际级间增益乘以输入电压。本级的采样总电容 CΣ 可单独设置，用于估算放大级的 kT/C 噪声。等值电容时，序号 k 从 0 起，比较阈值为 [k−(M−1)/2]Δ，码 c 的 DAC 电平为 (c−M/2)Δ。理想情况下，奇数个比较器的中央阈值为 0，偶数个比较器的中央两阈值为 ±Δ/2。上式给出等值理想阵列。每个 Flash 比较器可单独设置绝对差分阈值，手动值保持所填电压，默认值随满量程和本级配置更新。采样值达到该阈值时判为 1，判决完成后对应支路立即切换。DAC 满码跨度为 MΔ，各支路的步长由该电容占每侧总电容的比例决定，差分两侧取平均。阈值交叉时仍切换各自的支路，阈值重合的支路各自按判决完成时间切换。数字码等于已触发的比较器数。": "−1. Default threshold spacing is Δ = Vpp/2ᴾ. M distinct thresholds form M+1 decision regions. With M = 0 the stage only amplifies its input by the actual interstage gain. Its CΣ can be set for the kT/C estimate. For equal capacitors and zero-based k, threshold k is [k−(M−1)/2]Δ and the DAC for code c is (c−M/2)Δ. Odd comparator counts put the center threshold at zero, even counts place the middle pair at ±Δ/2. Custom absolute differential thresholds retain their entered voltage. Default thresholds track full scale and stage settings. Each comparator counts a hit at or above its threshold and switches its own capacitor when its decision is ready. Branch step size depends on its fraction of total capacitance, averaged across both differential sides. The full DAC span is MΔ. Crossed thresholds still switch their own branches. Even comparators with identical thresholds switch at their individual decision times. The digital code counts all triggered comparators.",
+    "−1 个。默认阈值间隔 Δ = Vpp/2ᴾ。M 个不同的阈值形成 M+1 个判决区间。M = 0 时本级只放大，余差为实际级间增益乘以输入电压。本级的采样总电容 CΣ 可单独设置，用于估算放大级的 kT/C 噪声。等值电容时，序号 k 从 0 起，比较阈值为 [k−(M−1)/2]Δ，码 c 的 DAC 电平为 (c−M/2)Δ。理想情况下，奇数个比较器的中央阈值为 0，偶数个比较器的中央两阈值为 ±Δ/2。上式给出等值理想阵列。每个 Flash 比较器可单独设置绝对差分阈值，手动值作为标称电压，默认值随满量程和本级配置更新。采样值达到有效阈值时判为 1，判决完成后对应支路立即切换。DAC 满码跨度为 MΔ，各支路的步长由该电容占每侧总电容的比例决定，差分两侧取平均。阈值交叉时仍切换各自的支路，阈值重合的支路各自按判决完成时间切换。数字码等于已触发的比较器数。": "−1. Default threshold spacing is Δ = Vpp/2ᴾ. M distinct thresholds form M+1 decision regions. With M = 0 the stage only amplifies its input by the actual interstage gain. Its CΣ can be set for the kT/C estimate. For equal capacitors and zero-based k, threshold k is [k−(M−1)/2]Δ and the DAC for code c is (c−M/2)Δ. Odd comparator counts put the center threshold at zero, even counts place the middle pair at ±Δ/2. Manual settings specify nominal differential thresholds. Default thresholds track full scale and stage settings. Each comparator counts a hit at or above its effective threshold and switches its own capacitor when its decision is ready. Branch step size depends on its fraction of total capacitance, averaged across both differential sides. The full DAC span is MΔ. Crossed thresholds still switch their own branches. Even comparators with identical thresholds switch at their individual decision times. The digital code counts all triggered comparators.",
     "理想满幅输入下，正负端点的余差绝对值为 (Vpp/2)·(2": "For ideal full-scale input, the absolute residue at either endpoint is (Vpp/2)·(2",
     "。前后级量程相同时，M ≥ 2": ". With equal stage input ranges, M ≥ 2",
     "可覆盖两端，等号对应端点刚好达到后级量程。可减小 M 观察后级输入超量程时的余差和谐波。": "covers both endpoints, with equality just reaching the next stage’s limit. Reduce M to inspect residue and harmonics when the next stage is overrange.",
@@ -7077,6 +7712,11 @@ function setupLanePanel(){
   // Short labels in fixed-width pickers. Retain full descriptions in titles and plots.
   const phaseNames = {"采样":"S/H","放大":"Amp","读出":"Read"};
   const navNames = {"频谱":"FFT","输入":"Input","噪声":"Noise","诊断":"Plots","总览":"Summary"};
+  const monitorNames = {
+    "全局参数":"Global", "子ADC量化精度与时序配置":"Sub-ADC bits and timing",
+    "电容失配与采样电容":"Sampling caps and mismatch", "级内 jitter 与 skew":"Stage jitter and skew",
+    "比较器与参考源":"Comparators and ref.", "噪声与 kT/C 温度":"Noise and kT/C"
+  };
   const optionNames = {"传统二进制":"Binary","经典单调":"Monotonic","双向单边":"Bidirectional",
     "MSB 分裂":"Split MSB","无独立末级":"None"};
   function renderField(node, key) {
@@ -7088,6 +7728,8 @@ function setupLanePanel(){
     const source = previous?.display === value ? previous.source : value;
     const tag = isText && node.parentElement?.tagName;
     const compact = tag === "text" && node.parentElement.classList.contains("compact-phase") ? phaseNames[source] :
+      tag === "SPAN" && node.parentElement.closest(".monitor-group > summary") ? monitorNames[source] :
+      tag === "H2" && node.parentElement.closest("#monitorHandle") && source==="参数总览" ? "Overview" :
       (tag === "A" || tag === "BUTTON") && node.parentElement.closest(".phone-nav") ? navNames[source] :
       tag === "BUTTON" && node.parentElement.id==="openContact" && source==="联系作者" ? "Contact" :
       tag === "BUTTON" && node.parentElement.id==="export" && source==="导出扫描 CSV" ? "Export CSV" :
